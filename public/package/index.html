@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media Package — iwillmedia</title>
+    <meta name="description" content="We set up a system that runs your Facebook and Instagram for you, so your pages work while you get on with the job. No prices on this page — we talk through pricing with each business directly." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        font-family: 'Syncopate', sans-serif;
+        background-color: #ffffff;
+        color: #000;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .font-heading {
+        font-family: 'Syncopate', sans-serif;
+      }
+      iframe[src*="leadconnectorhq.com"],
+      iframe[src*="leadconnector"],
+      #leadconnector-chat-widget,
+      .lc-chat-widget,
+      .hl-chat-widget {
+        pointer-events: auto !important;
+        z-index: 2147483647 !important;
+        touch-action: manipulation !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 flex items-center px-6 md:px-10 py-5 bg-white text-black border-b border-black/10">
+      <a href="/" class="font-heading text-base md:text-lg font-bold tracking-tight uppercase text-black">Home</a>
+      <div class="ml-auto hidden md:flex items-center gap-6">
+        <div class="w-12 h-12 rounded-full bg-black shadow-[0_10px_24px_rgba(0,0,0,0.2)]" aria-hidden="true"></div>
+        <a href="/#philosophy" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">About Us</a>
+        <a href="/#whatwedo" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">Tools</a>
+        <a href="/package" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black">Package</a>
+        <a href="/#contact" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">Contact</a>
+      </div>
+      <button id="menu-btn" class="md:hidden text-black z-50 relative w-10 h-10 flex items-center justify-center ml-auto" aria-label="Menu">
+        <span class="text-2xl leading-none">&#9776;</span>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-white/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8 md:hidden text-black">
+      <a href="/#philosophy" class="text-3xl font-heading font-bold uppercase">About Us</a>
+      <a href="/#whatwedo" class="text-3xl font-heading font-bold uppercase">Tools</a>
+      <a href="/package" class="text-3xl font-heading font-bold uppercase">Package</a>
+      <a href="/#contact" class="text-3xl font-heading font-bold uppercase">Contact</a>
+    </div>
+    <script>
+      document.getElementById('menu-btn').addEventListener('click', function () {
+        var m = document.getElementById('mobile-menu');
+        var open = m.classList.contains('hidden');
+        m.classList.toggle('hidden', !open);
+        m.classList.toggle('flex', open);
+      });
+      document.querySelectorAll('#mobile-menu a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var m = document.getElementById('mobile-menu');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+      });
+    </script>
+
+    <!-- Hero -->
+    <header class="relative flex flex-col items-center justify-center overflow-hidden px-4 bg-white text-black pt-32 pb-20 md:pt-40 md:pb-28">
+      <div class="z-10 text-center flex flex-col items-center w-full max-w-6xl">
+        <p class="text-[11px] md:text-sm font-heading uppercase tracking-[0.35em] text-black/60">iwillmedia — Social Media Package</p>
+        <h1 class="mt-6 text-4xl md:text-6xl font-heading font-black uppercase tracking-tight leading-tight">
+          Your pages, working for you — not sitting there doing nothing.
+        </h1>
+        <p class="mt-8 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
+          We set up a system that runs your Facebook and Instagram for you. It posts regularly, answers comments and enquiries, and follows up — so your pages do something for your business while you get on with the job.
+        </p>
+        <p class="mt-4 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
+          You do not need to learn a new tool, and you do not need to post every day. We set it up around how your business already works, and you stay in control.
+        </p>
+        <a href="#enquire" class="mt-10 inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">Start a conversation</a>
+      </div>
+    </header>
+
+    <!-- What it does -->
+    <section class="relative z-10 py-24 md:py-32 bg-black text-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">What it does for you</h2>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 text-left">
+          <div>
+            <div class="h-px w-44 bg-white mb-4"></div>
+            <h3 class="text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Posts regularly</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">Your Facebook and Instagram pages post on a steady schedule, in your voice, about your work — so they stop sitting quiet for weeks at a time.</p>
+          </div>
+          <div>
+            <div class="h-px w-44 bg-white mb-4"></div>
+            <h3 class="text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Answers comments and enquiries</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">Comments and messages get a reply, fast, instead of sitting unanswered. Common questions get answered from what you have told us about your business.</p>
+          </div>
+          <div>
+            <div class="h-px w-44 bg-white mb-4"></div>
+            <h3 class="text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Follows up</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">Enquiries get followed up, and missed calls get a response, so fewer jobs and customers slip through the cracks.</p>
+          </div>
+          <div>
+            <div class="h-px w-44 bg-white mb-4"></div>
+            <h3 class="text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Saves hours each week</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">The repetitive work happens in the background. You get your evenings back, and the pages keep working while you are on the job.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service levels -->
+    <section class="relative z-10 py-24 md:py-32 bg-white text-black">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">Three ways to start</h2>
+        <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
+          Pick the level that fits your business. We talk through pricing with each business directly, once we know what you need. There are no prices on this page.
+        </p>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div class="bg-white text-black min-h-[280px] p-8 border border-black/60 shadow-[0_12px_30px_rgba(0,0,0,0.12)] flex flex-col">
+            <h3 class="text-[22px] md:text-[28px] font-heading font-black uppercase leading-tight">Set Up</h3>
+            <p class="mt-2 text-[10px] font-heading uppercase tracking-[0.35em] text-black/40">Get started</p>
+            <ul class="mt-6 space-y-3 text-[11px] md:text-xs font-heading uppercase text-black/70 leading-relaxed list-none">
+              <li>— Your system connected and set up for you</li>
+              <li>— Your business loaded in, in your words</li>
+              <li>— Automated posting on Facebook and Instagram</li>
+            </ul>
+          </div>
+          <div class="bg-black text-white min-h-[280px] p-8 border border-black shadow-[0_12px_30px_rgba(0,0,0,0.25)] flex flex-col">
+            <h3 class="text-[22px] md:text-[28px] font-heading font-black uppercase leading-tight">Set Up &amp; Running</h3>
+            <p class="mt-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/40">Set up, plus daily cover</p>
+            <ul class="mt-6 space-y-3 text-[11px] md:text-xs font-heading uppercase text-white/70 leading-relaxed list-none">
+              <li>— Everything in Set Up</li>
+              <li>— Replies to comments and messages</li>
+              <li>— Daily checks, so nothing is missed</li>
+            </ul>
+          </div>
+          <div class="bg-white text-black min-h-[280px] p-8 border border-black/60 shadow-[0_12px_30px_rgba(0,0,0,0.12)] flex flex-col">
+            <h3 class="text-[22px] md:text-[28px] font-heading font-black uppercase leading-tight">Fully Looked After</h3>
+            <p class="mt-2 text-[10px] font-heading uppercase tracking-[0.35em] text-black/40">The full cover</p>
+            <ul class="mt-6 space-y-3 text-[11px] md:text-xs font-heading uppercase text-black/70 leading-relaxed list-none">
+              <li>— Everything in Set Up &amp; Running</li>
+              <li>— Group and message cover</li>
+              <li>— Competitor watch and monthly tuning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="relative z-10 py-24 md:py-32 bg-black text-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">How it works</h2>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
+          <div>
+            <div class="text-5xl font-heading font-black uppercase">01</div>
+            <h3 class="mt-4 text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Tell us about your business</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">What you do, who your customers are, and what you want the pages to do for you. A short conversation — no forms, no jargon.</p>
+          </div>
+          <div>
+            <div class="text-5xl font-heading font-black uppercase">02</div>
+            <h3 class="mt-4 text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">We set the system up</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">We build it around how you already work, load your business in, and get your pages posting. You check it before anything goes live.</p>
+          </div>
+          <div>
+            <div class="text-5xl font-heading font-black uppercase">03</div>
+            <h3 class="mt-4 text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Your pages keep working</h3>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">Posts go out, enquiries get answered, and follow-ups happen — while you get on with running the business.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquire -->
+    <section id="enquire" class="relative z-10 py-24 md:py-32 bg-white text-black">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">Start a conversation</h2>
+        <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-3xl mx-auto leading-relaxed">
+          Tell us the first job you would like to take off your plate. We will talk through what fits your business, and what it costs, directly with you.
+        </p>
+        <div class="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
+          <a href="https://www.facebook.com/iwillmedia.co/" class="inline-flex items-center justify-center bg-black text-white px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] hover:bg-black/80 transition-colors">Send us a Facebook message</a>
+          <a href="mailto:admin@iwillmedia.co" class="inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">admin@iwillmedia.co</a>
+          <a href="tel:+61879436159" class="inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">+61 8 7943 6159</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / footer -->
+    <section id="contact" class="relative z-10 bg-black text-white py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-start">
+          <div>
+            <div class="font-heading text-5xl md:text-6xl font-black uppercase leading-tight">Contact</div>
+            <p class="mt-6 text-xs md:text-sm text-white/60 uppercase tracking-[0.25em] max-w-xs">We’re here when your business needs us.</p>
+            <p class="mt-3 text-xs md:text-sm text-white/60 uppercase tracking-[0.25em] max-w-xs">Your business doesn’t stop. Neither do we. Reach out anytime — we’re available 24/7.</p>
+          </div>
+          <div class="md:border-l md:border-white/10 md:pl-10">
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Direct</div>
+              <a href="tel:+61879436159" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">+61 8 7943 6159</a>
+            </div>
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Signal</div>
+              <a href="mailto:admin@iwillmedia.co" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">admin@iwillmedia.co</a>
+            </div>
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Network</div>
+              <a href="https://www.iwillmedia.co" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">www.iwillmedia.co</a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-16 flex items-center justify-between text-[10px] font-heading uppercase tracking-[0.35em] text-white/40">
+          <span>© 2025 IWILLMEDIA SYS.ENG</span>
+          <span>AUST_ARC_NATIVE • SYDNEY / NSW</span>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="https://www.linkedin.com/in/iwillmediaco/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">LinkedIn</a>
+          <a href="https://www.instagram.com/iwillmediaco/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Instagram</a>
+          <a href="#" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">X</a>
+          <a href="https://www.facebook.com/iwillmedia.co/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Facebook</a>
+          <a href="/terms.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Terms &amp; Conditions</a>
+          <a href="/privacy.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Privacy Policy</a>
+          <a href="/help.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Help Center &amp; FAQs</a>
+        </div>
+      </div>
+    </section>
+    <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="696c64e6639c1477f47c638d"></script>
+  </body>
+</html>

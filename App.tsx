@@ -67,6 +67,12 @@ const App: React.FC = () => {
               {item.label}
             </button>
           ))}
+          <a
+            href="/package"
+            className="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors"
+          >
+            Package
+          </a>
         </div>
 
         <button 
@@ -99,6 +105,12 @@ const App: React.FC = () => {
                 {item.label}
               </button>
             ))}
+            <a
+              href="/package"
+              className="text-3xl font-heading font-bold text-black hover:text-black/60 transition-colors uppercase"
+            >
+              Package
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -257,6 +269,24 @@ const App: React.FC = () => {
               </button>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* PACKAGE TEASER SECTION */}
+      <section id="package" className="relative z-10 py-24 md:py-32 bg-black text-white">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-6xl font-heading font-bold uppercase tracking-tight leading-tight">
+            Your pages, working for you — not sitting there doing nothing.
+          </h2>
+          <p className="mt-6 text-[11px] md:text-sm font-heading uppercase text-white/60 max-w-3xl mx-auto leading-relaxed">
+            We set up a system that runs your Facebook and Instagram for you — posting regularly, answering comments and enquiries, and following up — so your pages do something for your business while you get on with the job.
+          </p>
+          <a
+            href="/package"
+            className="mt-10 inline-flex items-center justify-center border border-white px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-white hover:bg-white hover:text-black transition-colors"
+          >
+            See the package
+          </a>
         </div>
       </section>
 
