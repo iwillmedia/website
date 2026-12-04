@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Social Media Package — iwillmedia</title>
-    <meta name="description" content="We set up a system that runs your Facebook and Instagram for you, so your pages work while you get on with the job. No prices on this page — we talk through pricing with each business directly." />
+    <meta name="description" content="You don't need to understand AI. We'll set it up for you — and help you catch up and be part of it, not get left behind. No prices on this page — we talk through pricing with each business directly." />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,13 +81,16 @@
       <div class="z-10 text-center flex flex-col items-center w-full max-w-6xl">
         <p class="text-[11px] md:text-sm font-heading uppercase tracking-[0.35em] text-black/60">iwillmedia — Social Media Package</p>
         <h1 class="mt-6 text-4xl md:text-6xl font-heading font-black uppercase tracking-tight leading-tight">
-          Your pages, working for you — not sitting there doing nothing.
+          You don&rsquo;t need to understand AI. We&rsquo;ll set it up for you.
         </h1>
+        <p class="mt-8 text-2xl md:text-4xl font-heading font-bold tracking-[0.3em] uppercase text-black/80">
+          Your pages, working for you — not sitting there doing nothing.
+        </p>
         <p class="mt-8 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
-          We set up a system that runs your Facebook and Instagram for you. It posts regularly, answers comments and enquiries, and follows up — so your pages do something for your business while you get on with the job.
+          AI is moving fast. We&rsquo;ll help you catch up and be part of it — not get left behind. We set up a system that runs your Facebook and Instagram for you. It posts regularly, answers comments and enquiries, and follows up — so your pages do something for your business while you get on with the job.
         </p>
         <p class="mt-4 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
-          You do not need to learn a new tool, and you do not need to post every day. We set it up around how your business already works, and you stay in control.
+          You do not need to understand AI, and you do not need to learn a new tool. We set it up around how your business already works, and you stay in control.
         </p>
         <a href="#enquire" class="mt-10 inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">Start a conversation</a>
       </div>
@@ -169,7 +172,7 @@
           <div>
             <div class="text-5xl font-heading font-black uppercase">01</div>
             <h3 class="mt-4 text-xs md:text-sm font-heading uppercase tracking-[0.35em] text-white mb-3">Tell us about your business</h3>
-            <p class="text-sm uppercase text-white/60 leading-relaxed">What you do, who your customers are, and what you want the pages to do for you. A short conversation — no forms, no jargon.</p>
+            <p class="text-sm uppercase text-white/60 leading-relaxed">What you do, who your customers are, and what you want the pages to do for you. A short conversation — no jargon.</p>
           </div>
           <div>
             <div class="text-5xl font-heading font-black uppercase">02</div>
@@ -190,7 +193,7 @@
       <div class="max-w-6xl mx-auto px-6">
         <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight text-center">Start a conversation</h2>
         <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-3xl mx-auto leading-relaxed text-center">
-          Tell us the first job you would like to take off your plate. We will talk through what fits your business, and what it costs, directly with you.
+          Tell us the first job you would like to take off your plate. AI is moving fast — we&rsquo;ll help you catch up and be part of it, and we&rsquo;ll talk through what fits your business, and what it costs, directly with you.
         </p>
         <div class="mt-12 grid grid-cols-1 md:grid-cols-[1.25fr_0.75fr] gap-10 md:gap-12 items-start">
           <!-- Enquiry form -->
@@ -198,7 +201,8 @@
             <input type="hidden" name="_subject" value="New package enquiry — iwillmedia" />
             <input type="hidden" name="_next" value="https://iwillmedia.co/package/thanks.html" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <!-- Auto-reply to the customer. FormSubmit only sends this when the form has an email field named exactly "email" and reCAPTCHA is left on, so there is no _captcha=false here. -->
+            <input type="hidden" name="_autoresponse" value="Thanks — we've got your enquiry. We'll be in touch the same business day.&#10;&#10;We're here to help you tackle the new world of AI — you don't need to understand it, we'll set it up for you, and we'll help you catch up and be part of it, not get left behind.&#10;&#10;— IWILLMEDIA, +61 8 7943 6159, admin@iwillmedia.co" />
             <!-- Honeypot spam trap: hidden from people, bots fill it in -->
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -233,8 +237,14 @@
             </div>
 
             <div class="mt-8">
-              <label for="contact" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Best way to reach you</label>
-              <input id="contact" type="text" name="contact" required autocomplete="tel" placeholder="Mobile or email — your choice" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+              <label for="email" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Your email</label>
+              <input id="email" type="email" name="email" required autocomplete="email" placeholder="Your email address" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+              <p class="mt-2 text-[10px] font-heading uppercase tracking-[0.25em] text-black/50">We&rsquo;ll send your reply here, the same business day.</p>
+            </div>
+
+            <div class="mt-8">
+              <label for="phone" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Mobile <span class="text-black/40">(optional)</span></label>
+              <input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="Your mobile — if you&rsquo;d rather we call" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
             </div>
 
             <div class="mt-8">
