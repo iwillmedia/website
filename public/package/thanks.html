@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanks — iwillmedia</title>
+    <meta name="description" content="Thanks — we've got your enquiry about the iwillmedia social media package. We'll be in touch the same business day." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        font-family: 'Syncopate', sans-serif;
+        background-color: #ffffff;
+        color: #000;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .font-heading {
+        font-family: 'Syncopate', sans-serif;
+      }
+      iframe[src*="leadconnectorhq.com"],
+      iframe[src*="leadconnector"],
+      #leadconnector-chat-widget,
+      .lc-chat-widget,
+      .hl-chat-widget {
+        pointer-events: auto !important;
+        z-index: 2147483647 !important;
+        touch-action: manipulation !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 flex items-center px-6 md:px-10 py-5 bg-white text-black border-b border-black/10">
+      <a href="/" class="font-heading text-base md:text-lg font-bold tracking-tight uppercase text-black">Home</a>
+      <div class="ml-auto hidden md:flex items-center gap-6">
+        <div class="w-12 h-12 rounded-full bg-black shadow-[0_10px_24px_rgba(0,0,0,0.2)]" aria-hidden="true"></div>
+        <a href="/#philosophy" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">About Us</a>
+        <a href="/#whatwedo" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">Tools</a>
+        <a href="/package" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black">Package</a>
+        <a href="/#contact" class="text-[11px] font-bold tracking-[0.35em] uppercase text-black/80 hover:text-black transition-colors">Contact</a>
+      </div>
+      <button id="menu-btn" class="md:hidden text-black z-50 relative w-10 h-10 flex items-center justify-center ml-auto" aria-label="Menu">
+        <span class="text-2xl leading-none">&#9776;</span>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-white/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8 md:hidden text-black">
+      <a href="/#philosophy" class="text-3xl font-heading font-bold uppercase">About Us</a>
+      <a href="/#whatwedo" class="text-3xl font-heading font-bold uppercase">Tools</a>
+      <a href="/package" class="text-3xl font-heading font-bold uppercase">Package</a>
+      <a href="/#contact" class="text-3xl font-heading font-bold uppercase">Contact</a>
+    </div>
+    <script>
+      document.getElementById('menu-btn').addEventListener('click', function () {
+        var m = document.getElementById('mobile-menu');
+        var open = m.classList.contains('hidden');
+        m.classList.toggle('hidden', !open);
+        m.classList.toggle('flex', open);
+      });
+      document.querySelectorAll('#mobile-menu a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var m = document.getElementById('mobile-menu');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+      });
+    </script>
+
+    <!-- Thank you -->
+    <header class="relative flex flex-col items-center justify-center overflow-hidden px-4 bg-white text-black pt-32 pb-20 md:pt-40 md:pb-28">
+      <div class="z-10 text-center flex flex-col items-center w-full max-w-6xl">
+        <p class="text-[11px] md:text-sm font-heading uppercase tracking-[0.35em] text-black/60">iwillmedia — Social Media Package</p>
+        <h1 class="mt-6 text-4xl md:text-6xl font-heading font-black uppercase tracking-tight leading-tight">
+          Thanks — we&rsquo;ve got your enquiry.
+        </h1>
+        <p class="mt-8 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
+          Thanks for telling us the first job you&rsquo;d like off your plate. We&rsquo;ve got your enquiry and we&rsquo;ll be in touch the same business day, at the number or email you gave us.
+        </p>
+        <p class="mt-4 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-4xl leading-relaxed">
+          If you don&rsquo;t hear from us by the end of the business day, give us a call — something may have gone astray.
+        </p>
+      </div>
+    </header>
+
+    <!-- Next step -->
+    <section class="relative z-10 py-24 md:py-32 bg-black text-white">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">One next step</h2>
+        <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-white/60 max-w-3xl mx-auto leading-relaxed">
+          Rather chat now? Message us on Messenger and we&rsquo;ll pick it up from there.
+        </p>
+        <div class="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
+          <a href="https://m.me/iwillmedia.co?text=Hi%2C%20I%27ve%20just%20sent%20an%20enquiry%20about%20the%20social%20media%20package." target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-white text-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] hover:bg-white/80 transition-colors">Message us on Messenger</a>
+          <a href="/package" class="inline-flex items-center justify-center border border-white px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-white hover:bg-white hover:text-black transition-colors">Back to the package</a>
+        </div>
+        <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+          <a href="tel:+61879436159" class="text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-white hover:text-white/60 transition-colors">+61 8 7943 6159</a>
+          <a href="mailto:admin@iwillmedia.co" class="text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-white hover:text-white/60 transition-colors">admin@iwillmedia.co</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / footer -->
+    <section id="contact" class="relative z-10 bg-black text-white py-20 md:py-28 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-start">
+          <div>
+            <div class="font-heading text-5xl md:text-6xl font-black uppercase leading-tight">Contact</div>
+            <p class="mt-6 text-xs md:text-sm text-white/60 uppercase tracking-[0.25em] max-w-xs">We&rsquo;re here when your business needs us.</p>
+            <p class="mt-3 text-xs md:text-sm text-white/60 uppercase tracking-[0.25em] max-w-xs">Your business doesn&rsquo;t stop. Neither do we. Reach out anytime — we&rsquo;re available 24/7.</p>
+          </div>
+          <div class="md:border-l md:border-white/10 md:pl-10">
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Direct</div>
+              <a href="tel:+61879436159" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">+61 8 7943 6159</a>
+            </div>
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Signal</div>
+              <a href="mailto:admin@iwillmedia.co" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">admin@iwillmedia.co</a>
+            </div>
+            <div class="mb-8">
+              <div class="text-[10px] font-heading uppercase tracking-[0.4em] text-white/40 mb-2">Network</div>
+              <a href="https://www.iwillmedia.co" class="text-lg md:text-xl font-heading font-bold uppercase text-white hover:text-white/80 transition-colors">www.iwillmedia.co</a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-16 flex items-center justify-between text-[10px] font-heading uppercase tracking-[0.35em] text-white/40">
+          <span>© 2025 IWILLMEDIA SYS.ENG</span>
+          <span>AUST_ARC_NATIVE • SYDNEY / NSW</span>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="https://www.linkedin.com/in/iwillmediaco/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">LinkedIn</a>
+          <a href="https://www.instagram.com/iwillmediaco/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Instagram</a>
+          <a href="#" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">X</a>
+          <a href="https://www.facebook.com/iwillmedia.co/" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Facebook</a>
+          <a href="/terms.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Terms &amp; Conditions</a>
+          <a href="/privacy.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Privacy Policy</a>
+          <a href="/help.html" class="inline-flex items-center justify-center border border-white/40 px-4 py-2 text-[10px] font-heading uppercase tracking-[0.35em] text-white/80 hover:text-white hover:border-white transition-colors">Help Center &amp; FAQs</a>
+        </div>
+      </div>
+    </section>
+    <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="696c64e6639c1477f47c638d"></script>
+  </body>
+</html>

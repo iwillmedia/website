@@ -187,15 +187,89 @@
 
     <!-- Enquire -->
     <section id="enquire" class="relative z-10 py-24 md:py-32 bg-white text-black">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight">Start a conversation</h2>
-        <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-3xl mx-auto leading-relaxed">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tight text-center">Start a conversation</h2>
+        <p class="mt-6 text-[11px] md:text-sm font-heading uppercase text-black/70 max-w-3xl mx-auto leading-relaxed text-center">
           Tell us the first job you would like to take off your plate. We will talk through what fits your business, and what it costs, directly with you.
         </p>
-        <div class="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
-          <a href="https://www.facebook.com/iwillmedia.co/" class="inline-flex items-center justify-center bg-black text-white px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] hover:bg-black/80 transition-colors">Send us a Facebook message</a>
-          <a href="mailto:admin@iwillmedia.co" class="inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">admin@iwillmedia.co</a>
-          <a href="tel:+61879436159" class="inline-flex items-center justify-center border border-black px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:bg-black hover:text-white transition-colors">+61 8 7943 6159</a>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-[1.25fr_0.75fr] gap-10 md:gap-12 items-start">
+          <!-- Enquiry form -->
+          <form action="https://formsubmit.co/admin@iwillmedia.co" method="POST" class="text-left">
+            <input type="hidden" name="_subject" value="New package enquiry — iwillmedia" />
+            <input type="hidden" name="_next" value="https://iwillmedia.co/package/thanks.html" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <!-- Honeypot spam trap: hidden from people, bots fill it in -->
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <fieldset>
+              <legend class="text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">What&rsquo;s the first job you&rsquo;d like off your plate?</legend>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="job" value="Posting regularly" required class="peer sr-only" />
+                  <span class="inline-flex items-center justify-center min-h-[48px] border border-black px-5 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.2em] text-black peer-checked:bg-black peer-checked:text-white transition-colors">Posting regularly</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="job" value="Answering comments and messages" required class="peer sr-only" />
+                  <span class="inline-flex items-center justify-center min-h-[48px] border border-black px-5 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.2em] text-black peer-checked:bg-black peer-checked:text-white transition-colors">Answering comments &amp; messages</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="job" value="Following up enquiries" required class="peer sr-only" />
+                  <span class="inline-flex items-center justify-center min-h-[48px] border border-black px-5 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.2em] text-black peer-checked:bg-black peer-checked:text-white transition-colors">Following up enquiries</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="job" value="Missed calls" required class="peer sr-only" />
+                  <span class="inline-flex items-center justify-center min-h-[48px] border border-black px-5 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.2em] text-black peer-checked:bg-black peer-checked:text-white transition-colors">Missed calls</span>
+                </label>
+              </div>
+              <label for="job-details" class="sr-only">In your own words (optional)</label>
+              <input id="job-details" type="text" name="job_details" placeholder="In your own words&hellip; (optional)" class="mt-4 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+            </fieldset>
+
+            <div class="mt-8">
+              <label for="name" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Your name</label>
+              <input id="name" type="text" name="name" required autocomplete="name" placeholder="e.g. Will Rogers" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+            </div>
+
+            <div class="mt-8">
+              <label for="contact" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Best way to reach you</label>
+              <input id="contact" type="text" name="contact" required autocomplete="tel" placeholder="Mobile or email — your choice" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+            </div>
+
+            <div class="mt-8">
+              <label for="business" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Business name</label>
+              <input id="business" type="text" name="business" required autocomplete="organization" placeholder="Your business" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+            </div>
+
+            <div class="mt-8">
+              <label for="page" class="block text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Facebook page / website <span class="text-black/40">(optional)</span></label>
+              <input id="page" type="text" name="page" autocomplete="url" placeholder="So we can have a look before we reply" class="mt-3 w-full min-h-[48px] border border-black/60 px-4 py-3 text-sm font-heading uppercase placeholder:text-black/40 bg-white text-black" />
+            </div>
+
+            <button type="submit" class="mt-10 w-full inline-flex items-center justify-center min-h-[56px] bg-black text-white px-8 py-4 text-[11px] font-heading font-bold uppercase tracking-[0.35em] hover:bg-black/80 transition-colors">Send enquiry</button>
+            <p class="mt-4 text-[10px] font-heading uppercase tracking-[0.25em] text-black/50 text-center">No obligation. No spam. We reply the same business day.</p>
+          </form>
+
+          <!-- Other ways to reach us -->
+          <aside class="border border-black/60 p-8 md:p-10">
+            <h3 class="text-[11px] md:text-xs font-heading font-bold uppercase tracking-[0.35em] text-black">Prefer to chat?</h3>
+            <p class="mt-4 text-[11px] md:text-xs font-heading uppercase text-black/70 leading-relaxed">
+              Message us on Messenger and we will pick it up from there. We reply the same business day.
+            </p>
+            <a href="https://m.me/iwillmedia.co?text=Hi%2C%20I%27m%20interested%20in%20the%20done-for-you%20social%20media%20package." target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center w-full min-h-[48px] bg-black text-white px-6 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.35em] hover:bg-black/80 transition-colors">Message us on Messenger</a>
+            <p class="mt-3 text-[10px] font-heading uppercase tracking-[0.25em] text-black/40 text-center">Opens Messenger — you will need to be logged in to Facebook.</p>
+
+            <div class="mt-8 border-t border-black/10 pt-8">
+              <span aria-disabled="true" class="inline-flex items-center justify-center w-full min-h-[48px] border border-black/20 px-6 py-3 text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black/30 bg-black/5 cursor-not-allowed">WhatsApp — coming soon</span>
+              <p class="mt-3 text-[10px] font-heading uppercase tracking-[0.25em] text-black/40 text-center">We are adding WhatsApp next.</p>
+            </div>
+
+            <div class="mt-8 border-t border-black/10 pt-8 space-y-3 text-center">
+              <a href="tel:+61879436159" class="block text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:text-black/60 transition-colors">+61 8 7943 6159</a>
+              <a href="mailto:admin@iwillmedia.co" class="block text-[11px] font-heading font-bold uppercase tracking-[0.35em] text-black hover:text-black/60 transition-colors">admin@iwillmedia.co</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
