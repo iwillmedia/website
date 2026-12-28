@@ -6,86 +6,541 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Audrey — AU Product Tester</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
+      --paper: #FFF6E9;
+      --paper-card: #FFFDF7;
+      --ink: #1E1E24;
+      --coral: #FF5D47;
+      --mustard: #FFB627;
+      --teal: #2EC4B6;
+      --stamp-go: #12805C;
+      --stamp-test: #B97A0F;
+      --stamp-skip: #D63A2A;
     }
     html, body {
-      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(30, 30, 36, 0.055) 1px, transparent 1.1px);
+      background-size: 22px 22px;
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: "Archivo Black", "Archivo", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0.01em;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
     }
+    ::selection {
+      background: var(--mustard);
+      color: var(--ink);
+    }
+
+    /* ---------- Cards & panels ---------- */
     .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 rgba(30, 30, 36, 0.9);
     }
+    .panel {
+      background: #FFF3DC;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+    }
+    .panel-flat {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+    }
+
+    /* ---------- Inputs ---------- */
     .input-base {
       width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
       padding: 0.5rem 0.7rem;
       font-size: 0.875rem;
       line-height: 1.25rem;
-      color: #0f172a;
-      background-color: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      transition: box-shadow 0.12s ease, transform 0.12s ease, background-color 0.12s ease;
+    }
+    .input-base::placeholder {
+      color: rgba(30, 30, 36, 0.35);
+      font-weight: 500;
     }
     .input-base:focus {
       outline: none;
-      border-color: #0f766e;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      background-color: #FFFDF4;
+      box-shadow: 3px 3px 0 var(--ink);
     }
+    select.input-base {
+      font-weight: 600;
+    }
+    label {
+      color: var(--ink);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn-coral:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .btn-coral:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 3px 3px 0 rgba(30, 30, 36, 0.35);
+    }
+    .btn-ink:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.35);
+    }
+    .btn-ink:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(30, 30, 36, 0.35);
+    }
+    .btn-paper {
+      background: var(--paper-card);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn-paper:hover {
+      background: var(--mustard);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .btn-paper:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn-teal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .btn-teal:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn-linkish {
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--coral);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .btn-linkish:hover {
+      color: var(--coral);
+    }
+
+    /* ---------- Verdict badges (header pill, scorecard, pipeline) ---------- */
     .badge-go {
-      background-color: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+      background-color: var(--teal);
+      color: var(--ink);
+      border: 2px solid var(--ink);
     }
     .badge-test {
-      background-color: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
+      background-color: var(--mustard);
+      color: var(--ink);
+      border: 2px solid var(--ink);
     }
     .badge-skip {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
+      background-color: var(--coral);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
     }
+
+    /* ---------- Section headings ---------- */
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      margin-right: 0.55rem;
+      background: var(--ink);
+      color: var(--mustard);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      font-size: 1rem;
+      line-height: 1;
+      vertical-align: -0.42rem;
+      box-shadow: 3px 3px 0 rgba(30, 30, 36, 0.3);
+    }
+    main h2 {
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    aside h2 {
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      color: var(--ink);
+    }
+
+    /* ---------- KPI tiles ---------- */
+    .kpi {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.9);
+    }
+    .kpi-hero {
+      background: var(--mustard);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(30, 30, 36, 0.62);
+    }
+    .kpi-hero .kpi-label {
+      color: rgba(30, 30, 36, 0.72);
+    }
+    .kpi-value {
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(30, 30, 36, 0.6);
+      margin-top: 0.1rem;
+    }
+
+    /* ---------- Rubber-stamp verdict ---------- */
+    #verdictBanner {
+      background: var(--paper-card) !important;
+      border: 2px solid var(--ink) !important;
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 rgba(30, 30, 36, 0.9);
+      color: var(--ink) !important;
+    }
+    #verdictTitle {
+      display: inline-block;
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 1.1rem 0.45rem;
+      border: 4px solid currentColor;
+      border-radius: 10px;
+      transform: rotate(-4deg);
+      box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.65);
+      opacity: 0.94;
+      mix-blend-mode: multiply;
+    }
+    #verdictBanner.border-emerald-400 #verdictTitle { color: var(--stamp-go); }
+    #verdictBanner.border-amber-400 #verdictTitle { color: var(--stamp-test); }
+    #verdictBanner.border-red-400 #verdictTitle { color: var(--stamp-skip); }
+    #verdictBanner.border-emerald-400 { box-shadow: 6px 6px 0 var(--stamp-go); }
+    #verdictBanner.border-amber-400 { box-shadow: 6px 6px 0 var(--stamp-test); }
+    #verdictBanner.border-red-400 { box-shadow: 6px 6px 0 var(--stamp-skip); }
+
+    /* ---------- Margin rule banner (JS sets state classes) ---------- */
+    #marginRuleBanner {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.9);
+      color: var(--ink);
+    }
+    #marginRuleBanner.bg-emerald-50 { background: #DFF5EA; }
+    #marginRuleBanner.bg-amber-50 { background: #FFEDBE; }
+    #marginRuleBanner.bg-red-50 { background: #FFE0D9; }
+    #marginRuleIcon {
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      font-size: 1.3rem;
+    }
+
+    /* ---------- Offer rows & price tags (JS toggles row classes) ---------- */
+    #soloFreeRow, #soloPaidRow, #kitFreeRow, #kitPaidRow {
+      border: 2px solid var(--ink) !important;
+      border-radius: 12px;
+    }
+    #soloFreeRow.bg-teal-50\/60, #soloPaidRow.bg-teal-50\/60,
+    #kitFreeRow.bg-teal-50\/70, #kitPaidRow.bg-teal-50\/70 {
+      background: #D9F6F1 !important;
+      box-shadow: 3px 3px 0 rgba(30, 30, 36, 0.85);
+      opacity: 1 !important;
+    }
+    #soloFreeRow.bg-slate-50\/50, #soloPaidRow.bg-slate-50\/50,
+    #kitFreeRow.bg-white, #kitPaidRow.bg-white {
+      background: #FFFFFF;
+    }
+    [id$="AppliesBadge"] {
+      background: var(--ink) !important;
+      color: var(--mustard) !important;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.1rem 0.4rem;
+    }
+    #soloPriceTag, #kitPriceTag {
+      background: var(--ink);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      transform: rotate(1.5deg);
+    }
+    #kitPriceTag {
+      background: var(--mustard);
+      color: var(--ink);
+      transform: rotate(-1.5deg);
+    }
+
+    /* ---------- Stacked bars (segments coloured by JS via utility classes) ---------- */
+    #soloStackedBar, #kitStackedBar {
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+      background: #FFFFFF;
+      height: 0.95rem;
+    }
+    #soloStackedBar .bg-slate-400, #kitStackedBar .bg-slate-400 { background-color: #8A8A93; }
+    #soloStackedBar .bg-amber-400, #kitStackedBar .bg-amber-400 { background-color: var(--mustard); }
+    #soloStackedBar .bg-rose-400, #kitStackedBar .bg-rose-400 { background-color: var(--coral); }
+    #soloStackedBar .bg-teal-600, #kitStackedBar .bg-teal-600 { background-color: var(--teal); }
+    #soloStackedBar .bg-red-500, #kitStackedBar .bg-red-500 { background-color: var(--stamp-skip); }
+
+    /* ---------- Scorecard (JS-rendered) ---------- */
+    #scorecardList > div {
+      background: #FFFFFF !important;
+      border: 2px solid var(--ink) !important;
+      border-radius: 14px !important;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.9);
+      padding: 1rem !important;
+    }
+    #scorecardList button[data-filter-status] {
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--paper-card);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+    #scorecardList button[data-filter-status]:hover {
+      background: #FFE9BD;
+    }
+    #scorecardList button[data-filter-status].bg-emerald-600 {
+      background: var(--teal);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    #scorecardList button[data-filter-status].bg-amber-500 {
+      background: var(--mustard);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    #scorecardList button[data-filter-status].bg-red-600 {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    #scorecardList .inline-flex {
+      border: 2px solid var(--ink) !important;
+      background: var(--paper) !important;
+      border-radius: 11px !important;
+    }
+    #scorecardList span.bg-slate-200 {
+      background: var(--ink);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+    }
+    #scorecardList span.bg-emerald-600, #scorecardList span.bg-amber-500, #scorecardList span.bg-red-600 {
+      border: 2px solid var(--ink) !important;
+      border-radius: 7px;
+      color: var(--ink);
+    }
+    #scorecardList span.bg-emerald-600 { background: var(--teal); }
+    #scorecardList span.bg-amber-500 { background: var(--mustard); }
+    #scorecardList span.bg-red-600 { background: var(--coral); color: #FFFFFF; }
+
+    /* ---------- Pipeline cards (JS-rendered) ---------- */
+    #pipelineContainer > div {
+      background: #FFFFFF !important;
+      border: 2px solid var(--ink) !important;
+      border-radius: 14px !important;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.9);
+    }
+    #pipelineContainer > div.border-teal-500 {
+      background: #FFF3DC !important;
+      box-shadow: 4px 4px 0 var(--teal);
+    }
+    #pipelineContainer button[data-load-id] {
+      background: var(--ink);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      font-weight: 800;
+    }
+    #pipelineContainer button[data-load-id]:hover { background: #34343E; }
+    #pipelineContainer button[data-dup-id] {
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      font-weight: 800;
+    }
+    #pipelineContainer button[data-dup-id]:hover { background: var(--mustard); }
+    #pipelineContainer button[data-del-id] {
+      background: var(--paper-card);
+      color: var(--stamp-skip);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      font-weight: 800;
+    }
+    #pipelineContainer button[data-del-id]:hover { background: #FFE0D9; }
+    #pipelineContainer span.bg-violet-100, #sampleChip {
+      background: var(--teal) !important;
+      color: var(--ink) !important;
+      border: 2px solid var(--ink) !important;
+      border-radius: 7px;
+    }
+    #pipelineCount {
+      background: var(--mustard);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-weight: 800;
+    }
+
+    /* ---------- Test plan / lift note ---------- */
+    #kitVsSoloLift {
+      border: 2px solid var(--ink) !important;
+      background: #FFF3DC !important;
+      border-radius: 12px;
+    }
+    #kitVsSoloLift .text-teal-800 { color: var(--stamp-go); }
+    #testPlanBody p {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 3px 3px 0 rgba(30, 30, 36, 0.85);
+    }
+    #testPlanBody p.bg-red-50 {
+      background: #FFE0D9;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ---------- Modal & toast ---------- */
+    #confirmModal > div {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 rgba(30, 30, 36, 0.9);
+    }
+    #confirmOkBtn {
+      background: var(--coral);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 800;
+    }
+    #confirmCancelBtn {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    #toast > div {
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.4);
+    }
+
+    /* ---------- Scrollbars ---------- */
     .thin-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
     }
     .thin-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
     .thin-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: var(--ink);
       border-radius: 9999px;
+      border: 2px solid var(--paper);
     }
     .thin-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: var(--coral);
     }
+
+    /* ---------- Header ---------- */
+    .brand-mark {
+      background: var(--coral);
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-3deg);
+    }
+    .brand-name {
+      font-family: "Archivo Black", "Archivo", sans-serif;
+      font-size: 1.45rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    /* ---------- JS-injected helper text ---------- */
+    #soloPostageCalc .text-teal-800, #kitPostageCalc .text-teal-800 { color: var(--stamp-go); }
+    #soloPostageCalc .text-red-700, #kitPostageCalc .text-red-700 { color: var(--stamp-skip); }
+    #kitThresholdNote { color: rgba(30, 30, 36, 0.66); font-weight: 700; }
+    #soloThresholdNote, #kitThresholdNote { font-weight: 600; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-30 bg-[#FFF6E9]/95 backdrop-blur border-b-2 border-[#1E1E24]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0">
+        <div class="brand-mark w-10 h-10 text-white flex items-center justify-center shrink-0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/><path d="m9 12.5 2 2 4-4" stroke-width="1.8"/></svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">
+          <h1 class="brand-name truncate">
             Audrey
           </h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate leading-tight">
+          <p class="text-[11px] sm:text-xs font-bold truncate leading-tight" style="color:rgba(30,30,36,.55)">
             AU Product Tester — Scorecard &amp; Margin Calculator
           </p>
         </div>
@@ -93,10 +548,10 @@
 
       <!-- Top Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btnNewTop" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors">
+        <button id="btnNewTop" type="button" class="btn btn-coral px-3 py-1.5 text-xs">
           + New Product
         </button>
-        <button id="btnExportTop" type="button" class="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+        <button id="btnExportTop" type="button" class="btn btn-paper hidden sm:inline-block px-3 py-1.5 text-xs">
           Export CSV
         </button>
       </div>
@@ -112,10 +567,10 @@
         <div class="card p-3.5 sm:p-4">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div>
-              <h2 class="text-sm font-bold text-slate-900">Saved Pipeline</h2>
+              <h2 class="text-base">Saved Pipeline</h2>
               <p id="savedStatusText" class="text-[11px] text-slate-500">Stored in this browser only</p>
             </div>
-            <span id="pipelineCount" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold tabular-nums">0</span>
+            <span id="pipelineCount" class="px-2 py-0.5 rounded-full text-xs tabular-nums">0</span>
           </div>
 
           <!-- Pipeline List -->
@@ -123,13 +578,13 @@
 
           <!-- Action Buttons -->
           <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
-            <button id="btnNewProduct" type="button" class="w-full px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors">
+            <button id="btnNewProduct" type="button" class="btn btn-coral w-full px-3 py-2 text-xs">
               + New Product
             </button>
-            <button id="btnSaveProduct" type="button" class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+            <button id="btnSaveProduct" type="button" class="btn btn-ink w-full px-3 py-2 text-xs">
               Save / Update Current
             </button>
-            <button id="btnExportSide" type="button" class="w-full px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+            <button id="btnExportSide" type="button" class="btn btn-paper w-full px-3 py-2 text-xs">
               Export Pipeline CSV
             </button>
           </div>
@@ -146,37 +601,37 @@
             <div class="flex-1 min-w-0">
               <label for="inputName" class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Product Name</label>
               <div class="flex items-center gap-2">
-                <input id="inputName" type="text" class="w-full text-lg sm:text-xl font-bold text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-teal-600 focus:bg-white rounded-lg px-2 py-1 -mx-2 focus:outline-none focus:ring-2 focus:ring-teal-600/15 transition-colors" placeholder="e.g., No-Gel Pet Cooling Mat (Hot Day Kit)" />
-                <span id="sampleChip" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold uppercase tracking-wide">Sample</span>
+                <input id="inputName" type="text" class="font-display w-full text-lg sm:text-xl text-[#1E1E24] bg-transparent border-2 border-transparent hover:border-[#1E1E24]/30 focus:border-[#1E1E24] focus:bg-white rounded-lg px-2 py-1 -mx-2 focus:outline-none transition-colors" placeholder="e.g., No-Gel Pet Cooling Mat (Hot Day Kit)" />
+                <span id="sampleChip" class="hidden shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">Sample</span>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0 sm:pt-5">
-              <span id="headerScorePill" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 tabular-nums">0/12</span>
+              <span id="headerScorePill" class="px-2.5 py-1 rounded-full bg-[#FFB627] border-2 border-[#1E1E24] text-xs font-extrabold text-[#1E1E24] tabular-nums">0/12</span>
               <span id="headerVerdictBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase badge-test">TEST</span>
             </div>
           </div>
 
           <!-- Top Live Summary Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-              <div class="text-[11px] font-medium text-slate-500">Solo Landed</div>
-              <div id="kpiSoloLanded" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
-              <div id="kpiSoloShip" class="text-[11px] text-slate-500 tabular-nums">AusPost –</div>
+            <div class="kpi">
+              <div class="kpi-label">Solo Landed</div>
+              <div id="kpiSoloLanded" class="kpi-value tabular-nums">A$0.00</div>
+              <div id="kpiSoloShip" class="kpi-sub tabular-nums">AusPost –</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-              <div class="text-[11px] font-medium text-slate-500">Kit Landed</div>
-              <div id="kpiKitLanded" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
-              <div id="kpiKitShip" class="text-[11px] text-slate-500 tabular-nums">AusPost –</div>
+            <div class="kpi">
+              <div class="kpi-label">Kit Landed</div>
+              <div id="kpiKitLanded" class="kpi-value tabular-nums">A$0.00</div>
+              <div id="kpiKitShip" class="kpi-sub tabular-nums">AusPost –</div>
             </div>
-            <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-3">
-              <div class="text-[11px] font-medium text-teal-800">Kit TRUE Pre-Ad Profit</div>
-              <div id="kpiKitProfit" class="text-base sm:text-lg font-bold text-teal-900 tabular-nums mt-0.5">A$0.00</div>
-              <div id="kpiKitProfitSub" class="text-[11px] font-semibold text-teal-700 tabular-nums">–</div>
+            <div class="kpi kpi-hero">
+              <div class="kpi-label">Kit TRUE Pre-Ad Profit</div>
+              <div id="kpiKitProfit" class="kpi-value tabular-nums">A$0.00</div>
+              <div id="kpiKitProfitSub" class="kpi-sub tabular-nums">–</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-              <div class="text-[11px] font-medium text-slate-500">Max CPA (Kit)</div>
-              <div id="kpiMaxCpa" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
-              <div id="kpiBeRoas" class="text-[11px] text-slate-500 tabular-nums">Break-even ROAS –</div>
+            <div class="kpi">
+              <div class="kpi-label">Max CPA (Kit)</div>
+              <div id="kpiMaxCpa" class="kpi-value tabular-nums">A$0.00</div>
+              <div id="kpiBeRoas" class="kpi-sub tabular-nums">Break-even ROAS –</div>
             </div>
           </div>
         </section>
@@ -196,8 +651,8 @@
         <section class="card p-4 sm:p-5">
           <div class="flex items-start justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-base font-bold text-slate-900">
-                1. Landed Cost &amp; AusPost Calculator
+              <h2 class="text-lg">
+                <span class="sec-num">1</span>Landed Cost &amp; AusPost Calculator
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">Supplier USD costs converted to AUD with your freight/import buffer, plus domestic Parcel Post (July 2026 rates) worked out from parcel weight.</p>
             </div>
@@ -223,7 +678,7 @@
               <input id="inputFxRate" type="number" step="0.0001" min="0.01" class="input-base tabular-nums" />
               <div class="flex items-center justify-between mt-1">
                 <span id="fxStatusText" class="text-[11px] text-slate-500">Manual rate</span>
-                <button id="btnFxRefresh" type="button" class="text-[11px] font-semibold text-teal-700 hover:text-teal-800">Get live rate</button>
+                <button id="btnFxRefresh" type="button" class="btn-linkish text-[11px]">Get live rate</button>
               </div>
             </div>
             <div>
@@ -245,7 +700,7 @@
           <!-- Weight-based postage panels -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
             <!-- Solo postage -->
-            <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/40">
+            <div class="panel p-3.5">
               <div class="text-xs font-bold text-slate-800 mb-2">Solo Parcel — Weight &amp; Size</div>
               <div class="grid grid-cols-4 gap-2">
                 <div>
@@ -273,7 +728,7 @@
             </div>
 
             <!-- Kit postage -->
-            <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/40">
+            <div class="panel p-3.5">
               <div class="text-xs font-bold text-slate-800 mb-2">Kit Parcel — Weight &amp; Size</div>
               <div class="grid grid-cols-4 gap-2">
                 <div>
@@ -303,19 +758,19 @@
 
           <!-- Landed Cost Output Boxes -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+            <div class="panel-flat p-3.5 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs font-semibold text-slate-600">Landed Cost (Solo)</div>
                 <div id="soloLandedFormula" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">–</div>
               </div>
-              <div id="outSoloLanded" class="text-xl font-bold text-slate-900 tabular-nums shrink-0">A$0.00</div>
+              <div id="outSoloLanded" class="font-display text-2xl tabular-nums shrink-0">A$0.00</div>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+            <div class="panel-flat p-3.5 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs font-semibold text-slate-600">Landed Cost (Kit)</div>
                 <div id="kitLandedFormula" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">–</div>
               </div>
-              <div id="outKitLanded" class="text-xl font-bold text-slate-900 tabular-nums shrink-0">A$0.00</div>
+              <div id="outKitLanded" class="font-display text-2xl tabular-nums shrink-0">A$0.00</div>
             </div>
           </div>
         </section>
@@ -324,8 +779,8 @@
         <section class="card p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-base font-bold text-slate-900">
-                2. Solo vs. Bundle TRUE Margin Check
+              <h2 class="text-lg">
+                <span class="sec-num">2</span>Solo vs. Bundle TRUE Margin Check
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">What's really left before Meta ads — after landed cost, AusPost, a returns allowance and payment fees. Not just the sticker margin.</p>
             </div>
@@ -363,7 +818,7 @@
           </div>
 
           <!-- Deductions row -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 rounded-xl border border-slate-200 bg-slate-50/50 p-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 panel p-3">
             <div>
               <label for="inputReturnsPct" class="block text-xs font-medium text-slate-700 mb-1">Returns Allowance (% of price)</label>
               <div class="relative">
@@ -408,7 +863,7 @@
           <!-- Side-by-Side Margin Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Solo Column -->
-            <div class="rounded-xl border border-slate-200 p-4 bg-white">
+            <div class="panel-flat p-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <h3 class="text-sm font-bold text-slate-900">Solo Offer</h3>
@@ -462,7 +917,7 @@
             </div>
 
             <!-- Kit Column -->
-            <div class="rounded-xl border-2 border-teal-200/80 p-4 bg-teal-50/20">
+            <div class="panel p-4">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <h3 class="text-sm font-bold text-slate-900">Kit / Bundle Offer</h3>
@@ -499,7 +954,7 @@
                   <div id="kitPaidDed" class="text-[11px] text-slate-500 mt-1 tabular-nums">–</div>
                 </div>
 
-                <div class="rounded-lg p-3 bg-white border border-teal-200">
+                <div class="rounded-xl p-3 bg-white border-2 border-[#1E1E24]">
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <div class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Max CPA (Applied, Break-Even)</div>
@@ -536,14 +991,14 @@
         <section class="card p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-base font-bold text-slate-900">
-                3. 6-Filter Scorecard
+              <h2 class="text-lg">
+                <span class="sec-num">3</span>6-Filter Scorecard
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">Sabri Suby &amp; Davie Fogarty check. Pass = 2 pts · Watch = 1 pt · Fail = 0 pts. Margin is scored automatically from your numbers.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <div class="text-right">
-                <div id="scorecardTotalText" class="text-lg font-bold text-slate-900 tabular-nums leading-none">0 / 12</div>
+                <div id="scorecardTotalText" class="font-display text-xl text-[#1E1E24] tabular-nums leading-none">0 / 12</div>
                 <div class="text-[10px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Scorecard</div>
               </div>
               <span id="scorecardVerdictBadge" class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide badge-test">TEST</span>
@@ -553,17 +1008,17 @@
           <div id="scorecardList" class="space-y-3"></div>
 
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-600">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><strong>GO:</strong> 10–12 with Meta Ad-Safe and Margin both Pass</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><strong>TEST:</strong> everything in between</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span><strong>SKIP:</strong> 5 or under, or Fail on Meta Ad-Safe or Margin</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2EC4B6] border border-[#1E1E24]"></span><strong>GO:</strong> 10–12 with Meta Ad-Safe and Margin both Pass</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FFB627] border border-[#1E1E24]"></span><strong>TEST:</strong> everything in between</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF5D47] border border-[#1E1E24]"></span><strong>SKIP:</strong> 5 or under, or Fail on Meta Ad-Safe or Margin</span>
           </div>
         </section>
 
         <!-- Section 4: Test Plan -->
         <section class="card p-4 sm:p-5">
           <div class="mb-3">
-            <h2 class="text-base font-bold text-slate-900">
-              4. Test Plan
+            <h2 class="text-lg">
+              <span class="sec-num">4</span>Test Plan
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Auto-generated from your kit Max CPA — so the spend rules are set before emotion gets a vote.</p>
           </div>
@@ -574,17 +1029,17 @@
         <!-- Section 5: Competitor & Ad Angles Log -->
         <section class="card p-4 sm:p-5">
           <div class="mb-4">
-            <h2 class="text-base font-bold text-slate-900">
-              5. Competitor &amp; Ad Angles Log
+            <h2 class="text-lg">
+              <span class="sec-num">5</span>Competitor &amp; Ad Angles Log
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Keep marketplace price floors, local DTC benchmarks, hooks, and your bridge-page offer in one place.</p>
           </div>
 
           <!-- One-click checks -->
           <div class="flex flex-wrap gap-2 mb-4">
-            <a id="linkAdLibrary" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">Meta Ad Library (AU) ↗</a>
-            <a id="linkGoogleBuy" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">Google: buy in Australia ↗</a>
-            <a id="linkAlibaba" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">Alibaba ↗</a>
+            <a id="linkAdLibrary" href="#" target="_blank" rel="noopener" class="btn btn-ink px-3 py-2 text-xs">Meta Ad Library (AU) ↗</a>
+            <a id="linkGoogleBuy" href="#" target="_blank" rel="noopener" class="btn btn-paper px-3 py-2 text-xs">Google: buy in Australia ↗</a>
+            <a id="linkAlibaba" href="#" target="_blank" rel="noopener" class="btn btn-paper px-3 py-2 text-xs">Alibaba ↗</a>
           </div>
 
           <div class="space-y-4">
@@ -601,7 +1056,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <label class="block text-xs font-semibold text-slate-700">3–5 Ad Hook / Angle Ideas</label>
-                <button id="btnAddAngle" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-800">
+                <button id="btnAddAngle" type="button" class="btn-linkish text-xs">
                   + Add Angle
                 </button>
               </div>
@@ -619,8 +1074,15 @@
     </div>
   </div>
 
+  <footer class="border-t-2 border-[#1E1E24] mt-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+      <span class="font-display text-sm tracking-wide">Audrey</span>
+      <span class="text-xs font-semibold" style="color:rgba(30,30,36,.6)">Audrey — AU Product Tester · iwillmedia.co</span>
+    </div>
+  </footer>
+
   <!-- Confirmation Modal -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1E1E24]/50 backdrop-blur-[1px] p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-5">
       <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
       <p id="confirmMessage" class="text-sm text-slate-600 mt-1.5"></p>
