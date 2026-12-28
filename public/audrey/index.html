@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Audrey — AU Product Tester</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .input-base {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: #0f172a;
+      background-color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-base:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .badge-go {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .badge-test {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .badge-skip {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/><path d="m9 12.5 2 2 4-4" stroke-width="1.8"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">
+            Audrey
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate leading-tight">
+            AU Product Tester — Scorecard &amp; Margin Calculator
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnNewTop" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors">
+          + New Product
+        </button>
+        <button id="btnExportTop" type="button" class="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+          Export CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl w-full mx-auto flex-1 px-4 sm:px-6 py-5 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Sidebar: Saved Pipeline -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-3">
+        <div class="card p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Saved Pipeline</h2>
+              <p id="savedStatusText" class="text-[11px] text-slate-500">Stored in this browser only</p>
+            </div>
+            <span id="pipelineCount" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold tabular-nums">0</span>
+          </div>
+
+          <!-- Pipeline List -->
+          <div id="pipelineContainer" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible lg:max-h-[520px] lg:overflow-y-auto thin-scroll pb-1 lg:pb-0"></div>
+
+          <!-- Action Buttons -->
+          <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
+            <button id="btnNewProduct" type="button" class="w-full px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors">
+              + New Product
+            </button>
+            <button id="btnSaveProduct" type="button" class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+              Save / Update Current
+            </button>
+            <button id="btnExportSide" type="button" class="w-full px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+              Export Pipeline CSV
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 px-1">Everything is saved in this browser (localStorage). Nothing is sent to a server.</p>
+      </aside>
+
+      <!-- Main Editor Column -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+
+        <!-- Selected Product Header Card -->
+        <section class="card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+            <div class="flex-1 min-w-0">
+              <label for="inputName" class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Product Name</label>
+              <div class="flex items-center gap-2">
+                <input id="inputName" type="text" class="w-full text-lg sm:text-xl font-bold text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-teal-600 focus:bg-white rounded-lg px-2 py-1 -mx-2 focus:outline-none focus:ring-2 focus:ring-teal-600/15 transition-colors" placeholder="e.g., No-Gel Pet Cooling Mat (Hot Day Kit)" />
+                <span id="sampleChip" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold uppercase tracking-wide">Sample</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 sm:pt-5">
+              <span id="headerScorePill" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 tabular-nums">0/12</span>
+              <span id="headerVerdictBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase badge-test">TEST</span>
+            </div>
+          </div>
+
+          <!-- Top Live Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-medium text-slate-500">Solo Landed</div>
+              <div id="kpiSoloLanded" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
+              <div id="kpiSoloShip" class="text-[11px] text-slate-500 tabular-nums">AusPost –</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-medium text-slate-500">Kit Landed</div>
+              <div id="kpiKitLanded" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
+              <div id="kpiKitShip" class="text-[11px] text-slate-500 tabular-nums">AusPost –</div>
+            </div>
+            <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-3">
+              <div class="text-[11px] font-medium text-teal-800">Kit TRUE Pre-Ad Profit</div>
+              <div id="kpiKitProfit" class="text-base sm:text-lg font-bold text-teal-900 tabular-nums mt-0.5">A$0.00</div>
+              <div id="kpiKitProfitSub" class="text-[11px] font-semibold text-teal-700 tabular-nums">–</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-medium text-slate-500">Max CPA (Kit)</div>
+              <div id="kpiMaxCpa" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">A$0.00</div>
+              <div id="kpiBeRoas" class="text-[11px] text-slate-500 tabular-nums">Break-even ROAS –</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Verdict Banner -->
+        <section id="verdictBanner" class="rounded-2xl border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="verdictTitle" class="text-3xl sm:text-4xl font-black tracking-tight uppercase leading-none">TEST</div>
+            <div class="min-w-0">
+              <div id="verdictScoreLine" class="text-xs font-bold uppercase tracking-wide opacity-80 tabular-nums">Score 0 / 12</div>
+              <div id="verdictDesc" class="text-sm mt-0.5 leading-snug">–</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 1: Landed Cost & AusPost Calculator -->
+        <section class="card p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">
+                1. Landed Cost &amp; AusPost Calculator
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Supplier USD costs converted to AUD with your freight/import buffer, plus domestic Parcel Post (July 2026 rates) worked out from parcel weight.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3 mb-4">
+            <div>
+              <label for="inputSoloUsd" class="block text-xs font-medium text-slate-700 mb-1">Solo Item (USD)</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">US$</span>
+                <input id="inputSoloUsd" type="number" step="0.01" min="0" class="input-base pl-11 tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="inputAddonUsd" class="block text-xs font-medium text-slate-700 mb-1">Kit Add-ons (USD)</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">US$</span>
+                <input id="inputAddonUsd" type="number" step="0.01" min="0" class="input-base pl-11 tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="inputFxRate" class="block text-xs font-medium text-slate-700 mb-1">FX Rate (USD→AUD)</label>
+              <input id="inputFxRate" type="number" step="0.0001" min="0.01" class="input-base tabular-nums" />
+              <div class="flex items-center justify-between mt-1">
+                <span id="fxStatusText" class="text-[11px] text-slate-500">Manual rate</span>
+                <button id="btnFxRefresh" type="button" class="text-[11px] font-semibold text-teal-700 hover:text-teal-800">Get live rate</button>
+              </div>
+            </div>
+            <div>
+              <label for="inputBufferPct" class="block text-xs font-medium text-slate-700 mb-1">Freight &amp; Import Buffer</label>
+              <div class="relative">
+                <input id="inputBufferPct" type="number" step="0.5" min="0" class="input-base pr-7 tabular-nums" />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="inputPackagingAud" class="block text-xs font-medium text-slate-700 mb-1">Packaging / Pick-Pack</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputPackagingAud" type="number" step="0.10" min="0" class="input-base pl-9 tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight-based postage panels -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <!-- Solo postage -->
+            <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/40">
+              <div class="text-xs font-bold text-slate-800 mb-2">Solo Parcel — Weight &amp; Size</div>
+              <div class="grid grid-cols-4 gap-2">
+                <div>
+                  <label for="inputSoloWeightG" class="block text-[11px] font-medium text-slate-600 mb-1">Weight (g)</label>
+                  <input id="inputSoloWeightG" type="number" step="10" min="0" class="input-base py-1.5 text-xs tabular-nums" />
+                </div>
+                <div>
+                  <label for="inputSoloDimL" class="block text-[11px] font-medium text-slate-600 mb-1">L (cm)</label>
+                  <input id="inputSoloDimL" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+                <div>
+                  <label for="inputSoloDimW" class="block text-[11px] font-medium text-slate-600 mb-1">W (cm)</label>
+                  <input id="inputSoloDimW" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+                <div>
+                  <label for="inputSoloDimH" class="block text-[11px] font-medium text-slate-600 mb-1">H (cm)</label>
+                  <input id="inputSoloDimH" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+              </div>
+              <div id="soloPostageCalc" class="text-[11px] text-slate-600 mt-2 tabular-nums leading-relaxed">–</div>
+              <div class="mt-2">
+                <label for="selectSoloTierOverride" class="block text-[11px] font-medium text-slate-600 mb-1">AusPost Tier (Solo)</label>
+                <select id="selectSoloTierOverride" class="input-base py-1.5 text-xs"></select>
+              </div>
+            </div>
+
+            <!-- Kit postage -->
+            <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/40">
+              <div class="text-xs font-bold text-slate-800 mb-2">Kit Parcel — Weight &amp; Size</div>
+              <div class="grid grid-cols-4 gap-2">
+                <div>
+                  <label for="inputKitWeightG" class="block text-[11px] font-medium text-slate-600 mb-1">Weight (g)</label>
+                  <input id="inputKitWeightG" type="number" step="10" min="0" class="input-base py-1.5 text-xs tabular-nums" />
+                </div>
+                <div>
+                  <label for="inputKitDimL" class="block text-[11px] font-medium text-slate-600 mb-1">L (cm)</label>
+                  <input id="inputKitDimL" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+                <div>
+                  <label for="inputKitDimW" class="block text-[11px] font-medium text-slate-600 mb-1">W (cm)</label>
+                  <input id="inputKitDimW" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+                <div>
+                  <label for="inputKitDimH" class="block text-[11px] font-medium text-slate-600 mb-1">H (cm)</label>
+                  <input id="inputKitDimH" type="number" step="0.5" min="0" class="input-base py-1.5 text-xs tabular-nums" placeholder="—" />
+                </div>
+              </div>
+              <div id="kitPostageCalc" class="text-[11px] text-slate-600 mt-2 tabular-nums leading-relaxed">–</div>
+              <div class="mt-2">
+                <label for="selectKitTierOverride" class="block text-[11px] font-medium text-slate-600 mb-1">AusPost Tier (Kit / Bundle)</label>
+                <select id="selectKitTierOverride" class="input-base py-1.5 text-xs"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Landed Cost Output Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-slate-600">Landed Cost (Solo)</div>
+                <div id="soloLandedFormula" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">–</div>
+              </div>
+              <div id="outSoloLanded" class="text-xl font-bold text-slate-900 tabular-nums shrink-0">A$0.00</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-slate-600">Landed Cost (Kit)</div>
+                <div id="kitLandedFormula" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">–</div>
+              </div>
+              <div id="outKitLanded" class="text-xl font-bold text-slate-900 tabular-nums shrink-0">A$0.00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Solo vs Bundle TRUE Margin Check -->
+        <section class="card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">
+                2. Solo vs. Bundle TRUE Margin Check
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">What's really left before Meta ads — after landed cost, AusPost, a returns allowance and payment fees. Not just the sticker margin.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+            <div>
+              <label for="inputSoloPrice" class="block text-xs font-medium text-slate-700 mb-1">Solo Retail Price</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputSoloPrice" type="number" step="0.05" min="0" class="input-base pl-9 tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="inputKitPrice" class="block text-xs font-medium text-slate-700 mb-1">Kit / Bundle Price</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputKitPrice" type="number" step="0.05" min="0" class="input-base pl-9 tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="inputFreeShipThreshold" class="block text-xs font-medium text-slate-700 mb-1">Free Ship Threshold</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputFreeShipThreshold" type="number" step="1" min="0" class="input-base pl-9 tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label for="inputFlatShip" class="block text-xs font-medium text-slate-700 mb-1">Flat Ship Under Limit</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputFlatShip" type="number" step="0.05" min="0" class="input-base pl-9 tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Deductions row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 rounded-xl border border-slate-200 bg-slate-50/50 p-3">
+            <div>
+              <label for="inputReturnsPct" class="block text-xs font-medium text-slate-700 mb-1">Returns Allowance (% of price)</label>
+              <div class="relative">
+                <input id="inputReturnsPct" type="number" step="0.5" min="0" class="input-base pr-7 tabular-nums bg-white" />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Your assumption — covers refunds, breakage and change-of-mind returns.</p>
+            </div>
+            <div>
+              <label for="inputFeePct" class="block text-xs font-medium text-slate-700 mb-1">Payment Fee (% of price)</label>
+              <div class="relative">
+                <input id="inputFeePct" type="number" step="0.05" min="0" class="input-base pr-7 tabular-nums bg-white" />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Editable — e.g. Stripe AU.</p>
+            </div>
+            <div>
+              <label for="inputFeeFixed" class="block text-xs font-medium text-slate-700 mb-1">Payment Fee (fixed per order)</label>
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">A$</span>
+                <input id="inputFeeFixed" type="number" step="0.05" min="0" class="input-base pl-9 tabular-nums bg-white" />
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Editable — e.g. Stripe AU A$0.30.</p>
+            </div>
+          </div>
+
+          <!-- Margin Rule Banner -->
+          <div id="marginRuleBanner" class="rounded-xl border p-3.5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <div id="marginRuleIcon" class="mt-0.5 shrink-0 text-base font-black leading-none">–</div>
+              <div>
+                <div id="marginRuleTitle" class="text-sm font-bold">Margin Rule: –</div>
+                <div id="marginRuleDesc" class="text-xs mt-0.5">–</div>
+              </div>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="text-[11px] uppercase tracking-wide font-semibold opacity-80">Target Rule (Kit, True)</div>
+              <div class="text-xs font-medium tabular-nums">≥ 65% &amp; ≥ A$50</div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Margin Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Solo Column -->
+            <div class="rounded-xl border border-slate-200 p-4 bg-white">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Solo Offer</h3>
+                  <p id="soloThresholdNote" class="text-[11px] text-slate-500 mt-0.5"></p>
+                </div>
+                <span id="soloPriceTag" class="text-sm font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg tabular-nums">A$0.00</span>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                  <span class="text-slate-600 text-xs">Gross Product Margin (before postage &amp; fees)</span>
+                  <span id="soloGrossMargin" class="font-semibold text-slate-900 tabular-nums text-xs sm:text-sm">–</span>
+                </div>
+
+                <div id="soloFreeRow" class="rounded-lg p-2.5 border transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                      <span>TRUE Pre-Ad Profit (Free Shipping)</span>
+                      <span id="soloFreeAppliesBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-teal-100 text-teal-800">Applies</span>
+                    </span>
+                    <span id="soloTrueFree" class="font-bold tabular-nums text-xs sm:text-sm">–</span>
+                  </div>
+                  <div id="soloFreeDed" class="text-[11px] text-slate-500 mt-1 tabular-nums">–</div>
+                </div>
+
+                <div id="soloPaidRow" class="rounded-lg p-2.5 border transition-colors">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                      <span>TRUE Pre-Ad Profit (Cust. Pays Flat Ship)</span>
+                      <span id="soloPaidAppliesBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-teal-100 text-teal-800">Applies</span>
+                    </span>
+                    <span id="soloTruePaid" class="font-bold tabular-nums text-xs sm:text-sm">–</span>
+                  </div>
+                  <div id="soloPaidDed" class="text-[11px] text-slate-500 mt-1 tabular-nums">–</div>
+                </div>
+              </div>
+
+              <!-- Solo breakdown bar -->
+              <div class="mt-4">
+                <div class="flex justify-between text-[11px] text-slate-500 mb-1">
+                  <span>Where each Solo sale goes (applied rule)</span>
+                </div>
+                <div id="soloStackedBar" class="w-full h-3 rounded-full overflow-hidden flex bg-slate-100 border border-slate-200"></div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-600">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Landed</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Net AusPost</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Returns + Fees</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-600"></span>TRUE Profit</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kit Column -->
+            <div class="rounded-xl border-2 border-teal-200/80 p-4 bg-teal-50/20">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Kit / Bundle Offer</h3>
+                  <p id="kitThresholdNote" class="text-[11px] text-teal-800 mt-0.5"></p>
+                </div>
+                <span id="kitPriceTag" class="text-sm font-bold text-teal-900 bg-teal-100 px-2.5 py-1 rounded-lg tabular-nums">A$0.00</span>
+              </div>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="flex items-center justify-between py-1.5 border-b border-teal-100">
+                  <span class="text-slate-600 text-xs">Gross Product Margin (before postage &amp; fees)</span>
+                  <span id="kitGrossMargin" class="font-semibold text-slate-900 tabular-nums text-xs sm:text-sm">–</span>
+                </div>
+
+                <div id="kitFreeRow" class="rounded-lg p-2.5 border transition-colors bg-white">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                      <span>TRUE Pre-Ad Profit (Free Shipping)</span>
+                      <span id="kitFreeAppliesBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-teal-100 text-teal-800">Applies</span>
+                    </span>
+                    <span id="kitTrueFree" class="font-bold tabular-nums text-xs sm:text-sm">–</span>
+                  </div>
+                  <div id="kitFreeDed" class="text-[11px] text-slate-500 mt-1 tabular-nums">–</div>
+                </div>
+
+                <div id="kitPaidRow" class="rounded-lg p-2.5 border transition-colors bg-white">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-slate-700 flex items-center gap-1.5">
+                      <span>TRUE Pre-Ad Profit (Cust. Pays Flat Ship)</span>
+                      <span id="kitPaidAppliesBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-teal-100 text-teal-800">Applies</span>
+                    </span>
+                    <span id="kitTruePaid" class="font-bold tabular-nums text-xs sm:text-sm">–</span>
+                  </div>
+                  <div id="kitPaidDed" class="text-[11px] text-slate-500 mt-1 tabular-nums">–</div>
+                </div>
+
+                <div class="rounded-lg p-3 bg-white border border-teal-200">
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Max CPA (Applied, Break-Even)</div>
+                      <div id="kitMaxCpa" class="text-sm font-bold text-slate-900 tabular-nums mt-0.5">–</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Break-Even ROAS</div>
+                      <div id="kitBeRoas" class="text-sm font-bold text-slate-900 tabular-nums mt-0.5">–</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="kitVsSoloLift" class="rounded-lg px-3 py-2 bg-white border border-slate-200 text-xs text-slate-700"></div>
+              </div>
+
+              <!-- Kit breakdown bar -->
+              <div class="mt-4">
+                <div class="flex justify-between text-[11px] text-slate-500 mb-1">
+                  <span>Where each Kit sale goes (applied rule)</span>
+                </div>
+                <div id="kitStackedBar" class="w-full h-3 rounded-full overflow-hidden flex bg-slate-100 border border-slate-200"></div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-600">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Landed</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Net AusPost</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Returns + Fees</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-600"></span>TRUE Profit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: 6-Filter Scorecard -->
+        <section class="card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">
+                3. 6-Filter Scorecard
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Sabri Suby &amp; Davie Fogarty check. Pass = 2 pts · Watch = 1 pt · Fail = 0 pts. Margin is scored automatically from your numbers.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right">
+                <div id="scorecardTotalText" class="text-lg font-bold text-slate-900 tabular-nums leading-none">0 / 12</div>
+                <div class="text-[10px] text-slate-500 uppercase tracking-wide font-medium mt-0.5">Scorecard</div>
+              </div>
+              <span id="scorecardVerdictBadge" class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide badge-test">TEST</span>
+            </div>
+          </div>
+
+          <div id="scorecardList" class="space-y-3"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><strong>GO:</strong> 10–12 with Meta Ad-Safe and Margin both Pass</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><strong>TEST:</strong> everything in between</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span><strong>SKIP:</strong> 5 or under, or Fail on Meta Ad-Safe or Margin</span>
+          </div>
+        </section>
+
+        <!-- Section 4: Test Plan -->
+        <section class="card p-4 sm:p-5">
+          <div class="mb-3">
+            <h2 class="text-base font-bold text-slate-900">
+              4. Test Plan
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Auto-generated from your kit Max CPA — so the spend rules are set before emotion gets a vote.</p>
+          </div>
+          <div id="testPlanBody" class="space-y-2 text-sm text-slate-700 leading-relaxed"></div>
+          <p class="text-[11px] text-slate-400 mt-3">Kill/scale rules: Fogarty/Suby ads playbook.</p>
+        </section>
+
+        <!-- Section 5: Competitor & Ad Angles Log -->
+        <section class="card p-4 sm:p-5">
+          <div class="mb-4">
+            <h2 class="text-base font-bold text-slate-900">
+              5. Competitor &amp; Ad Angles Log
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Keep marketplace price floors, local DTC benchmarks, hooks, and your bridge-page offer in one place.</p>
+          </div>
+
+          <!-- One-click checks -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <a id="linkAdLibrary" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">Meta Ad Library (AU) ↗</a>
+            <a id="linkGoogleBuy" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">Google: buy in Australia ↗</a>
+            <a id="linkAlibaba" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">Alibaba ↗</a>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="inputMarketFloor" class="block text-xs font-semibold text-slate-700 mb-1">Low-End Marketplace Floor (e.g., Kogan / eBay)</label>
+              <input id="inputMarketFloor" type="text" class="input-base" placeholder="e.g., Kogan A$20.95 (free delivery)" />
+            </div>
+
+            <div>
+              <label for="inputDtcBenchmarks" class="block text-xs font-semibold text-slate-700 mb-1">DTC Solo &amp; Kit Benchmarks</label>
+              <textarea id="inputDtcBenchmarks" rows="2" class="input-base resize-y" placeholder="Compare local AU brands selling solo and bundled kits..."></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="block text-xs font-semibold text-slate-700">3–5 Ad Hook / Angle Ideas</label>
+                <button id="btnAddAngle" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-800">
+                  + Add Angle
+                </button>
+              </div>
+              <div id="anglesContainer" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <label for="inputOfferNote" class="block text-xs font-semibold text-slate-700 mb-1">Target Bridge-Page / Offer Note</label>
+              <textarea id="inputOfferNote" rows="2" class="input-base resize-y" placeholder="How you will frame the offer above the free-shipping threshold..."></textarea>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-5">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-1.5"></p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="text-emerald-400 font-bold">✓</span>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'audrey_product_tester_v2';
+      var DEFAULT_FX = 1.5353;
+
+      var TIERS = [
+        { code: 'XS', maxG: 250,  rate: 10.20, label: 'XS (up to 250g)' },
+        { code: 'S',  maxG: 500,  rate: 11.70, label: 'S (up to 500g)' },
+        { code: 'M',  maxG: 1000, rate: 16.00, label: 'M (500g–1kg)' },
+        { code: 'L',  maxG: 3000, rate: 20.25, label: 'L (1–3kg)' },
+        { code: 'XL', maxG: 5000, rate: 24.45, label: 'XL (3–5kg)' }
+      ];
+
+      var FILTER_DEFS = [
+        { key: 'meta',     title: 'Meta Ad-Safe',                            desc: 'No policy traps, restricted claims, or medical promises.', auto: false },
+        { key: 'demand',   title: 'Demand Proof',                            desc: 'Competitors already selling it — ideally ads running 30+ days in the Meta Ad Library.', auto: false },
+        { key: 'visual',   title: '2-Second Scroll-Stop Visual',             desc: 'Obvious problem/solution demo people get immediately in the feed.', auto: false },
+        { key: 'margin',   title: 'Margin & Bundle Upside',                  desc: 'Auto-scored from your kit numbers — target ≥65% TRUE margin AND ≥A$50 TRUE profit.', auto: true },
+        { key: 'shipping', title: 'Light, Durable & Low-Return AU Shipping', desc: 'Cheap AusPost bracket with low breakage or size-return risk.', auto: false },
+        { key: 'offer',    title: 'Offer Strength',                          desc: 'More than a product: bundle, bonus or guarantee gives a reason to buy now (Suby/Fogarty offer test).', auto: false }
+      ];
+
+      // ---------- Helpers ----------
+      function num(val, fallback) {
+        var parsed = parseFloat(val);
+        if (!Number.isFinite(parsed) || parsed < 0) return fallback || 0;
+        return parsed;
+      }
+
+      function fmtAud(val) {
+        var sign = val < 0 ? '-' : '';
+        return sign + 'A$' + Math.abs(val).toFixed(2);
+      }
+
+      function fmtPct(val) {
+        return val.toFixed(1) + '%';
+      }
+
+      function fmtRoas(revenue, contrib) {
+        if (contrib <= 0 || revenue <= 0) return 'N/A';
+        return (revenue / contrib).toFixed(2) + 'x';
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function csvCell(val) {
+        var s = String(val == null ? '' : val);
+        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function el(id) { return document.getElementById(id); }
+
+      // ---------- Product factories ----------
+      function blankFilters() {
+        return {
+          meta:     { status: 'watch', note: '' },
+          demand:   { status: 'watch', note: '' },
+          visual:   { status: 'watch', note: '' },
+          margin:   { status: 'watch', note: '' },
+          shipping: { status: 'watch', note: '' },
+          offer:    { status: 'watch', note: '' }
+        };
+      }
+
+      function blankProduct() {
+        return {
+          id: 'prod-' + Date.now(),
+          name: 'New Product Idea',
+          isSample: false,
+          soloUsd: 6.00,
+          addonUsd: 4.00,
+          fxRate: DEFAULT_FX,
+          fxSource: 'manual',
+          fxDate: '',
+          bufferPct: 25,
+          packagingAud: 0,
+          soloWeightG: 400,
+          kitWeightG: 800,
+          soloDims: { l: '', w: '', h: '' },
+          kitDims: { l: '', w: '', h: '' },
+          soloTierOverride: '',
+          kitTierOverride: '',
+          soloPrice: 44.95,
+          kitPrice: 99.95,
+          freeShipThreshold: 79,
+          flatShip: 9.95,
+          returnsPct: 5,
+          feePct: 1.75,
+          feeFixed: 0.30,
+          filters: blankFilters(),
+          marketplaceFloor: '',
+          dtcBenchmarks: '',
+          adAngles: ['', '', ''],
+          offerNote: '',
+          savedAt: new Date().toISOString()
+        };
+      }
+
+      function sampleProduct() {
+        var p = blankProduct();
+        p.id = 'sample-cooling-mat';
+        p.isSample = true;
+        p.name = 'No-Gel Ice-Silk Pet Cooling Mat (Hot Day Kit)';
+        p.soloUsd = 4.70;
+        p.addonUsd = 5.70;
+        p.soloWeightG = 450;
+        p.kitWeightG = 900;
+        p.soloDims = { l: '', w: '', h: '' };
+        p.kitDims = { l: '', w: '', h: '' };
+        p.soloPrice = 42.00;
+        p.kitPrice = 109.95;
+        p.freeShipThreshold = 79;
+        p.flatShip = 9.95;
+        p.filters.meta     = { status: 'pass',  note: 'Safe pet comfort product, no medical claims.' };
+        p.filters.demand   = { status: 'watch', note: 'Not yet checked in Ad Library' };
+        p.filters.visual   = { status: 'pass',  note: 'Dog flopping onto cool mat vs hot tiles is instant.' };
+        p.filters.margin   = { status: 'watch', note: '' };
+        p.filters.shipping = { status: 'pass',  note: 'Folds flat — AusPost S solo, M kit, low damage risk.' };
+        p.filters.offer    = { status: 'pass',  note: 'Hot Day Kit bundle (Mat + Vest + Bottle) clears the free-shipping threshold.' };
+        p.marketplaceFloor = 'Kogan A$20.95 (free delivery), Dick Smith A$21.55–A$25.16, PFH Shop 2-pack A$35.99 + A$10 delivery';
+        p.dtcBenchmarks = 'Paw & Dwell A$31.95 solo / A$73.95–A$92.95 kits; Coolhound A$41.95 solo / A$109.95 Hot Day Kit; Cool Hound Co. A$66.95 pad / A$99.95 Beach Day Kit; Snooza A$129 ceiling';
+        p.adAngles = [
+          'Cool tile instinct (dogs ditching bed for cold bathroom tiles)',
+          'No-gel bite-safe leak-proof warning',
+          'Benefit badges + bundle anchor (no freezing, no power, washable)',
+          'Seasonal summer urgent warning'
+        ];
+        p.offerNote = 'Lead with Hot Day Kit (Mat + Vest + Bottle) over A$79 free-shipping threshold rather than competing on solo mats.';
+        return p;
+      }
+
+      // ---------- Postage engine ----------
+      function tierFor(billableG) {
+        for (var i = 0; i < TIERS.length; i++) {
+          if (billableG <= TIERS[i].maxG) return TIERS[i];
+        }
+        return TIERS[TIERS.length - 1];
+      }
+
+      function tierByCode(code) {
+        for (var i = 0; i < TIERS.length; i++) {
+          if (TIERS[i].code === code) return TIERS[i];
+        }
+        return null;
+      }
+
+      function resolvePostage(p, which) {
+        var actualG = num(p[which + 'WeightG']);
+        var dims = p[which + 'Dims'] || {};
+        var L = num(dims.l), W = num(dims.w), H = num(dims.h);
+        var hasDims = L > 0 && W > 0 && H > 0;
+        var cubKg = hasDims ? (L * W * H) / 4000 : 0;
+        var billableG = Math.max(actualG, Math.round(cubKg * 1000));
+        var auto = tierFor(billableG);
+        var ov = p[which + 'TierOverride'] || '';
+        var tier = ov ? (tierByCode(ov) || auto) : auto;
+        return {
+          actualG: actualG,
+          hasDims: hasDims,
+          cubKg: cubKg,
+          billableG: billableG,
+          auto: auto,
+          tier: tier,
+          rate: tier.rate,
+          overridden: !!ov,
+          overLimit: billableG > 5000
+        };
+      }
+
+      // ---------- Offer maths ----------
+      function offerCalc(price, landed, ship, flatShip, threshold, returnsPct, feePct, feeFixed) {
+        var returnsAmt = price * returnsPct / 100;
+        var feesAmt = price * feePct / 100 + feeFixed;
+        var gross = price - landed;
+        var trueFree = price - landed - ship - returnsAmt - feesAmt;
+        var truePaid = price + flatShip - landed - ship - returnsAmt - feesAmt;
+        var freeApplies = price >= threshold;
+        var applied = freeApplies ? trueFree : truePaid;
+        function pct(v) { return price > 0 ? (v / price) * 100 : 0; }
+        return {
+          returnsAmt: returnsAmt,
+          feesAmt: feesAmt,
+          deductions: returnsAmt + feesAmt,
+          gross: gross, grossPct: pct(gross),
+          trueFree: trueFree, trueFreePct: pct(trueFree),
+          truePaid: truePaid, truePaidPct: pct(truePaid),
+          freeApplies: freeApplies,
+          applied: applied, appliedPct: pct(applied)
+        };
+      }
+
+      // ---------- Core calculation engine ----------
+      function calcMetrics(p) {
+        var soloUsd = num(p.soloUsd);
+        var addonUsd = num(p.addonUsd);
+        var fx = num(p.fxRate, DEFAULT_FX) || DEFAULT_FX;
+        var buf = num(p.bufferPct, 25);
+        var pack = num(p.packagingAud, 0);
+        var mult = 1 + buf / 100;
+
+        var soloLanded = soloUsd * fx * mult + pack;
+        var kitLanded = (soloUsd + addonUsd) * fx * mult + pack;
+
+        var soloPost = resolvePostage(p, 'solo');
+        var kitPost = resolvePostage(p, 'kit');
+
+        var soloPrice = num(p.soloPrice);
+        var kitPrice = num(p.kitPrice);
+        var threshold = num(p.freeShipThreshold, 79);
+        var flatShip = num(p.flatShip, 9.95);
+        var returnsPct = num(p.returnsPct, 5);
+        var feePct = num(p.feePct, 1.75);
+        var feeFixed = num(p.feeFixed, 0.30);
+
+        var solo = offerCalc(soloPrice, soloLanded, soloPost.rate, flatShip, threshold, returnsPct, feePct, feeFixed);
+        var kit = offerCalc(kitPrice, kitLanded, kitPost.rate, flatShip, threshold, returnsPct, feePct, feeFixed);
+
+        // Margin rule — kit TRUE profit (applied shipping scenario)
+        var pctOk = kit.appliedPct >= 65;
+        var amtOk = kit.applied >= 50;
+        var ruleStatus = (pctOk && amtOk) ? 'pass' : ((pctOk || amtOk) ? 'partial' : 'fail');
+        var marginStatus = ruleStatus === 'pass' ? 'pass' : (ruleStatus === 'partial' ? 'watch' : 'fail');
+
+        // Scorecard
+        var f = p.filters || {};
+        function statusOf(key) {
+          if (key === 'margin') return marginStatus;
+          return (f[key] && f[key].status) || 'watch';
+        }
+        var score = 0;
+        FILTER_DEFS.forEach(function (def) {
+          var st = statusOf(def.key);
+          if (st === 'pass') score += 2;
+          else if (st === 'watch') score += 1;
+        });
+        var metaStatus = statusOf('meta');
+
+        var verdict;
+        if (score <= 5 || metaStatus === 'fail' || marginStatus === 'fail') {
+          verdict = 'SKIP';
+        } else if (score >= 10 && metaStatus === 'pass' && marginStatus === 'pass') {
+          verdict = 'GO';
+        } else {
+          verdict = 'TEST';
+        }
+
+        // Test plan (from kit Max CPA)
+        var maxCpa = kit.applied;
+        var killSpend = 2 * maxCpa;
+        var testBudget = 3 * killSpend;
+
+        return {
+          soloUsd: soloUsd, addonUsd: addonUsd, fx: fx, buf: buf, pack: pack, mult: mult,
+          soloLanded: soloLanded, kitLanded: kitLanded,
+          soloPost: soloPost, kitPost: kitPost,
+          soloPrice: soloPrice, kitPrice: kitPrice, threshold: threshold, flatShip: flatShip,
+          returnsPct: returnsPct, feePct: feePct, feeFixed: feeFixed,
+          solo: solo, kit: kit,
+          pctOk: pctOk, amtOk: amtOk, ruleStatus: ruleStatus, marginStatus: marginStatus,
+          score: score, verdict: verdict,
+          metaStatus: metaStatus,
+          maxCpa: maxCpa, killSpend: killSpend, testBudget: testBudget
+        };
+      }
+
+      function verdictClass(verdict) {
+        if (verdict === 'GO') return 'badge-go';
+        if (verdict === 'TEST') return 'badge-test';
+        return 'badge-skip';
+      }
+
+      // ---------- State ----------
+      var products = [];
+      var selectedId = null;
+      var confirmCallback = null;
+      var toastTimer = null;
+
+      function getCurrentProduct() {
+        for (var i = 0; i < products.length; i++) {
+          if (products[i].id === selectedId) return products[i];
+        }
+        return products[0] || null;
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              products = parsed.map(normaliseProduct);
+              selectedId = products[0].id;
+              return;
+            }
+          }
+        } catch (e) { /* storage unavailable — fall through to sample */ }
+        products = [sampleProduct()];
+        selectedId = products[0].id;
+        persistState();
+      }
+
+      function normaliseProduct(p) {
+        var base = blankProduct();
+        var out = Object.assign(base, p || {});
+        out.soloDims = Object.assign({ l: '', w: '', h: '' }, (p && p.soloDims) || {});
+        out.kitDims = Object.assign({ l: '', w: '', h: '' }, (p && p.kitDims) || {});
+        var bf = blankFilters();
+        out.filters = Object.assign(bf, (p && p.filters) || {});
+        return out;
+      }
+
+      function persistState(msg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+          if (msg) el('savedStatusText').textContent = msg;
+        } catch (e) {
+          el('savedStatusText').textContent = 'Session only (storage unavailable)';
+        }
+      }
+
+      function showToast(text) {
+        var toast = el('toast');
+        el('toastText').textContent = text;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function openConfirm(title, message, onConfirm, okLabel) {
+        el('confirmTitle').textContent = title;
+        el('confirmMessage').textContent = message;
+        el('confirmOkBtn').textContent = okLabel || 'Confirm';
+        confirmCallback = onConfirm;
+        el('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        el('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // ---------- Rendering: pipeline ----------
+      function renderPipeline() {
+        var container = el('pipelineContainer');
+        el('pipelineCount').textContent = products.length;
+
+        container.innerHTML = products.map(function (p) {
+          var m = calcMetrics(p);
+          var isActive = p.id === selectedId;
+          return '' +
+          '<div class="shrink-0 w-72 lg:w-full p-3 rounded-xl border transition-all ' + (isActive ? 'bg-teal-50/70 border-teal-500 shadow-sm' : 'bg-white border-slate-200') + '">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<span class="text-xs font-bold text-slate-900 leading-snug">' + escapeHtml(p.name || 'Untitled Product') + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0 ' + verdictClass(m.verdict) + '">' + m.verdict + '</span>' +
+            '</div>' +
+            (p.isSample ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold uppercase tracking-wide">Sample</span>' : '') +
+            '<div class="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] tabular-nums">' +
+              '<span class="text-slate-600">Score: <strong class="text-slate-900">' + m.score + '/12</strong></span>' +
+              '<span class="text-slate-600">Kit TRUE: <strong class="' + (m.kit.applied >= 50 ? 'text-teal-800' : 'text-slate-900') + '">' + fmtAud(m.kit.applied) + '</strong></span>' +
+              '<span class="text-slate-600">Max CPA: <strong class="text-slate-900">' + fmtAud(Math.max(0, m.maxCpa)) + '</strong></span>' +
+              '<span class="text-slate-500">' + escapeHtml(fmtDate(p.savedAt)) + '</span>' +
+            '</div>' +
+            '<div class="mt-2.5 flex gap-1.5">' +
+              '<button type="button" data-load-id="' + escapeHtml(p.id) + '" class="flex-1 px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition-colors">Load</button>' +
+              '<button type="button" data-dup-id="' + escapeHtml(p.id) + '" class="flex-1 px-2 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-semibold transition-colors">Duplicate</button>' +
+              '<button type="button" data-del-id="' + escapeHtml(p.id) + '" class="flex-1 px-2 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-slate-300 hover:border-red-300 text-red-700 text-[11px] font-semibold transition-colors">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        container.querySelectorAll('[data-load-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedId = btn.getAttribute('data-load-id');
+            loadProductIntoForm();
+            renderPipeline();
+            renderCalculatedOutputs();
+          });
+        });
+        container.querySelectorAll('[data-dup-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () { duplicateProduct(btn.getAttribute('data-dup-id')); });
+        });
+        container.querySelectorAll('[data-del-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () { deleteProduct(btn.getAttribute('data-del-id')); });
+        });
+      }
+
+      // ---------- Rendering: scorecard ----------
+      function filterStatusOf(p, m, key) {
+        if (key === 'margin') return m.marginStatus;
+        return (p.filters && p.filters[key] && p.filters[key].status) || 'watch';
+      }
+
+      function renderScorecard() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        var m = calcMetrics(p);
+        var container = el('scorecardList');
+
+        container.innerHTML = FILTER_DEFS.map(function (def, idx) {
+          var item = (p.filters && p.filters[def.key]) || { status: 'watch', note: '' };
+          var status = filterStatusOf(p, m, def.key);
+          function btnClass(st, active) {
+            if (!active) return 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
+            if (st === 'pass') return 'bg-emerald-600 border-emerald-600 text-white shadow-sm';
+            if (st === 'watch') return 'bg-amber-500 border-amber-500 text-white shadow-sm';
+            return 'bg-red-600 border-red-600 text-white shadow-sm';
+          }
+          var buttons;
+          if (def.auto) {
+            buttons =
+              '<div class="flex items-center gap-2 shrink-0 self-start sm:self-center">' +
+                '<span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-200 text-slate-700 border border-slate-300">Auto</span>' +
+                '<span class="px-2.5 py-1 rounded-md text-xs font-bold border ' +
+                  (status === 'pass' ? 'bg-emerald-600 border-emerald-600 text-white' : (status === 'watch' ? 'bg-amber-500 border-amber-500 text-white' : 'bg-red-600 border-red-600 text-white')) +
+                '">' + (status === 'pass' ? 'Pass (2)' : (status === 'watch' ? 'Watch (1)' : 'Fail (0)')) + '</span>' +
+              '</div>';
+          } else {
+            buttons =
+              '<div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 gap-0.5 shrink-0 self-start sm:self-center">' +
+                '<button type="button" data-filter-key="' + def.key + '" data-filter-status="pass" class="px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ' + btnClass('pass', status === 'pass') + '">Pass (2)</button>' +
+                '<button type="button" data-filter-key="' + def.key + '" data-filter-status="watch" class="px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ' + btnClass('watch', status === 'watch') + '">Watch (1)</button>' +
+                '<button type="button" data-filter-key="' + def.key + '" data-filter-status="fail" class="px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ' + btnClass('fail', status === 'fail') + '">Fail (0)</button>' +
+              '</div>';
+          }
+          return '' +
+          '<div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/40">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+              '<div class="min-w-0">' +
+                '<div class="text-sm font-semibold text-slate-900">' + (idx + 1) + '. ' + escapeHtml(def.title) + (def.auto ? ' <span class="text-[10px] font-bold uppercase tracking-wide text-slate-400">(auto from numbers)</span>' : '') + '</div>' +
+                '<div class="text-xs text-slate-500 mt-0.5">' + escapeHtml(def.desc) + '</div>' +
+              '</div>' +
+              buttons +
+            '</div>' +
+            '<input type="text" data-filter-note="' + def.key + '" value="' + escapeHtml(item.note) + '" placeholder="Short 1-line note..." class="mt-2.5 input-base py-1.5 text-xs bg-white" />' +
+          '</div>';
+        }).join('');
+
+        container.querySelectorAll('[data-filter-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-filter-key');
+            var status = btn.getAttribute('data-filter-status');
+            if (!p.filters) p.filters = blankFilters();
+            if (!p.filters[key]) p.filters[key] = { status: 'watch', note: '' };
+            p.filters[key].status = status;
+            persistState('Auto-saved in this browser');
+            renderScorecard();
+            renderCalculatedOutputs();
+            renderPipeline();
+          });
+        });
+
+        container.querySelectorAll('[data-filter-note]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var key = inp.getAttribute('data-filter-note');
+            if (!p.filters) p.filters = blankFilters();
+            if (!p.filters[key]) p.filters[key] = { status: 'watch', note: '' };
+            p.filters[key].note = inp.value;
+            persistState('Auto-saved in this browser');
+          });
+        });
+      }
+
+      // ---------- Rendering: ad angles ----------
+      function renderAngles() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        if (!Array.isArray(p.adAngles)) p.adAngles = [''];
+        var container = el('anglesContainer');
+
+        container.innerHTML = p.adAngles.map(function (angle, i) {
+          return '' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="w-5 text-center text-xs font-semibold text-slate-400 shrink-0">' + (i + 1) + '.</span>' +
+            '<input type="text" data-angle-idx="' + i + '" value="' + escapeHtml(angle) + '" placeholder="Enter an ad hook or buyer angle..." class="input-base py-1.5 text-xs flex-1" />' +
+            '<button type="button" data-remove-angle="' + i + '" title="Remove angle" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0 text-sm font-bold">×</button>' +
+          '</div>';
+        }).join('');
+
+        container.querySelectorAll('[data-angle-idx]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var i = Number(inp.getAttribute('data-angle-idx'));
+            p.adAngles[i] = inp.value;
+            persistState('Auto-saved in this browser');
+          });
+        });
+
+        container.querySelectorAll('[data-remove-angle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = Number(btn.getAttribute('data-remove-angle'));
+            p.adAngles.splice(i, 1);
+            if (p.adAngles.length === 0) p.adAngles.push('');
+            persistState('Auto-saved in this browser');
+            renderAngles();
+          });
+        });
+      }
+
+      // ---------- Rendering: stacked bar ----------
+      function renderStackedBar(containerId, revenue, landed, netShip, deductions, profit) {
+        var container = el(containerId);
+        if (revenue <= 0) { container.innerHTML = ''; return; }
+        var landedPart = Math.max(0, landed);
+        var shipPart = Math.max(0, netShip);
+        var dedPart = Math.max(0, deductions);
+        var profitPart = Math.max(0, profit);
+        var denom = Math.max(revenue, landedPart + shipPart + dedPart + profitPart, 0.01);
+        container.innerHTML =
+          '<div style="width:' + (landedPart / denom * 100).toFixed(1) + '%" class="h-full bg-slate-400" title="Landed: ' + fmtAud(landed) + '"></div>' +
+          '<div style="width:' + (shipPart / denom * 100).toFixed(1) + '%" class="h-full bg-amber-400" title="Net AusPost: ' + fmtAud(shipPart) + '"></div>' +
+          '<div style="width:' + (dedPart / denom * 100).toFixed(1) + '%" class="h-full bg-rose-400" title="Returns + Fees: ' + fmtAud(dedPart) + '"></div>' +
+          '<div style="width:' + (profitPart / denom * 100).toFixed(1) + '%" class="h-full ' + (profit >= 0 ? 'bg-teal-600' : 'bg-red-500') + '" title="TRUE Profit: ' + fmtAud(profit) + '"></div>';
+      }
+
+      // ---------- Rendering: FX status ----------
+      function renderFxStatus() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        if (p.fxSource === 'live') {
+          el('fxStatusText').textContent = 'Live rate' + (p.fxDate ? ' · ' + p.fxDate : '') + ' — still editable';
+        } else {
+          el('fxStatusText').textContent = 'Manual rate';
+        }
+      }
+
+      // ---------- Rendering: postage panels ----------
+      function renderPostagePanel(which, post) {
+        var calcEl = el(which + 'PostageCalc');
+        var sel = el(which === 'solo' ? 'selectSoloTierOverride' : 'selectKitTierOverride');
+        var parts = [];
+        parts.push('Actual ' + Math.round(post.actualG) + 'g');
+        if (post.hasDims) {
+          parts.push('Cubic ' + post.cubKg.toFixed(2) + 'kg');
+        } else {
+          parts.push('No dims — cubic not counted');
+        }
+        parts.push('Billable ' + Math.round(post.billableG) + 'g');
+        parts.push('Auto tier ' + post.auto.code + ' · ' + fmtAud(post.auto.rate));
+        var html = parts.join(' · ');
+        if (post.overridden) {
+          html += '<br><span class="font-semibold text-teal-800">Override in use: ' + post.tier.code + ' · ' + fmtAud(post.rate) + '</span>';
+        }
+        if (post.overLimit) {
+          html += '<br><span class="font-semibold text-red-700">Over 5kg — outside the standard Parcel Post table. Check AusPost pricing for this parcel.</span>';
+        }
+        calcEl.innerHTML = html;
+        if (sel && sel.options.length > 0) {
+          sel.options[0].textContent = 'Auto — ' + post.auto.code + ' (' + fmtAud(post.auto.rate) + ')';
+        }
+      }
+
+      // ---------- Form loading ----------
+      function buildTierOverrideSelects() {
+        var opts = '<option value="">Auto</option>' + TIERS.map(function (t) {
+          return '<option value="' + t.code + '">' + escapeHtml(t.label) + ' — ' + fmtAud(t.rate) + '</option>';
+        }).join('');
+        el('selectSoloTierOverride').innerHTML = opts;
+        el('selectKitTierOverride').innerHTML = opts;
+      }
+
+      function loadProductIntoForm() {
+        var p = getCurrentProduct();
+        if (!p) return;
+
+        el('inputName').value = p.name || '';
+        el('sampleChip').classList.toggle('hidden', !p.isSample);
+        el('inputSoloUsd').value = p.soloUsd;
+        el('inputAddonUsd').value = p.addonUsd;
+        el('inputFxRate').value = p.fxRate;
+        el('inputBufferPct').value = p.bufferPct;
+        el('inputPackagingAud').value = p.packagingAud;
+        el('inputSoloWeightG').value = p.soloWeightG;
+        el('inputKitWeightG').value = p.kitWeightG;
+        el('inputSoloDimL').value = p.soloDims ? p.soloDims.l : '';
+        el('inputSoloDimW').value = p.soloDims ? p.soloDims.w : '';
+        el('inputSoloDimH').value = p.soloDims ? p.soloDims.h : '';
+        el('inputKitDimL').value = p.kitDims ? p.kitDims.l : '';
+        el('inputKitDimW').value = p.kitDims ? p.kitDims.w : '';
+        el('inputKitDimH').value = p.kitDims ? p.kitDims.h : '';
+        el('selectSoloTierOverride').value = p.soloTierOverride || '';
+        el('selectKitTierOverride').value = p.kitTierOverride || '';
+        el('inputSoloPrice').value = p.soloPrice;
+        el('inputKitPrice').value = p.kitPrice;
+        el('inputFreeShipThreshold').value = p.freeShipThreshold;
+        el('inputFlatShip').value = p.flatShip;
+        el('inputReturnsPct').value = p.returnsPct;
+        el('inputFeePct').value = p.feePct;
+        el('inputFeeFixed').value = p.feeFixed;
+        el('inputMarketFloor').value = p.marketplaceFloor || '';
+        el('inputDtcBenchmarks').value = p.dtcBenchmarks || '';
+        el('inputOfferNote').value = p.offerNote || '';
+
+        renderFxStatus();
+        renderScorecard();
+        renderAngles();
+      }
+
+      // ---------- Rendering: calculated outputs ----------
+      function renderCalculatedOutputs() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        var m = calcMetrics(p);
+
+        // Header pill & badge
+        el('headerScorePill').textContent = m.score + '/12';
+        var hBadge = el('headerVerdictBadge');
+        hBadge.textContent = m.verdict;
+        hBadge.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase ' + verdictClass(m.verdict);
+
+        // KPI strip
+        el('kpiSoloLanded').textContent = fmtAud(m.soloLanded);
+        el('kpiSoloShip').textContent = 'AusPost ' + m.soloPost.tier.code + ' · ' + fmtAud(m.soloPost.rate);
+        el('kpiKitLanded').textContent = fmtAud(m.kitLanded);
+        el('kpiKitShip').textContent = 'AusPost ' + m.kitPost.tier.code + ' · ' + fmtAud(m.kitPost.rate);
+        el('kpiKitProfit').textContent = fmtAud(m.kit.applied);
+        el('kpiKitProfitSub').textContent = fmtPct(m.kit.appliedPct) + ' true margin · ' + (m.kit.freeApplies ? 'free shipping' : 'cust. pays flat ship');
+        el('kpiMaxCpa').textContent = fmtAud(Math.max(0, m.maxCpa));
+        el('kpiBeRoas').textContent = 'Break-even ROAS ' + fmtRoas(m.kitPrice, m.maxCpa);
+
+        // Verdict banner
+        var banner = el('verdictBanner');
+        var bannerClasses = 'rounded-2xl border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 transition-colors ';
+        if (m.verdict === 'GO') banner.className = bannerClasses + 'border-emerald-400 bg-emerald-50 text-emerald-950';
+        else if (m.verdict === 'TEST') banner.className = bannerClasses + 'border-amber-400 bg-amber-50 text-amber-950';
+        else banner.className = bannerClasses + 'border-red-400 bg-red-50 text-red-950';
+        el('verdictTitle').textContent = m.verdict;
+        el('verdictScoreLine').textContent = 'Score ' + m.score + ' / 12';
+        el('verdictDesc').textContent = verdictReason(m);
+
+        // Landed cost readouts
+        var packSuffix = m.pack > 0 ? ' + ' + fmtAud(m.pack) + ' pack' : '';
+        el('soloLandedFormula').textContent = 'US$' + m.soloUsd.toFixed(2) + ' × ' + m.fx.toFixed(4) + ' × ' + m.mult.toFixed(2) + packSuffix;
+        el('outSoloLanded').textContent = fmtAud(m.soloLanded);
+        el('kitLandedFormula').textContent = 'US$' + (m.soloUsd + m.addonUsd).toFixed(2) + ' × ' + m.fx.toFixed(4) + ' × ' + m.mult.toFixed(2) + packSuffix;
+        el('outKitLanded').textContent = fmtAud(m.kitLanded);
+
+        // Postage panels
+        renderPostagePanel('solo', m.soloPost);
+        renderPostagePanel('kit', m.kitPost);
+
+        // Margin rule banner
+        var ruleBanner = el('marginRuleBanner');
+        var ruleBase = 'rounded-xl border p-3.5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ';
+        if (m.ruleStatus === 'pass') {
+          ruleBanner.className = ruleBase + 'border-emerald-300 bg-emerald-50 text-emerald-900';
+          el('marginRuleIcon').textContent = '✓';
+          el('marginRuleTitle').textContent = 'Margin Rule: PASS (' + fmtAud(m.kit.applied) + ' · ' + fmtPct(m.kit.appliedPct) + ')';
+        } else if (m.ruleStatus === 'partial') {
+          ruleBanner.className = ruleBase + 'border-amber-300 bg-amber-50 text-amber-900';
+          el('marginRuleIcon').textContent = '!';
+          el('marginRuleTitle').textContent = 'Margin Rule: PARTIAL (' + fmtAud(m.kit.applied) + ' · ' + fmtPct(m.kit.appliedPct) + ')';
+        } else {
+          ruleBanner.className = ruleBase + 'border-red-300 bg-red-50 text-red-900';
+          el('marginRuleIcon').textContent = '✗';
+          el('marginRuleTitle').textContent = 'Margin Rule: FAIL (' + fmtAud(m.kit.applied) + ' · ' + fmtPct(m.kit.appliedPct) + ')';
+        }
+        el('marginRuleDesc').textContent =
+          (m.amtOk ? '✓' : '✗') + ' ≥ A$50 TRUE profit (' + fmtAud(m.kit.applied) + ') · ' +
+          (m.pctOk ? '✓' : '✗') + ' ≥ 65% TRUE margin (' + fmtPct(m.kit.appliedPct) + ') — on the applied shipping scenario, after returns allowance and payment fees. This drives the Margin scorecard filter automatically.';
+
+        // Offer cards
+        renderOfferCard('solo', m.solo, m.soloPrice, m.threshold, m.flatShip, m.soloLanded, m.soloPost.rate);
+        renderOfferCard('kit', m.kit, m.kitPrice, m.threshold, m.flatShip, m.kitLanded, m.kitPost.rate);
+
+        el('kitMaxCpa').textContent = fmtAud(Math.max(0, m.maxCpa));
+        el('kitBeRoas').textContent = fmtRoas(m.kitPrice, m.maxCpa);
+
+        var lift = m.kit.applied - m.solo.applied;
+        el('kitVsSoloLift').innerHTML = lift >= 0
+          ? '<span class="font-semibold text-teal-800">+' + fmtAud(lift) + ' extra TRUE profit per order</span> compared to your Solo offer (' + fmtAud(m.solo.applied) + ' under the threshold rule).'
+          : '<span class="font-semibold text-amber-700">' + fmtAud(lift) + ' difference</span> compared to your Solo offer (' + fmtAud(m.solo.applied) + ' under the threshold rule).';
+
+        // Scorecard rollup (scorecard buttons re-rendered to reflect auto Margin)
+        el('scorecardTotalText').textContent = m.score + ' / 12';
+        var sBadge = el('scorecardVerdictBadge');
+        sBadge.textContent = m.verdict;
+        sBadge.className = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide ' + verdictClass(m.verdict);
+        renderScorecard();
+
+        // Test plan
+        renderTestPlan(m);
+
+        // One-click check links
+        var q = encodeURIComponent(p.name || '');
+        el('linkAdLibrary').href = 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=AU&q=' + q;
+        el('linkGoogleBuy').href = 'https://www.google.com/search?q=' + q + '+buy+australia';
+        el('linkAlibaba').href = 'https://www.alibaba.com/trade/search?SearchText=' + q;
+      }
+
+      function verdictReason(m) {
+        if (m.verdict === 'GO') {
+          return 'Clears the bar: score 10+ with Meta Ad-Safe and Margin both on Pass. Work through the Test Plan below.';
+        }
+        if (m.verdict === 'SKIP') {
+          var reasons = [];
+          if (m.score <= 5) reasons.push('score is ' + m.score + '/12 (5 or under)');
+          if (m.metaStatus === 'fail') reasons.push('Meta Ad-Safe is on Fail');
+          if (m.marginStatus === 'fail') reasons.push('Margin is on Fail — the kit hits neither the 65% nor the A$50 true-profit target');
+          return 'Do not test this one: ' + reasons.join('; ') + '.';
+        }
+        var blockers = [];
+        if (m.score < 10) blockers.push('score is ' + m.score + '/12 (needs 10+ for GO)');
+        if (m.metaStatus !== 'pass') blockers.push('Meta Ad-Safe is not on Pass');
+        if (m.marginStatus !== 'pass') blockers.push('Margin is not on Pass (kit TRUE profit ' + fmtAud(m.kit.applied) + ' · ' + fmtPct(m.kit.appliedPct) + ' vs ≥A$50 and ≥65%)');
+        return 'Worth a small, disciplined test — but not a GO yet: ' + blockers.join('; ') + '.';
+      }
+
+      function renderOfferCard(which, o, price, threshold, flatShip, landed, shipRate) {
+        el(which + 'PriceTag').textContent = fmtAud(price);
+        el(which + 'ThresholdNote').textContent = o.freeApplies
+          ? 'At/above A$' + threshold.toFixed(0) + ' threshold — qualifies for free shipping.'
+          : 'Under A$' + threshold.toFixed(0) + ' threshold — customer pays ' + fmtAud(flatShip) + ' flat shipping.';
+        el(which + 'GrossMargin').textContent = fmtAud(o.gross) + ' (' + fmtPct(o.grossPct) + ')';
+        el(which + 'TrueFree').textContent = fmtAud(o.trueFree) + ' (' + fmtPct(o.trueFreePct) + ')';
+        el(which + 'FreeDed').textContent = 'After ' + fmtAud(o.returnsAmt) + ' returns allowance + ' + fmtAud(o.feesAmt) + ' payment fees · Max CPA ' + fmtAud(Math.max(0, o.trueFree)) + ' · Break-even ROAS ' + fmtRoas(price, o.trueFree);
+        el(which + 'TruePaid').textContent = fmtAud(o.truePaid) + ' (' + fmtPct(o.truePaidPct) + ')';
+        el(which + 'PaidDed').textContent = 'After ' + fmtAud(o.returnsAmt) + ' returns allowance + ' + fmtAud(o.feesAmt) + ' payment fees · Max CPA ' + fmtAud(Math.max(0, o.truePaid)) + ' · Break-even ROAS ' + fmtRoas(price, o.truePaid);
+
+        var freeRow = el(which + 'FreeRow');
+        var paidRow = el(which + 'PaidRow');
+        var freeBadge = el(which + 'FreeAppliesBadge');
+        var paidBadge = el(which + 'PaidAppliesBadge');
+        var activeCls = 'rounded-lg p-2.5 border border-teal-300 bg-teal-50/60 transition-colors';
+        var idleCls = 'rounded-lg p-2.5 border border-slate-200 bg-slate-50/50 opacity-75 transition-colors';
+        if (which === 'kit') {
+          activeCls = 'rounded-lg p-2.5 border border-teal-300 bg-teal-50/70 transition-colors';
+          idleCls = 'rounded-lg p-2.5 border border-slate-200 bg-white opacity-75 transition-colors';
+        }
+        if (o.freeApplies) {
+          freeRow.className = activeCls; paidRow.className = idleCls;
+          freeBadge.classList.remove('hidden'); paidBadge.classList.add('hidden');
+        } else {
+          paidRow.className = activeCls; freeRow.className = idleCls;
+          paidBadge.classList.remove('hidden'); freeBadge.classList.add('hidden');
+        }
+
+        var netShip = o.freeApplies ? shipRate : Math.max(0, shipRate - flatShip);
+        renderStackedBar(which + 'StackedBar', price, landed, netShip, o.deductions, o.applied);
+      }
+
+      function renderTestPlan(m) {
+        var body = el('testPlanBody');
+        if (m.maxCpa <= 0) {
+          body.innerHTML = '<p class="rounded-lg border border-red-300 bg-red-50 text-red-900 px-3.5 py-3 text-sm font-medium">No test plan — the kit makes no TRUE profit before ads (' + fmtAud(m.kit.applied) + '), so there is no room to buy traffic. Fix the price, the bundle or the landed cost first.</p>';
+          return;
+        }
+        body.innerHTML =
+          '<p><strong class="text-slate-900">Kill spend per ad: ' + fmtAud(m.killSpend) + '.</strong> Kill any ad that spends ' + fmtAud(m.killSpend) + ' (2 × your kit Max CPA of ' + fmtAud(m.maxCpa) + ') with no sale.</p>' +
+          '<p><strong class="text-slate-900">Suggested test budget: ' + fmtAud(m.testBudget) + '.</strong> That covers 3 ad concepts, each allowed the full kill spend before you judge it.</p>' +
+          '<p><strong class="text-slate-900">Decision window: 3–5 days.</strong> Give the test a full 3–5 days before judging — do not kill a winner early or flog a loser longer.</p>' +
+          '<p><strong class="text-slate-900">Scale rule:</strong> if CPA holds at or under ' + fmtAud(m.maxCpa) + ' for 3 straight days, raise the budget 10–20% at a time — never double it overnight.</p>';
+      }
+
+      // ---------- Actions ----------
+      function createNewProduct() {
+        var np = blankProduct();
+        products.unshift(np);
+        selectedId = np.id;
+        persistState('Auto-saved in this browser');
+        loadProductIntoForm();
+        renderPipeline();
+        renderCalculatedOutputs();
+        showToast('New product added to pipeline');
+        el('inputName').focus();
+        el('inputName').select();
+      }
+
+      function duplicateProduct(id) {
+        var src = null, idx = -1;
+        products.forEach(function (item, i) { if (item.id === id) { src = item; idx = i; } });
+        if (!src) return;
+        var copy = deepClone(src);
+        copy.id = 'prod-' + Date.now();
+        copy.name = (src.name || 'Untitled') + ' (Copy)';
+        copy.isSample = false;
+        copy.savedAt = new Date().toISOString();
+        products.splice(idx + 1, 0, copy);
+        selectedId = copy.id;
+        persistState('Auto-saved in this browser');
+        loadProductIntoForm();
+        renderPipeline();
+        renderCalculatedOutputs();
+        showToast('Product duplicated');
+      }
+
+      function deleteProduct(id) {
+        var target = null;
+        products.forEach(function (item) { if (item.id === id) target = item; });
+        if (!target) return;
+        openConfirm('Delete product?', 'Remove "' + (target.name || 'Untitled Product') + '" from your saved pipeline?', function () {
+          products = products.filter(function (item) { return item.id !== id; });
+          if (products.length === 0) {
+            var np = blankProduct();
+            products = [np];
+            selectedId = np.id;
+          } else if (selectedId === id) {
+            selectedId = products[0].id;
+          }
+          persistState('Auto-saved in this browser');
+          loadProductIntoForm();
+          renderPipeline();
+          renderCalculatedOutputs();
+          showToast('Product deleted');
+        }, 'Delete');
+      }
+
+      function saveCurrent() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        p.savedAt = new Date().toISOString();
+        persistState('Saved ' + fmtDate(p.savedAt));
+        renderPipeline();
+        showToast('Saved to browser storage');
+      }
+
+      // ---------- CSV export ----------
+      function exportCsv() {
+        var headers = [
+          'Date Saved', 'Product Name', 'Sample', 'Verdict', 'Score (/12)',
+          'Solo USD', 'Kit Add-on USD', 'FX Rate', 'Buffer %', 'Packaging AUD',
+          'Solo Landed AUD', 'Kit Landed AUD',
+          'Solo Weight g', 'Kit Weight g', 'Solo AusPost Tier', 'Solo AusPost AUD', 'Kit AusPost Tier', 'Kit AusPost AUD',
+          'Solo Retail AUD', 'Kit Retail AUD', 'Free Ship Threshold AUD', 'Flat Ship AUD',
+          'Returns %', 'Fee %', 'Fee Fixed AUD',
+          'Solo TRUE Profit (Applied) AUD', 'Solo TRUE %',
+          'Kit TRUE Profit (Applied) AUD', 'Kit TRUE %', 'Max CPA AUD', 'Break-Even ROAS', 'Margin Rule',
+          'Meta Ad-Safe', 'Demand Proof', '2s Visual', 'Margin & Bundle (Auto)', 'AU Shipping', 'Offer Strength',
+          'Marketplace Floor', 'DTC Benchmarks', 'Ad Angles', 'Offer / Bridge Note'
+        ];
+        var lines = [headers.map(csvCell).join(',')];
+        products.forEach(function (p) {
+          var m = calcMetrics(p);
+          var f = p.filters || {};
+          function st(key) { return (key === 'margin' ? m.marginStatus : ((f[key] && f[key].status) || '')).toUpperCase(); }
+          var row = [
+            fmtDate(p.savedAt), p.name, p.isSample ? 'Yes' : 'No', m.verdict, m.score,
+            m.soloUsd.toFixed(2), m.addonUsd.toFixed(2), m.fx.toFixed(4), m.buf, m.pack.toFixed(2),
+            m.soloLanded.toFixed(2), m.kitLanded.toFixed(2),
+            Math.round(m.soloPost.actualG), Math.round(m.kitPost.actualG), m.soloPost.tier.code, m.soloPost.rate.toFixed(2), m.kitPost.tier.code, m.kitPost.rate.toFixed(2),
+            m.soloPrice.toFixed(2), m.kitPrice.toFixed(2), m.threshold.toFixed(2), m.flatShip.toFixed(2),
+            m.returnsPct, m.feePct, m.feeFixed.toFixed(2),
+            m.solo.applied.toFixed(2), m.solo.appliedPct.toFixed(1),
+            m.kit.applied.toFixed(2), m.kit.appliedPct.toFixed(1), Math.max(0, m.maxCpa).toFixed(2), fmtRoas(m.kitPrice, m.maxCpa), m.ruleStatus.toUpperCase(),
+            st('meta'), st('demand'), st('visual'), st('margin'), st('shipping'), st('offer'),
+            p.marketplaceFloor || '',
+            p.dtcBenchmarks || '',
+            (p.adAngles || []).filter(Boolean).join(' | '),
+            p.offerNote || ''
+          ];
+          lines.push(row.map(csvCell).join(','));
+        });
+
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'audrey-product-tester-pipeline.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+        showToast('Exported pipeline CSV');
+      }
+
+      // ---------- Live FX ----------
+      function fetchLiveFx(manual) {
+        if (typeof fetch !== 'function') {
+          if (manual) showToast('Live rate unavailable in this browser');
+          return;
+        }
+        fetch('https://open.er-api.com/v6/latest/USD')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var p = getCurrentProduct();
+            if (!p || !j || !j.rates || !j.rates.AUD) throw new Error('bad response');
+            p.fxRate = Math.round(j.rates.AUD * 10000) / 10000;
+            p.fxSource = 'live';
+            p.fxDate = j.time_last_update_utc
+              ? new Date(j.time_last_update_utc).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })
+              : fmtDate(new Date().toISOString());
+            el('inputFxRate').value = p.fxRate;
+            persistState('Auto-saved in this browser');
+            renderFxStatus();
+            renderCalculatedOutputs();
+            renderPipeline();
+            if (manual) showToast('Live FX rate applied: ' + p.fxRate.toFixed(4));
+          })
+          .catch(function () {
+            renderFxStatus();
+            if (manual) showToast('Live rate unavailable — keeping manual rate');
+          });
+      }
+
+      // ---------- Input binding ----------
+      function bindInputs() {
+        var map = [
+          { id: 'inputName', key: 'name', type: 'str' },
+          { id: 'inputSoloUsd', key: 'soloUsd', type: 'num' },
+          { id: 'inputAddonUsd', key: 'addonUsd', type: 'num' },
+          { id: 'inputBufferPct', key: 'bufferPct', type: 'num' },
+          { id: 'inputPackagingAud', key: 'packagingAud', type: 'num' },
+          { id: 'inputSoloWeightG', key: 'soloWeightG', type: 'num' },
+          { id: 'inputKitWeightG', key: 'kitWeightG', type: 'num' },
+          { id: 'selectSoloTierOverride', key: 'soloTierOverride', type: 'str', ev: 'change' },
+          { id: 'selectKitTierOverride', key: 'kitTierOverride', type: 'str', ev: 'change' },
+          { id: 'inputSoloPrice', key: 'soloPrice', type: 'num' },
+          { id: 'inputKitPrice', key: 'kitPrice', type: 'num' },
+          { id: 'inputFreeShipThreshold', key: 'freeShipThreshold', type: 'num' },
+          { id: 'inputFlatShip', key: 'flatShip', type: 'num' },
+          { id: 'inputReturnsPct', key: 'returnsPct', type: 'num' },
+          { id: 'inputFeePct', key: 'feePct', type: 'num' },
+          { id: 'inputFeeFixed', key: 'feeFixed', type: 'num' },
+          { id: 'inputMarketFloor', key: 'marketplaceFloor', type: 'str' },
+          { id: 'inputDtcBenchmarks', key: 'dtcBenchmarks', type: 'str' },
+          { id: 'inputOfferNote', key: 'offerNote', type: 'str' }
+        ];
+
+        map.forEach(function (item) {
+          var elm = el(item.id);
+          elm.addEventListener(item.ev || 'input', function () {
+            var p = getCurrentProduct();
+            if (!p) return;
+            p[item.key] = item.type === 'num' ? (elm.value === '' ? 0 : parseFloat(elm.value)) : elm.value;
+            persistState('Auto-saved in this browser');
+            renderCalculatedOutputs();
+            renderPipeline();
+          });
+        });
+
+        // FX is bound separately so manual edits flip the source label
+        el('inputFxRate').addEventListener('input', function () {
+          var p = getCurrentProduct();
+          if (!p) return;
+          p.fxRate = el('inputFxRate').value === '' ? 0 : parseFloat(el('inputFxRate').value);
+          p.fxSource = 'manual';
+          persistState('Auto-saved in this browser');
+          renderFxStatus();
+          renderCalculatedOutputs();
+          renderPipeline();
+        });
+        el('btnFxRefresh').addEventListener('click', function () { fetchLiveFx(true); });
+
+        // Dimension inputs (stored as raw strings; parsed at calc time)
+        var dimMap = [
+          { id: 'inputSoloDimL', which: 'soloDims', dim: 'l' },
+          { id: 'inputSoloDimW', which: 'soloDims', dim: 'w' },
+          { id: 'inputSoloDimH', which: 'soloDims', dim: 'h' },
+          { id: 'inputKitDimL', which: 'kitDims', dim: 'l' },
+          { id: 'inputKitDimW', which: 'kitDims', dim: 'w' },
+          { id: 'inputKitDimH', which: 'kitDims', dim: 'h' }
+        ];
+        dimMap.forEach(function (item) {
+          el(item.id).addEventListener('input', function () {
+            var p = getCurrentProduct();
+            if (!p) return;
+            if (!p[item.which]) p[item.which] = { l: '', w: '', h: '' };
+            p[item.which][item.dim] = el(item.id).value;
+            persistState('Auto-saved in this browser');
+            renderCalculatedOutputs();
+            renderPipeline();
+          });
+        });
+
+        // Buttons
+        el('btnNewProduct').addEventListener('click', createNewProduct);
+        el('btnNewTop').addEventListener('click', createNewProduct);
+        el('btnSaveProduct').addEventListener('click', saveCurrent);
+        el('btnExportTop').addEventListener('click', exportCsv);
+        el('btnExportSide').addEventListener('click', exportCsv);
+
+        el('btnAddAngle').addEventListener('click', function () {
+          var p = getCurrentProduct();
+          if (!p) return;
+          if (!Array.isArray(p.adAngles)) p.adAngles = [];
+          p.adAngles.push('');
+          persistState('Auto-saved in this browser');
+          renderAngles();
+          var inputs = document.querySelectorAll('[data-angle-idx]');
+          if (inputs.length) inputs[inputs.length - 1].focus();
+        });
+
+        // Modal controls
+        el('confirmCancelBtn').addEventListener('click', closeConfirm);
+        el('confirmOkBtn').addEventListener('click', function () {
+          var cb = confirmCallback;
+          closeConfirm();
+          if (typeof cb === 'function') cb();
+        });
+        el('confirmModal').addEventListener('click', function (e) {
+          if (e.target === e.currentTarget) closeConfirm();
+        });
+      }
+
+      // ---------- Init ----------
+      loadState();
+      buildTierOverrideSelects();
+      bindInputs();
+      loadProductIntoForm();
+      renderPipeline();
+      renderCalculatedOutputs();
+      fetchLiveFx(false);
+    })();
+  </script>
+</body>
+</html>
