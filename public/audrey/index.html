@@ -525,6 +525,32 @@
     #soloPostageCalc .text-red-700, #kitPostageCalc .text-red-700 { color: var(--stamp-skip); }
     #kitThresholdNote { color: rgba(30, 30, 36, 0.66); font-weight: 700; }
     #soloThresholdNote, #kitThresholdNote { font-weight: 600; }
+
+    /* ---------- Pre-fill banner (new in v4; shown only via ?p= links) ---------- */
+    #prefillBanner {
+      background: #D9F6F1;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 rgba(30, 30, 36, 0.9);
+      color: var(--ink);
+    }
+    #prefillBanner.prefill-error {
+      background: #FFE0D9;
+    }
+    #prefillBannerClose {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--paper-card);
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1;
+      width: 1.7rem;
+      height: 1.7rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    #prefillBannerClose:hover { background: var(--mustard); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -584,6 +610,10 @@
             <button id="btnSaveProduct" type="button" class="btn btn-ink w-full px-3 py-2 text-xs">
               Save / Update Current
             </button>
+            <button id="btnCopyPrefill" type="button" class="btn btn-teal w-full px-3 py-2 text-xs">
+              Copy pre-fill link
+            </button>
+            <p class="text-[11px] text-slate-500 px-0.5">Send this link to open Audrey with this product already filled in.</p>
             <button id="btnExportSide" type="button" class="btn btn-paper w-full px-3 py-2 text-xs">
               Export Pipeline CSV
             </button>
@@ -594,6 +624,14 @@
 
       <!-- Main Editor Column -->
       <main class="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+
+        <!-- Pre-fill banner (hidden unless a ?p= / #p= link was used) -->
+        <div id="prefillBanner" class="hidden p-3.5 sm:p-4">
+          <div class="flex items-start gap-3">
+            <p id="prefillBannerText" class="text-sm font-semibold flex-1 leading-snug"></p>
+            <button id="prefillBannerClose" type="button" aria-label="Dismiss">×</button>
+          </div>
+        </div>
 
         <!-- Selected Product Header Card -->
         <section class="card p-4 sm:p-5">
@@ -1396,10 +1434,12 @@
       // ---------- State ----------
       var products = [];
       var selectedId = null;
+      var prefillProduct = null;
       var confirmCallback = null;
       var toastTimer = null;
 
       function getCurrentProduct() {
+        if (prefillProduct) return prefillProduct;
         for (var i = 0; i < products.length; i++) {
           if (products[i].id === selectedId) return products[i];
         }
@@ -1498,6 +1538,7 @@
 
         container.querySelectorAll('[data-load-id]').forEach(function (btn) {
           btn.addEventListener('click', function () {
+            clearPrefill();
             selectedId = btn.getAttribute('data-load-id');
             loadProductIntoForm();
             renderPipeline();
@@ -1880,6 +1921,7 @@
 
       // ---------- Actions ----------
       function createNewProduct() {
+        clearPrefill();
         var np = blankProduct();
         products.unshift(np);
         selectedId = np.id;
@@ -1893,6 +1935,7 @@
       }
 
       function duplicateProduct(id) {
+        clearPrefill();
         var src = null, idx = -1;
         products.forEach(function (item, i) { if (item.id === id) { src = item; idx = i; } });
         if (!src) return;
@@ -1915,6 +1958,7 @@
         products.forEach(function (item) { if (item.id === id) target = item; });
         if (!target) return;
         openConfirm('Delete product?', 'Remove "' + (target.name || 'Untitled Product') + '" from your saved pipeline?', function () {
+          clearPrefill();
           products = products.filter(function (item) { return item.id !== id; });
           if (products.length === 0) {
             var np = blankProduct();
@@ -1934,10 +1978,123 @@
       function saveCurrent() {
         var p = getCurrentProduct();
         if (!p) return;
+        if (prefillProduct) {
+          // Adopt the link-loaded draft into the saved pipeline
+          var clash = products.some(function (item) { return item.id === p.id; });
+          if (clash) p.id = 'prod-' + Date.now();
+          p.savedAt = new Date().toISOString();
+          products.unshift(p);
+          selectedId = p.id;
+          prefillProduct = null;
+          hidePrefillBanner();
+          persistState('Saved ' + fmtDate(p.savedAt));
+          renderPipeline();
+          showToast('Saved to your pipeline');
+          return;
+        }
         p.savedAt = new Date().toISOString();
         persistState('Saved ' + fmtDate(p.savedAt));
         renderPipeline();
         showToast('Saved to browser storage');
+      }
+
+      // ---------- Pre-fill links (?p= / #p=) ----------
+      var PREFILL_MAX_BYTES = 20 * 1024; // ~20 KB cap on the decoded payload
+
+      function encodePrefillPayload(product) {
+        var json = JSON.stringify(product);
+        var bytes = new TextEncoder().encode(json);
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodePrefillPayload(str) {
+        var b64 = String(str).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        var bin = atob(b64);
+        if (bin.length > PREFILL_MAX_BYTES) return null;
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      // Returns 'none' (no payload), 'ok' (prefillProduct set) or 'invalid'.
+      // The payload is stripped from the URL in every case so a refresh
+      // can't reload it over the user's edits.
+      function readPrefillFromUrl() {
+        var payload = null;
+        try {
+          payload = new URLSearchParams(window.location.search).get('p');
+          if (!payload && window.location.hash) {
+            var m = window.location.hash.match(/#p=([^&]+)/);
+            if (m) {
+              try { payload = decodeURIComponent(m[1]); } catch (e) { payload = m[1]; }
+            }
+          }
+        } catch (e) { payload = null; }
+        if (payload == null || payload === '') return 'none';
+
+        try {
+          var cleanParams = new URLSearchParams(window.location.search);
+          cleanParams.delete('p');
+          var qs = cleanParams.toString();
+          history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+        } catch (e) { /* history unavailable — payload stays, harmless */ }
+
+        try {
+          if (typeof payload !== 'string' || payload.length > 40000) return 'invalid';
+          var json = decodePrefillPayload(payload);
+          if (json == null) return 'invalid';
+          var obj = JSON.parse(json);
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 'invalid';
+          prefillProduct = normaliseProduct(obj);
+          return 'ok';
+        } catch (e) {
+          prefillProduct = null;
+          return 'invalid';
+        }
+      }
+
+      function showPrefillBanner(kind) {
+        var banner = el('prefillBanner');
+        if (kind === 'ok') {
+          el('prefillBannerText').textContent = 'Pre-filled product loaded from a link — check it, then Save to keep it in your pipeline.';
+          banner.classList.remove('prefill-error');
+        } else {
+          el('prefillBannerText').textContent = "That pre-fill link couldn't be read — starting blank instead.";
+          banner.classList.add('prefill-error');
+        }
+        banner.classList.remove('hidden');
+      }
+
+      function hidePrefillBanner() {
+        el('prefillBanner').classList.add('hidden');
+      }
+
+      function clearPrefill() {
+        prefillProduct = null;
+        hidePrefillBanner();
+      }
+
+      function copyPrefillLink() {
+        var p = getCurrentProduct();
+        if (!p) return;
+        var link;
+        try {
+          link = window.location.origin + window.location.pathname + '?p=' + encodePrefillPayload(deepClone(p));
+        } catch (e) {
+          showToast('Could not build a pre-fill link for this product');
+          return;
+        }
+        function fallback() { window.prompt('Copy this pre-fill link:', link); }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(link).then(function () {
+            showToast('Pre-fill link copied');
+          }, fallback);
+        } else {
+          fallback();
+        }
       }
 
       // ---------- CSV export ----------
@@ -2092,6 +2249,8 @@
         el('btnNewProduct').addEventListener('click', createNewProduct);
         el('btnNewTop').addEventListener('click', createNewProduct);
         el('btnSaveProduct').addEventListener('click', saveCurrent);
+        el('btnCopyPrefill').addEventListener('click', copyPrefillLink);
+        el('prefillBannerClose').addEventListener('click', hidePrefillBanner);
         el('btnExportTop').addEventListener('click', exportCsv);
         el('btnExportSide').addEventListener('click', exportCsv);
 
@@ -2120,8 +2279,10 @@
 
       // ---------- Init ----------
       loadState();
+      var prefillResult = readPrefillFromUrl();
       buildTierOverrideSelects();
       bindInputs();
+      if (prefillResult !== 'none') showPrefillBanner(prefillResult);
       loadProductIntoForm();
       renderPipeline();
       renderCalculatedOutputs();
