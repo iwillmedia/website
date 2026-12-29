@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Eye Love Peps — one original pepper T-shirt design in five eye colours.">
+<meta name="description" content="Eye Love Peps — one original pepper design in five eye colours, on T-shirts and round stickers.">
 <meta name="theme-color" content="#f5f0e6">
-<title>eye love peps | The original tee</title>
+<title>eye love peps | T-shirts &amp; stickers</title>
 <style>
 :root{--paper:#f8f5ee;--ink:#1b1c18;--muted:#68675f;--red:#c82420;--line:#d9d5c8;--green:#174d32;--photo:#e9e4d9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
@@ -41,12 +41,35 @@ footer{border-top:1px solid var(--line);padding:25px 5%;max-width:1360px;margin:
 footer strong{color:var(--ink)}
 @media(max-width:850px){.hero{grid-template-columns:1fr 1fr;gap:25px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}h1{font-size:58px}}
 @media(max-width:600px){header{padding:15px 5%}.brand{font-size:24px}.brand img{width:35px;height:35px}nav{gap:12px;font-size:12px}nav a:last-child{display:none}main{padding-top:20px}.hero{grid-template-columns:1fr;gap:24px}.desc{font-size:15px}h1{font-size:64px}.collection{margin-top:45px}.collection-head{display:block}.collection-head p{margin-top:9px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}footer{flex-wrap:wrap}}
+
+.stickers{margin-top:72px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:20px}
+.sticker-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(26px,5vw,80px);align-items:center}
+.sticker-stage{min-width:0;position:relative;aspect-ratio:1.22;background:radial-gradient(ellipse at 22% 12%,#f1ede2 0%,#e4ded2 70%);display:flex;align-items:center;justify-content:center;gap:8%;padding:8%;border-radius:3px}
+.sticker-sample{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:43%;padding:0;border:0;background:transparent;text-align:center}
+.sticker-sample.small{width:32.25%}
+.sticker-disc{position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:#fff8e9;box-shadow:0 2px 1px #fff9,0 6px 11px #29200c25,0 12px 22px #29200c16;display:grid;place-items:center;border:1px solid #d2c7b7;overflow:hidden}
+.sticker-disc img{width:94%;height:94%;object-fit:contain;display:block}
+.sticker-sample[aria-pressed="true"] .sticker-disc{outline:2px solid var(--green);outline-offset:5px}
+.sticker-dimension{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.sticker-dimension small{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+.sticker-sample[aria-pressed="true"] .sticker-dimension{color:var(--green)}
+.sticker-size{flex:1;min-width:117px;padding:11px 10px;text-align:left;border:1px solid var(--line);border-radius:3px;background:transparent;font-weight:700;line-height:1.2}
+.sticker-size small{display:block;font-size:11px;font-weight:400;margin-top:5px;color:var(--muted)}
+.sticker-size[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sticker-size[aria-pressed="true"] small{color:#dedbd1}
+.sticker-collection{margin-top:32px}
+.sticker-card .sticker-thumb{aspect-ratio:1;background:var(--photo);border-radius:3px;display:grid;place-items:center;outline:2px solid transparent;outline-offset:3px}
+.sticker-card .sticker-disc{width:72%}.sticker-card[aria-pressed="true"] .sticker-thumb{outline-color:var(--green)}
+.sticker-card:hover .sticker-thumb{outline-color:var(--muted)}
+@media(max-width:850px){.sticker-hero{grid-template-columns:1fr 1fr;gap:25px}.sticker-dimension{display:block}.sticker-dimension small{display:block}}
+@media(max-width:600px){.stickers{margin-top:45px;padding-top:28px}.sticker-hero{grid-template-columns:1fr;gap:24px}.sticker-stage{aspect-ratio:1.2}.sticker-dimension{display:flex}.sticker-dimension small{display:none}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top">T-shirt collection preview &nbsp;·&nbsp; Not yet on sale</div>
-<header><a class="brand" href="#top" aria-label="Eye Love Peps home"><img src="/projects/eyelovepeps/assets/emerald.png" alt="">eye love peps<span style="color:var(--red)">.</span></a><nav aria-label="Main navigation"><a href="#collection">The collection</a><a href="#details">T-shirt details</a><a href="https://iwillmedia.co/projects">iwillmedia</a></nav></header>
+<div class="top">Collection preview &nbsp;·&nbsp; Not yet on sale</div>
+<header><a class="brand" href="#top" aria-label="Eye Love Peps home"><img src="/projects/eyelovepeps/assets/emerald.png" alt="">eye love peps<span style="color:var(--red)">.</span></a><nav aria-label="Main navigation"><a href="#top">T-shirts</a><a href="#stickers">Stickers</a><a href="https://iwillmedia.co/projects">iwillmedia</a></nav></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
 <div><div class="tee-scene"><img class="tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="Black crew-neck T-shirt"><img class="tee-print" id="main-art" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green eye, red heart and two peppers"></div><div class="image-note"><span>Concept mock-up</span><span id="image-label">Emerald green / Black</span></div></div>
@@ -62,9 +85,46 @@ footer strong{color:var(--ink)}
 </div>
 </section>
 <section class="collection" id="collection" aria-labelledby="collection-title">
-<div class="collection-head"><h2 id="collection-title">Five eyes. One design.</h2><p>Choose the colour that feels like you.</p></div>
+<div class="collection-head"><h2 id="collection-title">The T-shirt collection</h2><p>Choose the colour that feels like you.</p></div>
 <div class="cards" id="cards"></div>
 </section>
+
+<section class="stickers" id="stickers" aria-labelledby="stickers-title">
+<div class="sticker-hero">
+  <div>
+    <div class="sticker-stage" aria-label="Relative comparison of the two proposed round sticker sizes">
+      <button type="button" class="sticker-sample small" data-sticker-inch="3" aria-pressed="true" aria-label="Select 3 inch round sticker">
+        <span class="sticker-disc"><img id="sticker-art-small" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green round sticker"></span>
+        <span class="sticker-dimension">3 in <small>76 mm</small></span>
+      </button>
+      <button type="button" class="sticker-sample" data-sticker-inch="4" aria-pressed="false" aria-label="Select 4 inch round sticker">
+        <span class="sticker-disc"><img id="sticker-art-large" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green round sticker"></span>
+        <span class="sticker-dimension">4 in <small>102 mm</small></span>
+      </button>
+    </div>
+    <div class="image-note"><span>Concept mock-ups · relative size comparison</span><span id="sticker-image-label">Emerald green</span></div>
+  </div>
+  <div>
+    <p class="eyebrow">The round sticker collection</p>
+    <h2 id="stickers-title">Stick with peps.</h2>
+    <p class="desc" style="margin-top:16px">The same signature eye, heart and peppers. Choose your eye colour and sticker diameter.</p>
+    <div class="field"><p class="field-title">Eye colour <span id="sticker-colour">Emerald green</span></p><div class="swatches" id="sticker-swatches" role="group" aria-label="Choose sticker eye colour"></div></div>
+    <div class="field"><p class="field-title">Diameter <span id="sticker-size-label">3 in / 76 mm</span></p>
+      <div class="sizes" role="group" aria-label="Choose sticker diameter">
+        <button class="sticker-size" type="button" data-sticker-inch="3" aria-pressed="true">3 inch<small>76 mm diameter</small></button>
+        <button class="sticker-size" type="button" data-sticker-inch="4" aria-pressed="false">4 inch<small>102 mm diameter</small></button>
+      </div>
+    </div>
+    <button class="cta" id="save-sticker" type="button">Save my sticker selection</button>
+    <p class="notice" id="sticker-status" role="status">Preview only. Sizes, backing, finish and pricing are subject to supplier confirmation.</p>
+  </div>
+</div>
+<div class="sticker-collection">
+  <div class="collection-head"><h2 style="font-size:clamp(25px,3vw,36px)">All five eye colours</h2><p>Available in both proposed sizes.</p></div>
+  <div id="sticker-cards" class="cards"></div>
+</div>
+</section>
+
 </main>
 <footer><span><strong>eye love peps</strong> &nbsp;·&nbsp; © 2026 iwillmedia</span><a href="https://iwillmedia.co/projects">An iwillmedia project</a></footer>
 <script>
@@ -80,6 +140,36 @@ for(const s of ["S","M","L","XL","2XL"]){const b=document.createElement("button"
 byId("copy-selection").onclick=()=>{const choice={product:"Eye Love Peps T-shirt",eyeColour:selected.name,shirtColour:"Black",size};try{localStorage.setItem("eye-love-peps-selection",JSON.stringify(choice));byId("status").textContent="Selection saved on this device: "+selected.name+" · Black · "+size+". No order placed."}catch(e){byId("status").textContent="Your selection: "+selected.name+" · Black · "+size+". This browser cannot save it locally."}};
 pick(selected.id);
 try{const saved=JSON.parse(localStorage.getItem("eye-love-peps-selection"));if(saved){const v=variants.find(v=>v.name===saved.eyeColour);if(v)pick(v.id);const s=[...document.querySelectorAll(".size")].find(b=>b.textContent===saved.size);if(s)s.click()}}catch(e){}
+
+let stickerVariant=variants[0],stickerInch="3";
+const stickerMessage="Preview only. Sizes, backing, finish and pricing are subject to supplier confirmation.";
+const stickerMillimetres={"3":"76","4":"102"};
+const stickerArt=id=>"/projects/eyelovepeps/assets/"+id+".png";
+function selectSticker(id){
+ stickerVariant=variants.find(v=>v.id===id);
+ for(const target of ["sticker-art-small","sticker-art-large"]){byId(target).src=stickerArt(id);byId(target).alt=stickerVariant.name+" round sticker";}
+ byId("sticker-colour").textContent=stickerVariant.name;byId("sticker-image-label").textContent=stickerVariant.name;
+ document.querySelectorAll("[data-sticker-variant]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.stickerVariant===id)));
+ byId("sticker-status").textContent=stickerMessage;
+}
+function selectStickerSize(inch){
+ stickerInch=inch;byId("sticker-size-label").textContent=inch+" in / "+stickerMillimetres[inch]+" mm";
+ document.querySelectorAll("[data-sticker-inch]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.stickerInch===inch)));
+ byId("sticker-status").textContent=stickerMessage;
+}
+for(const v of variants){
+ const b=document.createElement("button");b.type="button";b.className="swatch";b.dataset.stickerVariant=v.id;b.title=v.name;b.setAttribute("aria-label",v.name);b.innerHTML='<img src="'+stickerArt(v.id)+'" alt="">';b.onclick=()=>selectSticker(v.id);byId("sticker-swatches").append(b);
+ const c=document.createElement("button");c.type="button";c.className="product sticker-card";c.dataset.stickerVariant=v.id;c.setAttribute("aria-label","Preview "+v.name+" round sticker");c.innerHTML='<div class="sticker-thumb"><span class="sticker-disc"><img src="'+stickerArt(v.id)+'" loading="lazy" alt=""></span></div><span class="product-title">'+(v.id==="hazel"?"Hazel":v.name)+'</span><span class="product-meta">3 in / 4 in</span>';c.onclick=()=>{selectSticker(v.id);byId("stickers").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};byId("sticker-cards").append(c);
+}
+document.querySelectorAll("[data-sticker-inch]").forEach(b=>b.onclick=()=>selectStickerSize(b.dataset.stickerInch));
+byId("save-sticker").onclick=()=>{
+ const choice={product:"Eye Love Peps round sticker",eyeColour:stickerVariant.name,diameterIn:stickerInch,diameterMm:stickerMillimetres[stickerInch]};
+ try{localStorage.setItem("eye-love-peps-sticker-selection",JSON.stringify(choice));byId("sticker-status").textContent="Selection saved on this device: "+stickerVariant.name+" · "+stickerInch+" inch. No order placed."}
+ catch(e){byId("sticker-status").textContent="Your selection: "+stickerVariant.name+" · "+stickerInch+" inch. This browser cannot save it locally."}
+};
+selectSticker(stickerVariant.id);selectStickerSize(stickerInch);
+try{const saved=JSON.parse(localStorage.getItem("eye-love-peps-sticker-selection"));if(saved){const v=variants.find(v=>v.name===saved.eyeColour);if(v)selectSticker(v.id);if(Object.hasOwn(stickerMillimetres,saved.diameterIn))selectStickerSize(saved.diameterIn)}}catch(e){}
+
 </script>
 </body>
 </html>
