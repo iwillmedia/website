@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eye Love Peps — one original pepper T-shirt design in five eye colours.">
+<meta name="theme-color" content="#f5f0e6">
+<title>eye love peps | The original tee</title>
+<style>
+:root{--paper:#f8f5ee;--ink:#1b1c18;--muted:#68675f;--red:#c82420;--line:#d9d5c8;--green:#174d32;--photo:#e9e4d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #1984d7;outline-offset:4px}
+.top{background:var(--green);color:#fff;text-align:center;font-size:12px;letter-spacing:.07em;padding:9px 14px}
+header{max-width:1360px;margin:auto;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.065em;font-size:28px;line-height:1}.brand img{width:43px;height:43px;object-fit:contain}
+nav{display:flex;gap:26px;font-size:13px;font-weight:700;align-items:center}nav a:last-child{color:var(--muted);font-weight:400}
+main{max-width:1360px;padding:40px 5% 65px;margin:auto}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(26px,5vw,80px);align-items:center}
+.tee-scene{position:relative;aspect-ratio:1/1;background:var(--photo);overflow:hidden;isolation:isolate;border-radius:3px}
+.tee-base{display:block;width:100%;height:100%;object-fit:cover}
+.tee-print{position:absolute;top:30%;left:50%;width:32%;height:auto;transform:translateX(-50%);pointer-events:none}
+.hero .tee-print{transition:opacity 130ms ease}
+.image-note{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin:8px 0 0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 12px}
+h1{font-weight:900;letter-spacing:-.075em;font-size:clamp(48px,6.1vw,92px);line-height:.91;margin:0 0 20px}
+h1 span{display:block;color:var(--red)}
+.desc{font-size:17px;color:var(--muted);max-width:420px;margin:0 0 26px}
+.field{padding:14px 0;border-top:1px solid var(--line)}
+.field-title{font-size:13px;font-weight:700;margin:0 0 12px}.field-title span{font-weight:400;color:var(--muted);margin-left:8px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{border:1px solid var(--line);padding:5px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.swatch img{width:100%;height:100%;object-fit:contain}.swatch[aria-pressed="true"]{border:2px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}.swatch:hover{transform:translateY(-2px)}
+.fabric{display:inline-flex;gap:8px;align-items:center;font-size:13px}.fabric:before{content:"";width:22px;height:22px;background:#161616;border-radius:50%;border:1px solid #686868;display:inline-block}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}.size{min-width:46px;height:40px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:700;border-radius:2px}.size[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cta{display:block;width:100%;text-align:center;background:var(--red);color:#fff;padding:16px;border:0;border-radius:3px;font-size:15px;font-weight:800;margin-top:15px}.cta:hover{background:#a91d19;text-decoration:none}.notice{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.4}
+.collection{margin-top:72px;border-top:1px solid var(--line);padding-top:34px}.collection-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+h2{font-size:clamp(30px,4vw,49px);letter-spacing:-.055em;line-height:1;margin:0;font-weight:900}.collection-head p{color:var(--muted);margin:0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.product{border:0;background:transparent;text-align:left;padding:0;min-width:0}
+.product .tee-scene{outline:2px solid transparent;outline-offset:3px;transition:outline-color .18s}.product[aria-pressed="true"] .tee-scene{outline-color:var(--green)}.product:hover .tee-scene{outline-color:var(--muted)}
+.product-title{display:block;margin:12px 0 2px;font-weight:800;font-size:14px}.product-meta{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 5%;max-width:1360px;margin:auto;display:flex;justify-content:space-between;gap:15px;font-size:12px;color:var(--muted)}
+footer strong{color:var(--ink)}
+@media(max-width:850px){.hero{grid-template-columns:1fr 1fr;gap:25px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}h1{font-size:58px}}
+@media(max-width:600px){header{padding:15px 5%}.brand{font-size:24px}.brand img{width:35px;height:35px}nav{gap:12px;font-size:12px}nav a:last-child{display:none}main{padding-top:20px}.hero{grid-template-columns:1fr;gap:24px}.desc{font-size:15px}h1{font-size:64px}.collection{margin-top:45px}.collection-head{display:block}.collection-head p{margin-top:9px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">T-shirt collection preview &nbsp;·&nbsp; Not yet on sale</div>
+<header><a class="brand" href="#top" aria-label="Eye Love Peps home"><img src="/projects/eyelovepeps/assets/emerald.png" alt="">eye love peps<span style="color:var(--red)">.</span></a><nav aria-label="Main navigation"><a href="#collection">The collection</a><a href="#details">T-shirt details</a><a href="https://iwillmedia.co/projects">iwillmedia</a></nav></header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+<div><div class="tee-scene"><img class="tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="Black crew-neck T-shirt"><img class="tee-print" id="main-art" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green eye, red heart and two peppers"></div><div class="image-note"><span>Concept mock-up</span><span id="image-label">Emerald green / Black</span></div></div>
+<div id="details">
+<p class="eyebrow">The original collection</p>
+<h1 id="hero-title">eye love <span>peps.</span></h1>
+<p class="desc">For the love of peppers. Our signature graphic on a classic black tee, in five eye colours.</p>
+<div class="field"><p class="field-title">Eye colour <span id="selected-colour">Emerald green</span></p><div class="swatches" id="swatches" role="group" aria-label="Choose eye colour"></div></div>
+<div class="field"><p class="field-title">T-shirt colour</p><span class="fabric">Black</span></div>
+<div class="field"><p class="field-title">Size <span id="selected-size">M</span></p><div class="sizes" id="sizes" role="group" aria-label="Choose size"></div></div>
+<button class="cta" id="copy-selection" type="button">Save my selection</button>
+<p class="notice" id="status" role="status">Preview only. Pricing, size range and Etsy checkout will be confirmed before launch.</p>
+</div>
+</section>
+<section class="collection" id="collection" aria-labelledby="collection-title">
+<div class="collection-head"><h2 id="collection-title">Five eyes. One design.</h2><p>Choose the colour that feels like you.</p></div>
+<div class="cards" id="cards"></div>
+</section>
+</main>
+<footer><span><strong>eye love peps</strong> &nbsp;·&nbsp; © 2026 iwillmedia</span><a href="https://iwillmedia.co/projects">An iwillmedia project</a></footer>
+<script>
+const variants=[{id:"emerald",name:"Emerald green"},{id:"blue",name:"Bright blue"},{id:"chestnut",name:"Chestnut brown"},{id:"slate",name:"Slate grey"},{id:"hazel",name:"Hazel — gold and olive green"}];
+let selected=variants[0],size="M";
+const byId=id=>document.getElementById(id);
+const pick=id=>{selected=variants.find(v=>v.id===id);byId("main-art").src="/projects/eyelovepeps/assets/"+id+".png";byId("main-art").alt=selected.name+" eye, red heart and two peppers";byId("image-label").textContent=selected.name+" / Black";byId("selected-colour").textContent=selected.name;document.querySelectorAll("[data-variant]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.variant===id)));byId("status").textContent="Preview only. Pricing, size range and Etsy checkout will be confirmed before launch."};
+for(const v of variants){
+ const sw=document.createElement("button");sw.type="button";sw.className="swatch";sw.dataset.variant=v.id;sw.title=v.name;sw.setAttribute("aria-label",v.name);sw.setAttribute("aria-pressed","false");sw.innerHTML='<img src="/projects/eyelovepeps/assets/'+v.id+'.png" alt="">';sw.onclick=()=>pick(v.id);byId("swatches").append(sw);
+ const card=document.createElement("button");card.type="button";card.className="product";card.dataset.variant=v.id;card.setAttribute("aria-label","Preview "+v.name+" T-shirt");card.setAttribute("aria-pressed","false");card.innerHTML='<div class="tee-scene"><img class="tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="" loading="lazy"><img class="tee-print" src="/projects/eyelovepeps/assets/'+v.id+'.png" alt="" loading="lazy"></div><span class="product-title">'+(v.id==="hazel"?"Hazel":v.name)+'</span><span class="product-meta">Black tee</span>';card.onclick=()=>{pick(v.id);byId("top").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};byId("cards").append(card);
+}
+for(const s of ["S","M","L","XL","2XL"]){const b=document.createElement("button");b.type="button";b.className="size";b.textContent=s;b.setAttribute("aria-pressed",String(s===size));b.onclick=()=>{size=s;byId("selected-size").textContent=s;document.querySelectorAll(".size").forEach(el=>el.setAttribute("aria-pressed",String(el.textContent===s)))};byId("sizes").append(b)}
+byId("copy-selection").onclick=()=>{const choice={product:"Eye Love Peps T-shirt",eyeColour:selected.name,shirtColour:"Black",size};try{localStorage.setItem("eye-love-peps-selection",JSON.stringify(choice));byId("status").textContent="Selection saved on this device: "+selected.name+" · Black · "+size+". No order placed."}catch(e){byId("status").textContent="Your selection: "+selected.name+" · Black · "+size+". This browser cannot save it locally."}};
+pick(selected.id);
+try{const saved=JSON.parse(localStorage.getItem("eye-love-peps-selection"));if(saved){const v=variants.find(v=>v.name===saved.eyeColour);if(v)pick(v.id);const s=[...document.querySelectorAll(".size")].find(b=>b.textContent===saved.size);if(s)s.click()}}catch(e){}
+</script>
+</body>
+</html>
