@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Eye Love Peps — one original pepper design in five eye colours, on T-shirts and round stickers.">
+<meta name="description" content="Eye Love Peps — five eye colours, black and white T-shirts, and round stickers.">
 <meta name="theme-color" content="#f5f0e6">
 <title>eye love peps | T-shirts &amp; stickers</title>
 <style>
@@ -29,7 +29,7 @@ h1 span{display:block;color:var(--red)}
 .field-title{font-size:13px;font-weight:700;margin:0 0 12px}.field-title span{font-weight:400;color:var(--muted);margin-left:8px}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{border:1px solid var(--line);padding:5px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
 .swatch img{width:100%;height:100%;object-fit:contain}.swatch[aria-pressed="true"]{border:2px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}.swatch:hover{transform:translateY(-2px)}
-.fabric{display:inline-flex;gap:8px;align-items:center;font-size:13px}.fabric:before{content:"";width:22px;height:22px;background:#161616;border-radius:50%;border:1px solid #686868;display:inline-block}
+.garment-options{display:flex;gap:10px}.garment-choice{display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:3px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:700}.garment-choice[aria-pressed="true"]{border:2px solid var(--ink);padding:9px 14px}.garment-dot{width:22px;height:22px;border-radius:50%;border:1px solid #777}.garment-dot.black{background:#141414}.garment-dot.white{background:white}.fabric{display:inline-flex;gap:8px;align-items:center;font-size:13px}.fabric:before{content:"";width:22px;height:22px;background:#161616;border-radius:50%;border:1px solid #686868;display:inline-block}
 .sizes{display:flex;gap:8px;flex-wrap:wrap}.size{min-width:46px;height:40px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:700;border-radius:2px}.size[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cta{display:block;width:100%;text-align:center;background:var(--red);color:#fff;padding:16px;border:0;border-radius:3px;font-size:15px;font-weight:800;margin-top:15px}.cta:hover{background:#a91d19;text-decoration:none}.notice{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.4}
 .collection{margin-top:72px;border-top:1px solid var(--line);padding-top:34px}.collection-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
@@ -47,7 +47,7 @@ footer strong{color:var(--ink)}
 .sticker-stage{min-width:0;position:relative;aspect-ratio:1.22;background:radial-gradient(ellipse at 22% 12%,#f1ede2 0%,#e4ded2 70%);display:flex;align-items:center;justify-content:center;gap:8%;padding:8%;border-radius:3px}
 .sticker-sample{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:43%;padding:0;border:0;background:transparent;text-align:center}
 .sticker-sample.small{width:32.25%}
-.sticker-disc{position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:#fff8e9;box-shadow:0 2px 1px #fff9,0 6px 11px #29200c25,0 12px 22px #29200c16;display:grid;place-items:center;border:1px solid #d2c7b7;overflow:hidden}
+.sticker-disc{position:relative;aspect-ratio:1;width:100%;border-radius:50%;background:#fff0d3;box-shadow:0 2px 1px #fff9,0 6px 11px #29200c25,0 12px 22px #29200c16;display:grid;place-items:center;border:1px solid #d2c7b7;overflow:hidden}
 .sticker-disc img{width:94%;height:94%;object-fit:contain;display:block}
 .sticker-sample[aria-pressed="true"] .sticker-disc{outline:2px solid var(--green);outline-offset:5px}
 .sticker-dimension{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
@@ -69,23 +69,23 @@ footer strong{color:var(--ink)}
 </head>
 <body>
 <div class="top">Collection preview &nbsp;·&nbsp; Not yet on sale</div>
-<header><a class="brand" href="#top" aria-label="Eye Love Peps home"><img src="/projects/eyelovepeps/assets/emerald.png" alt="">eye love peps<span style="color:var(--red)">.</span></a><nav aria-label="Main navigation"><a href="#top">T-shirts</a><a href="#stickers">Stickers</a><a href="https://iwillmedia.co/projects">iwillmedia</a></nav></header>
+<header><a class="brand" href="#top" aria-label="Eye Love Peps home"><img src="/projects/eyelovepeps/assets/outlined-emerald.png" alt="">eye love peps<span style="color:var(--red)">.</span></a><nav aria-label="Main navigation"><a href="#top">T-shirts</a><a href="#stickers">Stickers</a><a href="https://iwillmedia.co/projects">iwillmedia</a></nav></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
-<div><div class="tee-scene"><img class="tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="Black crew-neck T-shirt"><img class="tee-print" id="main-art" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green eye, red heart and two peppers"></div><div class="image-note"><span>Concept mock-up</span><span id="image-label">Emerald green / Black</span></div></div>
+<div><div class="tee-scene"><img class="tee-base" id="main-tee" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="Black crew-neck T-shirt"><img class="tee-print" id="main-art" src="/projects/eyelovepeps/assets/outlined-emerald.png" alt="Emerald green eye, red heart and two peppers"></div><div class="image-note"><span>Concept mock-up</span><span id="image-label">Emerald green / Black</span></div></div>
 <div id="details">
-<p class="eyebrow">The original collection</p>
+<p class="eyebrow">The outlined collection</p>
 <h1 id="hero-title">eye love <span>peps.</span></h1>
-<p class="desc">For the love of peppers. Our signature graphic on a classic black tee, in five eye colours.</p>
+<p class="desc">For the love of peppers. Our signature graphic on a classic black or white tee, in five eye colours.</p>
 <div class="field"><p class="field-title">Eye colour <span id="selected-colour">Emerald green</span></p><div class="swatches" id="swatches" role="group" aria-label="Choose eye colour"></div></div>
-<div class="field"><p class="field-title">T-shirt colour</p><span class="fabric">Black</span></div>
+<div class="field"><p class="field-title">T-shirt colour <span id="shirt-colour-label">Black</span></p><div class="garment-options" role="group" aria-label="Choose T-shirt colour"><button type="button" class="garment-choice" data-shirt="Black" aria-pressed="true"><span class="garment-dot black"></span>Black</button><button type="button" class="garment-choice" data-shirt="White" aria-pressed="false"><span class="garment-dot white"></span>White</button></div></div>
 <div class="field"><p class="field-title">Size <span id="selected-size">M</span></p><div class="sizes" id="sizes" role="group" aria-label="Choose size"></div></div>
 <button class="cta" id="copy-selection" type="button">Save my selection</button>
 <p class="notice" id="status" role="status">Preview only. Pricing, size range and Etsy checkout will be confirmed before launch.</p>
 </div>
 </section>
 <section class="collection" id="collection" aria-labelledby="collection-title">
-<div class="collection-head"><h2 id="collection-title">The T-shirt collection</h2><p>Choose the colour that feels like you.</p></div>
+<div class="collection-head"><h2 id="collection-title">The T-shirt collection</h2><p>Five eye colours · black or white tee.</p></div>
 <div class="cards" id="cards"></div>
 </section>
 
@@ -94,11 +94,11 @@ footer strong{color:var(--ink)}
   <div>
     <div class="sticker-stage" aria-label="Relative comparison of the two proposed round sticker sizes">
       <button type="button" class="sticker-sample small" data-sticker-inch="3" aria-pressed="true" aria-label="Select 3 inch round sticker">
-        <span class="sticker-disc"><img id="sticker-art-small" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green round sticker"></span>
+        <span class="sticker-disc"><img id="sticker-art-small" src="/projects/eyelovepeps/assets/outlined-emerald.png" alt="Emerald green round sticker"></span>
         <span class="sticker-dimension">3 in <small>76 mm</small></span>
       </button>
       <button type="button" class="sticker-sample" data-sticker-inch="4" aria-pressed="false" aria-label="Select 4 inch round sticker">
-        <span class="sticker-disc"><img id="sticker-art-large" src="/projects/eyelovepeps/assets/emerald.png" alt="Emerald green round sticker"></span>
+        <span class="sticker-disc"><img id="sticker-art-large" src="/projects/eyelovepeps/assets/outlined-emerald.png" alt="Emerald green round sticker"></span>
         <span class="sticker-dimension">4 in <small>102 mm</small></span>
       </button>
     </div>
@@ -107,7 +107,7 @@ footer strong{color:var(--ink)}
   <div>
     <p class="eyebrow">The round sticker collection</p>
     <h2 id="stickers-title">Stick with peps.</h2>
-    <p class="desc" style="margin-top:16px">The same signature eye, heart and peppers. Choose your eye colour and sticker diameter.</p>
+    <p class="desc" style="margin-top:16px">The same cream-outlined signature badge. Choose your eye colour and sticker diameter.</p>
     <div class="field"><p class="field-title">Eye colour <span id="sticker-colour">Emerald green</span></p><div class="swatches" id="sticker-swatches" role="group" aria-label="Choose sticker eye colour"></div></div>
     <div class="field"><p class="field-title">Diameter <span id="sticker-size-label">3 in / 76 mm</span></p>
       <div class="sizes" role="group" aria-label="Choose sticker diameter">
@@ -129,22 +129,34 @@ footer strong{color:var(--ink)}
 <footer><span><strong>eye love peps</strong> &nbsp;·&nbsp; © 2026 iwillmedia</span><a href="https://iwillmedia.co/projects">An iwillmedia project</a></footer>
 <script>
 const variants=[{id:"emerald",name:"Emerald green"},{id:"blue",name:"Bright blue"},{id:"chestnut",name:"Chestnut brown"},{id:"slate",name:"Slate grey"},{id:"hazel",name:"Hazel — gold and olive green"}];
-let selected=variants[0],size="M";
+let selected=variants[0],size="M",shirtColour="Black";
 const byId=id=>document.getElementById(id);
-const pick=id=>{selected=variants.find(v=>v.id===id);byId("main-art").src="/projects/eyelovepeps/assets/"+id+".png";byId("main-art").alt=selected.name+" eye, red heart and two peppers";byId("image-label").textContent=selected.name+" / Black";byId("selected-colour").textContent=selected.name;document.querySelectorAll("[data-variant]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.variant===id)));byId("status").textContent="Preview only. Pricing, size range and Etsy checkout will be confirmed before launch."};
+const pick=id=>{selected=variants.find(v=>v.id===id);byId("main-art").src="/projects/eyelovepeps/assets/outlined-"+id+".png";byId("main-art").alt=selected.name+" eye, red heart and two peppers";byId("image-label").textContent=selected.name+" / "+shirtColour;byId("selected-colour").textContent=selected.name;document.querySelectorAll("[data-variant]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.variant===id)));byId("status").textContent="Preview only. Pricing, size range and Etsy checkout will be confirmed before launch."};
 for(const v of variants){
- const sw=document.createElement("button");sw.type="button";sw.className="swatch";sw.dataset.variant=v.id;sw.title=v.name;sw.setAttribute("aria-label",v.name);sw.setAttribute("aria-pressed","false");sw.innerHTML='<img src="/projects/eyelovepeps/assets/'+v.id+'.png" alt="">';sw.onclick=()=>pick(v.id);byId("swatches").append(sw);
- const card=document.createElement("button");card.type="button";card.className="product";card.dataset.variant=v.id;card.setAttribute("aria-label","Preview "+v.name+" T-shirt");card.setAttribute("aria-pressed","false");card.innerHTML='<div class="tee-scene"><img class="tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="" loading="lazy"><img class="tee-print" src="/projects/eyelovepeps/assets/'+v.id+'.png" alt="" loading="lazy"></div><span class="product-title">'+(v.id==="hazel"?"Hazel":v.name)+'</span><span class="product-meta">Black tee</span>';card.onclick=()=>{pick(v.id);byId("top").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};byId("cards").append(card);
+ const sw=document.createElement("button");sw.type="button";sw.className="swatch";sw.dataset.variant=v.id;sw.title=v.name;sw.setAttribute("aria-label",v.name);sw.setAttribute("aria-pressed","false");sw.innerHTML='<img src="/projects/eyelovepeps/assets/outlined-'+v.id+'.png" alt="">';sw.onclick=()=>pick(v.id);byId("swatches").append(sw);
+ const card=document.createElement("button");card.type="button";card.className="product";card.dataset.variant=v.id;card.setAttribute("aria-label","Preview "+v.name+" T-shirt");card.setAttribute("aria-pressed","false");card.innerHTML='<div class="tee-scene"><img class="tee-base collection-tee-base" src="/projects/eyelovepeps/assets/blank-black-tee.png" alt="" loading="lazy"><img class="tee-print" src="/projects/eyelovepeps/assets/outlined-'+v.id+'.png" alt="" loading="lazy"></div><span class="product-title">'+(v.id==="hazel"?"Hazel":v.name)+'</span><span class="product-meta collection-tee-label">Black tee</span>';card.onclick=()=>{pick(v.id);byId("top").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};byId("cards").append(card);
 }
 for(const s of ["S","M","L","XL","2XL"]){const b=document.createElement("button");b.type="button";b.className="size";b.textContent=s;b.setAttribute("aria-pressed",String(s===size));b.onclick=()=>{size=s;byId("selected-size").textContent=s;document.querySelectorAll(".size").forEach(el=>el.setAttribute("aria-pressed",String(el.textContent===s)))};byId("sizes").append(b)}
-byId("copy-selection").onclick=()=>{const choice={product:"Eye Love Peps T-shirt",eyeColour:selected.name,shirtColour:"Black",size};try{localStorage.setItem("eye-love-peps-selection",JSON.stringify(choice));byId("status").textContent="Selection saved on this device: "+selected.name+" · Black · "+size+". No order placed."}catch(e){byId("status").textContent="Your selection: "+selected.name+" · Black · "+size+". This browser cannot save it locally."}};
+const teeImage=colour=>"/projects/eyelovepeps/assets/blank-"+colour.toLowerCase()+"-tee.png";
+function selectShirt(colour){
+ if(!["Black","White"].includes(colour))return;
+ shirtColour=colour;byId("main-tee").src=teeImage(colour);byId("main-tee").alt=colour+" crew-neck T-shirt";
+ byId("shirt-colour-label").textContent=colour;
+ byId("image-label").textContent=selected.name+" / "+colour;
+ document.querySelectorAll("[data-shirt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.shirt===colour)));
+ document.querySelectorAll(".collection-tee-base").forEach(img=>img.src=teeImage(colour));
+ document.querySelectorAll(".collection-tee-label").forEach(el=>el.textContent=colour+" tee");
+ byId("status").textContent="Preview only. Pricing, size range and Etsy checkout will be confirmed before launch.";
+}
+document.querySelectorAll("[data-shirt]").forEach(b=>b.onclick=()=>selectShirt(b.dataset.shirt));
+byId("copy-selection").onclick=()=>{const choice={product:"Eye Love Peps T-shirt",eyeColour:selected.name,shirtColour,size};try{localStorage.setItem("eye-love-peps-selection",JSON.stringify(choice));byId("status").textContent="Selection saved on this device: "+selected.name+" · "+shirtColour+" · "+size+". No order placed."}catch(e){byId("status").textContent="Your selection: "+selected.name+" · "+shirtColour+" · "+size+". This browser cannot save it locally."}};
 pick(selected.id);
-try{const saved=JSON.parse(localStorage.getItem("eye-love-peps-selection"));if(saved){const v=variants.find(v=>v.name===saved.eyeColour);if(v)pick(v.id);const s=[...document.querySelectorAll(".size")].find(b=>b.textContent===saved.size);if(s)s.click()}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("eye-love-peps-selection"));if(saved){const v=variants.find(v=>v.name===saved.eyeColour);if(v)pick(v.id);if(saved.shirtColour)selectShirt(saved.shirtColour);const s=[...document.querySelectorAll(".size")].find(b=>b.textContent===saved.size);if(s)s.click()}}catch(e){}
 
 let stickerVariant=variants[0],stickerInch="3";
 const stickerMessage="Preview only. Sizes, backing, finish and pricing are subject to supplier confirmation.";
 const stickerMillimetres={"3":"76","4":"102"};
-const stickerArt=id=>"/projects/eyelovepeps/assets/"+id+".png";
+const stickerArt=id=>"/projects/eyelovepeps/assets/outlined-"+id+".png";
 function selectSticker(id){
  stickerVariant=variants.find(v=>v.id===id);
  for(const target of ["sticker-art-small","sticker-art-large"]){byId(target).src=stickerArt(id);byId(target).alt=stickerVariant.name+" round sticker";}
