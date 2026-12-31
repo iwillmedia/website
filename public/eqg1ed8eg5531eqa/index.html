@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>I WILL MEDIA — Project Home</title>
+  <style>
+    :root {
+      --bg-outer: #111315;
+      --bg-card: #1a1d21;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #788290;
+      --accent: #4f7cff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5; min-height: 100vh;
+    }
+    body { padding: 20px 14px 48px; display: flex; justify-content: center; align-items: flex-start; }
+    .board {
+      width: 100%; max-width: 780px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px; overflow: hidden;
+    }
+    .board-header { padding: 24px 24px 18px; }
+    .board-title { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .board-subtitle { margin: 5px 0 0; font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.4; }
+    .doors { padding: 6px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .door {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 16px 18px; background: rgba(255,255,255,0.025);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    a.door:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+    .door-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .door-name { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+    .door-count { font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+    .door-count strong { color: var(--text-primary); }
+    .door-desc { margin: 5px 0 0; font-size: 0.83rem; color: var(--text-secondary); line-height: 1.48; }
+    .door-state { margin: 8px 0 0; font-size: 0.76rem; color: var(--text-muted); }
+    .door-state .open-link { color: #93c5fd; font-weight: 500; }
+    .door.is-pending { opacity: 0.75; }
+    .board-footer {
+      padding: 14px 24px 20px; border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 36px; }
+      .board { border-radius: 14px; }
+      .board-header { padding: 20px 18px 16px; }
+      .doors { padding: 6px 18px 18px; }
+      .board-footer { padding: 14px 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board" aria-label="I Will Media project home">
+    <header class="board-header">
+      <h1 class="board-title">I WILL MEDIA — Project Home</h1>
+      <p class="board-subtitle">One address, every project. Each door opens that project's own live board — tasks and data stay separate, progress stays in one place.</p>
+    </header>
+
+    <section class="doors">
+      <a class="door" href="/dr2017qwxl0pc2g1">
+        <div class="door-top">
+          <h2 class="door-name">I WILL MEDIA — 2027 Strategy &amp; Revenue Roadmap</h2>
+          <span class="door-count" id="iwmCount"><strong>…</strong></span>
+        </div>
+        <p class="door-desc">The overarching business: shopfront, AI employees, funnel, prospects, admin and side lines — 20 tasks across 6 sections.</p>
+        <p class="door-state"><span class="open-link">Open board &#8599;</span> <span id="iwmState"></span></p>
+      </a>
+
+      <div class="door is-pending" aria-label="CFQ Swarm board, being built">
+        <div class="door-top">
+          <h2 class="door-name">CFQ Swarm — Stages &amp; Tasks</h2>
+          <span class="door-count"><strong>— / 31</strong></span>
+        </div>
+        <p class="door-desc">Every stage and task of the CFQ Swarm build, in its own board, synced the same way.</p>
+        <p class="door-state">Board being built — opens here as soon as the full stage &amp; task list lands.</p>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <span>Private — unlinked and noindex. New projects get a new door here; nothing is ever mixed into another project's board.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Live counter for the iwillmedia roadmap door, read through the
+      // same server-side sync function the board itself uses.
+      fetch("/api/roadmap-state", { headers: { "Accept": "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("sync"); return r.json(); })
+        .then(function (data) {
+          var rows = (data && data.tasks) || [];
+          var done = rows.filter(function (row) { return row && row.done; }).length;
+          var latest = rows.slice().sort(function (a, b) {
+            return String(b.updated_at || "").localeCompare(String(a.updated_at || ""));
+          })[0];
+          document.getElementById("iwmCount").innerHTML = "<strong>" + done + " / 20</strong> done";
+          if (latest && latest.updated_by) {
+            document.getElementById("iwmState").textContent = "· last change by " + latest.updated_by;
+          }
+        })
+        .catch(function () {
+          document.getElementById("iwmCount").innerHTML = "<strong>20</strong> tasks";
+        });
+    })();
+  </script>
+</body>
+</html>
