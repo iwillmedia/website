@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tradie Mini-Swarm — Concept Mockup | iwillmedia</title>
+<meta name="description" content="Concept mockup: the iwillmedia Tradie Mini-Swarm — four small AI agents that answer a tradie's calls, build the job card, check it, and dispatch it. Sample data only.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Syncopate', sans-serif; background: #fff; color: #000; line-height: 1.6; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+  header { border-bottom: 2px solid #000; }
+  .header-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .wordmark { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+  .wordmark .wm-b { background: #000; color: #fff; padding: 3px 9px; }
+  .mock-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border: 2px solid #000; padding: 6px 12px; }
+  h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; margin: 48px 0 14px; }
+  .sub { font-size: 0.95rem; line-height: 1.9; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; margin-bottom: 12px; }
+  .intro { font-size: 0.92rem; line-height: 1.85; max-width: 44em; margin-bottom: 8px; }
+  h2 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; line-height: 1.4; }
+  section { padding: 46px 0; }
+  section + section { border-top: 1px solid #e3e3e3; }
+
+  /* Agent flow */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+  .agent { border: 2px solid #000; padding: 18px; position: relative; }
+  .agent .num { font-size: 1.6rem; font-weight: 700; }
+  .agent .mode { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; background: #000; color: #fff; padding: 3px 8px; margin: 8px 0 10px; }
+  .agent .mode.instant { background: #fff; color: #000; border: 2px solid #000; }
+  .agent h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; line-height: 1.5; }
+  .agent p { font-size: 0.8rem; line-height: 1.8; }
+  .agent .arrow { position: absolute; right: -14px; top: 44%; font-size: 1.2rem; font-weight: 700; z-index: 2; background: #fff; padding: 0 2px; }
+
+  /* Artefacts */
+  .artefacts { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: start; }
+  .card { border: 2px solid #000; border-radius: 14px; overflow: hidden; box-shadow: 8px 10px 0 #000; }
+  .card-head { background: #000; color: #fff; padding: 13px 18px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .card-body { padding: 16px 18px; }
+  .srow { display: grid; grid-template-columns: 108px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 0.84rem; line-height: 1.7; }
+  .srow:last-child { border-bottom: none; }
+  .srow b { font-weight: 700; }
+  .checked { margin-top: 12px; border: 2px dashed #000; padding: 10px 12px; font-size: 0.78rem; line-height: 1.7; }
+  .map { margin-top: 14px; border: 2px solid #000; height: 170px; position: relative; background:
+      linear-gradient(#f4f4f4, #ececec); overflow: hidden; }
+  .map svg.roads { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; left: 57%; top: 34%; transform: translate(-50%, -100%); text-align: center; }
+  .pin .dot { width: 18px; height: 18px; background: #000; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 0 auto; border: 3px solid #fff; box-shadow: 0 0 0 2px #000; }
+  .pin .lbl { display: inline-block; margin-top: 6px; background: #000; color: #fff; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; padding: 3px 8px; text-transform: uppercase; white-space: nowrap; }
+  .base { position: absolute; left: 12%; bottom: 12%; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: #fff; border: 2px solid #000; padding: 3px 8px; }
+  .drive { position: absolute; right: 10px; bottom: 10px; background: #000; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; padding: 5px 10px; text-transform: uppercase; }
+
+  /* Phones */
+  .phones { display: flex; flex-direction: column; gap: 22px; }
+  .sms-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+  .bubble { border: 2px solid #000; border-radius: 16px; border-bottom-left-radius: 4px; padding: 13px 15px; font-size: 0.82rem; line-height: 1.75; background: #f7f7f7; max-width: 340px; }
+  .bubble .from { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; color: #444; }
+
+  /* Rules strip */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rule { background: #000; color: #fff; padding: 20px; }
+  .rule h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 9px; }
+  .rule p { font-size: 0.8rem; line-height: 1.8; }
+  .note { font-size: 0.8rem; line-height: 1.8; color: #333; margin-top: 18px; max-width: 46em; }
+  footer { border-top: 2px solid #000; padding: 20px 0 28px; font-size: 0.78rem; color: #444; line-height: 1.8; }
+
+  @media (max-width: 820px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    .agent .arrow { display: none; }
+    .artefacts { grid-template-columns: 1fr; }
+    .rules { grid-template-columns: 1fr; }
+    h1 { font-size: 1.8rem; }
+  }
+  @media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <div class="wordmark"><span>iwill</span><span class="wm-b">media</span></div>
+    <div class="mock-tag">Concept mockup</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>The Tradie<br>Mini-Swarm</h1>
+  <p class="sub">Every call answered. Every job carded. Every caller kept warm.</p>
+  <p class="intro">Not a basic answering service. One fast agent takes the live call — then a small swarm behind it builds the job, checks it, and dispatches it, the second the caller hangs up. Standalone per tradie: no SaaS, no dashboard, nothing for the tradie to log into. Set up and run by iwillmedia.</p>
+
+  <section style="border-top:none; padding-top: 18px;">
+    <h2>The four agents</h2>
+    <div class="flow">
+      <div class="agent">
+        <div class="num">1</div>
+        <span class="mode">Live on the call</span>
+        <h3>The Call Taker</h3>
+        <p>Answers in the business name. Captures name, number, suburb, the job, and how urgent it is. Never quotes a price. A true emergency is transferred straight to the tradie&rsquo;s mobile, mid-call.</p>
+        <span class="arrow">&rarr;</span>
+      </div>
+      <div class="agent">
+        <div class="num">2</div>
+        <span class="mode instant">Instant — on hang-up</span>
+        <h3>The Job Builder</h3>
+        <p>Turns the messy call into a clean Job Card: the details structured, the service area checked, and a map pin dropped with the drive time from base.</p>
+        <span class="arrow">&rarr;</span>
+      </div>
+      <div class="agent">
+        <div class="num">3</div>
+        <span class="mode instant">Instant — before anything sends</span>
+        <h3>The Checker</h3>
+        <p>Verifies the card against the call before it goes anywhere: number read back right, suburb matches the pin, urgency call is sane, no prices promised. Fixes it or flags it — nothing goes out wrong.</p>
+        <span class="arrow">&rarr;</span>
+      </div>
+      <div class="agent">
+        <div class="num">4</div>
+        <span class="mode instant">Instant — then watching</span>
+        <h3>The Dispatcher</h3>
+        <p>Sends the tradie the card, the 5-second summary and the map link, sets the callback window, and texts the caller a confirmation. Then it watches the window: no callback in time, it nudges the tradie — then updates the caller. Jobs don&rsquo;t die quietly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One call, end to end — 6:42pm, Tuesday</h2>
+    <p class="intro">Dave M. from Nightcliff rings Smithy&rsquo;s Plumbing about a leaking tap. Smithy is under a house and can&rsquo;t pick up. Here is what the swarm produces, in under a minute.</p>
+    <div class="artefacts">
+      <div class="card">
+        <div class="card-head"><span>Job Card — Smithy&rsquo;s Plumbing</span><span>New job</span></div>
+        <div class="card-body">
+          <div class="srow"><b>Caller</b><span>Dave M. — Nightcliff</span></div>
+          <div class="srow"><b>Phone</b><span>04XX XXX XXX (read back &amp; confirmed)</span></div>
+          <div class="srow"><b>Job</b><span>Leaking kitchen tap under sink, steady drip</span></div>
+          <div class="srow"><b>Urgency</b><span>Standard — not flooding</span></div>
+          <div class="srow"><b>Callback</b><span>Tomorrow, 7:30–9:00am (caller confirmed)</span></div>
+          <div class="srow"><b>Notes</b><span>Asked for a ballpark price. No quote given — passed to Smithy, as per his rules.</span></div>
+          <div class="map" aria-hidden="true">
+            <svg class="roads" viewBox="0 0 400 170" preserveAspectRatio="none">
+              <path d="M0 120 C 90 100, 160 130, 400 80" stroke="#c9c9c9" stroke-width="10" fill="none"/>
+              <path d="M60 170 C 90 110, 110 60, 100 0" stroke="#d6d6d6" stroke-width="7" fill="none"/>
+              <path d="M220 170 C 230 120, 260 70, 300 0" stroke="#d6d6d6" stroke-width="7" fill="none"/>
+              <path d="M0 40 C 120 55, 260 30, 400 48" stroke="#dcdcdc" stroke-width="6" fill="none"/>
+              <path d="M48 138 C 130 118, 190 96, 228 62" stroke="#000" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+            </svg>
+            <div class="base">Base — Smithy</div>
+            <div class="pin"><div class="dot"></div><span class="lbl">Nightcliff</span></div>
+            <div class="drive">12 min from base</div>
+          </div>
+          <div class="checked"><b>Checked ✓</b> — details verified against the call recording. In service area. No prices promised. Ready to dispatch.</div>
+        </div>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="sms-label">To the tradie — seconds after the call</div>
+          <div class="bubble"><span class="from">SMS · Job summary</span>New job — Dave M., Nightcliff. Leaking kitchen tap, standard urgency. Callback tomorrow 7:30–9am confirmed. Map + full card: [link]</div>
+        </div>
+        <div>
+          <div class="sms-label">To the caller — so they stop ringing around</div>
+          <div class="bubble"><span class="from">SMS · From Smithy&rsquo;s Plumbing</span>Hi Dave, Smithy&rsquo;s Plumbing here — got your details about the leaking tap. We&rsquo;ll call you tomorrow between 7:30–9am. If it gets worse, reply here.</div>
+        </div>
+        <div>
+          <div class="sms-label">If the callback window slips</div>
+          <div class="bubble"><span class="from">Follow-up · 9:05am next day</span>Smithy gets a nudge first: &ldquo;Dave M. (Nightcliff) is still waiting on his 7:30–9am callback.&rdquo; No call by 9:30, Dave gets an update text — not silence.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Two rules underneath it all</h2>
+    <div class="rules">
+      <div class="rule">
+        <h3>Never drop the lead</h3>
+        <p>If any agent in the chain fails, the tradie still gets the raw call details by SMS. The swarm can stumble — the lead can&rsquo;t. A dropped call is this product failing at its only job.</p>
+      </div>
+      <div class="rule">
+        <h3>A human runs it</h3>
+        <p>iwillmedia sets it up, monitors the calls, tunes the scripts, and sends a simple monthly count: calls answered, jobs captured, urgencies transferred. The tradie never logs into anything.</p>
+      </div>
+    </div>
+    <p class="note">Design notes: callback windows are pre-set (e.g. &ldquo;tomorrow 7:30–9am&rdquo;) rather than live calendar access — same result, far less setup friction; calendar can be added later for clients who want it. One agent only on the live call, so there are never awkward pauses for the caller. Concept mockup — all names, places and messages are samples.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">iwillmedia · Tradie Mini-Swarm concept mockup · Sample data only — nothing here is a live service or a price.</div>
+</footer>
+
+</body>
+</html>
