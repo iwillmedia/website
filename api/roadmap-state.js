@@ -12,6 +12,7 @@
 // POST { reset: true, updated_by }   -> clear all rows (board reset)
 //
 // Backing store: Supabase project iwillmedia-roadmap (ref ngehmu... see repo notes).
+// CFQ board state lives in api/cfq-board-state.js (CFQ-owned Supabase project).
 // Task IDs are allow-listed to the 20 roadmap tasks so junk rows can
 // never be written. This project is deliberately separate from CFQ
 // Swarm's Supabase project — no shared tables or data.
