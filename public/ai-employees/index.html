@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #ffffff; color: #000; line-height: 1.55; }
+  body { font-family: 'Syncopate', sans-serif; background: #ffffff; color: #000; line-height: 1.55; }
   h1, h2, h3, .sync { font-family: 'Syncopate', sans-serif; }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
   a { color: #000; }
@@ -18,16 +18,17 @@
   /* Header */
   header { border-bottom: 2px solid #000; }
   .header-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-  .wordmark { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: 0.04em; text-transform: lowercase; }
-  .btn { display: inline-block; background: #000; color: #fff; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-decoration: none; padding: 13px 22px; border: 2px solid #000; }
+  .wordmark { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+  .wordmark .wm-b { background: #000; color: #fff; padding: 3px 9px; }
+  .btn { display: inline-block; background: #000; color: #fff; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; border: 2px solid #000; }
   .btn:hover { background: #fff; color: #000; }
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 56px 0 48px; }
-  .eyebrow { font-family: 'Syncopate', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 2px solid #000; display: inline-block; padding: 6px 12px; margin-bottom: 22px; }
-  h1 { font-size: 2.9rem; line-height: 1.08; font-weight: 700; margin-bottom: 18px; }
-  .hero-sub { font-size: 1.28rem; line-height: 1.45; margin-bottom: 14px; }
-  .hero-highlight { font-size: 1.05rem; font-weight: 600; margin-bottom: 28px; }
+  .eyebrow { font-family: 'Syncopate', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid #000; display: inline-block; padding: 6px 12px; margin-bottom: 22px; }
+  h1 { font-size: 2.7rem; line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 18px; }
+  .hero-sub { font-size: 1.02rem; line-height: 1.9; margin-bottom: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.28em; }
+  .hero-highlight { font-size: 0.92rem; line-height: 1.85; font-weight: 400; margin-bottom: 28px; max-width: 34em; }
   .hero-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   .btn-big { font-size: 0.95rem; padding: 16px 28px; }
   .see-how { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -50,13 +51,13 @@
 
   /* Trust strip */
   .trust { background: #000; color: #fff; padding: 26px 22px; }
-  .trust p { font-size: 1.12rem; font-weight: 600; text-align: center; line-height: 1.5; }
+  .trust p { font-size: 0.98rem; font-weight: 700; text-align: center; line-height: 1.9; text-transform: uppercase; letter-spacing: 0.12em; }
 
   /* Sections */
   section { padding: 52px 0; }
   section + section { border-top: 1px solid #e3e3e3; }
-  h2 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; }
-  .lede { font-size: 1.08rem; max-width: 46em; margin-bottom: 14px; }
+  h2 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .lede { font-size: 0.94rem; line-height: 1.85; max-width: 46em; margin-bottom: 14px; }
 
   /* Pathway strip */
   .pathway { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 30px 0 36px; }
@@ -67,7 +68,7 @@
   .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
   .step { border: 2px solid #000; padding: 18px 20px; }
   .step b { font-family: 'Syncopate', sans-serif; font-size: 0.85rem; display: block; margin-bottom: 8px; }
-  .step p { font-size: 0.97rem; }
+  .step p { font-size: 0.88rem; line-height: 1.8; }
 
   /* Summary card */
   .summary-card { border: 2px solid #000; border-radius: 16px; overflow: hidden; max-width: 620px; margin-top: 26px; box-shadow: 8px 10px 0 #000; }
@@ -84,19 +85,19 @@
   .strip div + div { border-left: 2px solid #000; }
   .strip .big { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1rem; display: block; margin-bottom: 6px; }
   .strip .small { font-size: 0.92rem; color: #333; }
-  .pilot-lines p { font-size: 1.05rem; margin-bottom: 8px; }
+  .pilot-lines p { font-size: 0.94rem; line-height: 1.85; margin-bottom: 8px; }
 
   /* FAQ */
   .faq { border-top: 2px solid #000; }
   .faq-item { padding: 16px 0; border-bottom: 1px solid #e3e3e3; }
   .faq-item b { display: block; font-size: 1.03rem; margin-bottom: 5px; }
-  .faq-item p { font-size: 0.99rem; max-width: 46em; }
+  .faq-item p { font-size: 0.9rem; line-height: 1.8; max-width: 46em; }
 
   /* Form */
   .form-box { border: 2px solid #000; padding: 26px; box-shadow: 8px 10px 0 #000; max-width: 640px; }
-  label { display: block; font-weight: 700; font-size: 0.92rem; margin: 16px 0 6px; }
+  label { display: block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 16px 0 6px; }
   label:first-of-type { margin-top: 0; }
-  input, textarea { width: 100%; border: 2px solid #000; padding: 11px 12px; font-size: 1rem; font-family: inherit; background: #fff; color: #000; border-radius: 0; }
+  input, textarea { width: 100%; border: 2px solid #000; padding: 11px 12px; font-size: 0.95rem; font-family: inherit; background: #fff; color: #000; border-radius: 0; }
   .submit { margin-top: 22px; width: 100%; background: #000; color: #fff; border: 2px solid #000; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 16px; cursor: pointer; }
   .submit:hover { background: #fff; color: #000; }
   .form-note { font-size: 0.9rem; color: #444; margin-top: 14px; }
@@ -127,7 +128,7 @@
 
 <header>
   <div class="wrap header-in">
-    <div class="wordmark">iwillmedia</div>
+    <div class="wordmark"><span>iwill</span><span class="wm-b">media</span></div>
     <a class="btn" href="#chat">Book a chat</a>
   </div>
 </header>
@@ -138,7 +139,7 @@
   <div class="hero">
     <div>
       <span class="eyebrow">iwillmedia · Darwin Tradie Call Manager</span>
-      <h1>Every call answered.</h1>
+      <h1>Every call<br>answered.</h1>
       <p class="hero-sub">On the tools or at 9pm.<br>Answered in your business name.</p>
       <p class="hero-highlight">You don&rsquo;t need to understand AI. We set it all up and run it for you.</p>
       <div class="hero-cta">
