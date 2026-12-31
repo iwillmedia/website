@@ -25,6 +25,10 @@
   section { padding: 46px 0; }
   section + section { border-top: 1px solid #e3e3e3; }
 
+  /* Homepage match: editorial copy in full capitals; artefacts (job card,
+     SMS bubbles) stay natural case. */
+  .intro, .agent p, .note, footer .wrap { text-transform: uppercase; }
+
   /* Agent flow */
   .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
   .agent { border: 2px solid #000; padding: 18px; position: relative; }

@@ -49,6 +49,13 @@
   .slide .track { flex: 1; height: 5px; background: #555; border-radius: 3px; margin: 0 14px; }
   .phone-cap { margin-top: 18px; font-size: 0.86rem; color: #444; text-align: center; max-width: 260px; }
 
+  /* Homepage match: editorial copy renders in full capitals (Syncopate's
+     lowercase glyphs are small-height, so mixed case reads as a thinner font).
+     Artefacts (phone mock, summary card) and form fields stay natural case. */
+  .hero-sub, .hero-highlight, .trust p, .lede, .step p, .faq-item p, .pilot-lines p,
+  .secondary p, .form-note, footer .wrap { text-transform: uppercase; }
+  input, textarea, .phone, .summary-card { text-transform: none; }
+
   /* Trust strip */
   .trust { background: #000; color: #fff; padding: 26px 22px; }
   .trust p { font-size: 0.98rem; font-weight: 700; text-align: center; line-height: 1.9; text-transform: uppercase; letter-spacing: 0.12em; }
