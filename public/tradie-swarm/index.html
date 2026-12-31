@@ -56,6 +56,12 @@
   .plan.top li { border-top-color: #444; }
   .plan li:first-child { border-top: none; }
   .plan-note { font-size: 0.9rem; margin-top: 14px; max-width: 44rem; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .compare th, .compare td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .compare th { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
+  .compare td.cost { font-weight: 800; white-space: nowrap; color: var(--orange); }
+  .compare tr.ours td { background: #f7fee7; }
+  .compare-note { font-size: 0.78rem; color: #666; margin-top: 10px; max-width: 46rem; }
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 22px; font-size: 0.82rem; font-weight: 600; }
   .flow span { border: 2px solid #000; padding: 6px 12px; }
   .flow i { font-style: normal; font-weight: 700; color: var(--orange); }
@@ -275,6 +281,21 @@
     </div>
     <p class="plan-note">Jobs over your monthly allowance are A$4 per extra job. Plus a one-off setup, quoted in a short chat once we know your setup — no lock-in contract. Start with a short pilot on your real calls and see it work before you commit.</p>
     <div class="cta-row"><a class="btn" href="https://www.iwillmedia.co/ai-employees">Book a short chat</a></div>
+  </section>
+
+  <section>
+    <h2>What the same cover costs the other ways</h2>
+    <table class="compare">
+      <tr><th>Cover</th><th>Cost a year</th><th>What you get</th></tr>
+      <tr class="ours"><td><b>Tradie Swarm — Business Hours</b></td><td class="cost">A$3,588</td><td>Every missed call answered in your working hours, a checked job card with a map pin, the caller confirmed, and the callback window watched until you're back to them.</td></tr>
+      <tr class="ours"><td><b>Tradie Swarm — Full Week</b></td><td class="cost">A$6,588</td><td>The same, across your full week including Saturday and evenings, with quote chasing, reminders and review requests followed through.</td></tr>
+      <tr class="ours"><td><b>Tradie Swarm — 24/7</b></td><td class="cost">A$10,788</td><td>The same, around the clock — nights, weekends and public holidays, with emergencies transferred straight to you.</td></tr>
+      <tr><td>Human answering service (about 100 calls a month)</td><td class="cost">A$3,060–4,212 + GST</td><td>A message slip by text or email. No job card, no checking, no caller confirmation, no follow-up — and after-hours calls cost extra per call.</td></tr>
+      <tr><td>Part-time receptionist, 20 hours a week</td><td class="cost">~A$31,400</td><td>One person, for those 20 set hours only. Nothing outside them, and nothing when she's away.</td></tr>
+      <tr><td>Full-time receptionist</td><td class="cost">~A$59,700+</td><td>One person, weekdays only. Covering 24/7 would take four or more staff — A$240,000 a year and up.</td></tr>
+    </table>
+    <p class="plan-note">Business Hours works out at about <b>6% of the cost of the cheapest full-time hire</b> — and the 24/7 plan at about 18%, for cover no single person can give.</p>
+    <p class="compare-note">Receptionist costs: Clerks Award Level 1 from 1 July 2026 (A$26.97 an hour, A$53,293 a year) plus 12% superannuation. Answering service: published Australian rate cards, December 2026, before GST and after-hours surcharges.</p>
   </section>
 
   <section>
