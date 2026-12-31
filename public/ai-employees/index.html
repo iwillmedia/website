@@ -3,180 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Employee Agency — iwillmedia</title>
-<meta name="description" content="Hire a done-for-you AI employee from iwillmedia to handle one specific job — answering missed or after-hours calls and catching enquiries — so you stop losing local work. You don't need to understand AI. We'll set it up for you.">
+<title>Tradie Call Manager — Every Call Answered | iwillmedia</title>
+<meta name="description" content="iwillmedia's Tradie Call Manager answers your calls in your business name — on the tools, after hours, every time. Takes the job details and sends them straight to you. Pilot first, no dashboard, no lock-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0e1013; color: #e8eaed; line-height: 1.55; }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
-  header.top { border-bottom: 1px solid #23262b; }
-  .top-in { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
-  .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 1.05rem; color: #fff; text-decoration: none; }
-  .brand span { color: #a3e635; }
-  nav a { color: #b7bcc4; text-decoration: none; margin-left: 18px; font-size: 0.92rem; }
-  nav a:hover { color: #fff; }
-  .hero { padding: 60px 0 34px; }
-  .kicker { color: #a3e635; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; }
-  h1 { font-size: 2.4rem; line-height: 1.15; margin: 12px 0 14px; color: #fff; max-width: 720px; }
-  .hero p.lede { color: #b7bcc4; max-width: 660px; font-size: 1.06rem; }
-  .promise { margin-top: 22px; font-size: 1.25rem; font-weight: 700; color: #fff; }
-  .promise em { color: #a3e635; font-style: normal; }
-  .cta-row { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; background: #a3e635; color: #11140a; font-weight: 700; padding: 12px 22px; border-radius: 10px; text-decoration: none; }
-  .btn.ghost { background: transparent; color: #e8eaed; border: 1px solid #3a3e45; }
-  .safety { background: #1a2410; border: 1px solid #3f6212; border-radius: 14px; padding: 24px; margin: 14px 0 6px; }
-  .safety h2 { color: #d9f99d; font-size: 1.3rem; line-height: 1.3; }
-  .safety p { color: #c9d1c0; margin-top: 8px; font-size: 0.97rem; max-width: 720px; }
-  section { padding: 42px 0 6px; }
-  h2.sec { font-size: 1.5rem; color: #fff; margin-bottom: 6px; }
-  p.sec-sub { color: #b7bcc4; margin-bottom: 22px; max-width: 660px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .grid.small { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-  .card { background: #15181d; border: 1px solid #23262b; border-radius: 14px; padding: 20px; }
-  .card h3 { color: #fff; font-size: 1.08rem; margin-bottom: 6px; }
-  .card p { color: #b7bcc4; font-size: 0.94rem; }
-  .card.spot { border-color: #3f6212; background: #171b12; }
-  .badge { display: inline-block; background: #a3e635; color: #11140a; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
-  .badge.bench { background: #2c3036; color: #b7bcc4; }
-  .loop { background: #15181d; border: 1px solid #23262b; border-radius: 14px; padding: 22px; }
-  .loop h3 { color: #fff; font-size: 1.02rem; margin-bottom: 8px; }
-  .loop p { color: #b7bcc4; font-size: 0.95rem; }
-  .loop-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .loop-steps span { background: #1d2126; border: 1px solid #2c3036; border-radius: 999px; padding: 6px 13px; font-size: 0.85rem; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .step { background: #15181d; border: 1px solid #23262b; border-radius: 14px; padding: 20px; }
-  .step b { color: #a3e635; display: block; margin-bottom: 6px; }
-  .step p { color: #b7bcc4; font-size: 0.94rem; }
-  .nots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .nots span { border: 1px solid #3a3e45; border-radius: 999px; padding: 8px 15px; font-size: 0.92rem; color: #e8eaed; }
-  .crosslink { background: #15181d; border: 1px solid #23262b; border-radius: 12px; padding: 18px 20px; margin-top: 30px; color: #b7bcc4; }
-  .crosslink a { color: #93c5fd; }
-  form { background: #15181d; border: 1px solid #23262b; border-radius: 14px; padding: 24px; }
-  label { display: block; font-size: 0.88rem; color: #b7bcc4; margin: 14px 0 6px; }
-  label:first-child { margin-top: 0; }
-  input, select, textarea { width: 100%; background: #0e1013; border: 1px solid #2c3036; border-radius: 9px; color: #e8eaed; padding: 11px 12px; font-size: 0.97rem; font-family: inherit; }
-  button.submit { margin-top: 20px; background: #a3e635; color: #11140a; font-weight: 700; border: 0; padding: 13px 24px; border-radius: 10px; font-size: 1rem; cursor: pointer; }
-  footer { border-top: 1px solid #23262b; margin-top: 56px; padding: 24px 0 34px; color: #8a8f98; font-size: 0.88rem; }
-  footer a { color: #b7bcc4; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #ffffff; color: #000; line-height: 1.55; }
+  h1, h2, h3, .sync { font-family: 'Syncopate', sans-serif; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+  a { color: #000; }
+
+  /* Header */
+  header { border-bottom: 2px solid #000; }
+  .header-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .wordmark { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: 0.04em; text-transform: lowercase; }
+  .btn { display: inline-block; background: #000; color: #fff; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.05em; text-decoration: none; padding: 13px 22px; border: 2px solid #000; }
+  .btn:hover { background: #fff; color: #000; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 56px 0 48px; }
+  .eyebrow { font-family: 'Syncopate', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 2px solid #000; display: inline-block; padding: 6px 12px; margin-bottom: 22px; }
+  h1 { font-size: 2.9rem; line-height: 1.08; font-weight: 700; margin-bottom: 18px; }
+  .hero-sub { font-size: 1.28rem; line-height: 1.45; margin-bottom: 14px; }
+  .hero-highlight { font-size: 1.05rem; font-weight: 600; margin-bottom: 28px; }
+  .hero-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .btn-big { font-size: 0.95rem; padding: 16px 28px; }
+  .see-how { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Phone mock */
+  .phone-zone { display: flex; flex-direction: column; align-items: center; }
+  .phone { width: 250px; border: 4px solid #000; border-radius: 38px; padding: 14px 16px 20px; background: #fff; box-shadow: 10px 12px 0 #000; }
+  .notch { width: 96px; height: 20px; background: #000; border-radius: 0 0 12px 12px; margin: -14px auto 16px; }
+  .call-label { text-align: center; font-size: 0.68rem; letter-spacing: 0.22em; color: #555; text-transform: uppercase; margin-bottom: 6px; }
+  .call-name { text-align: center; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.86rem; line-height: 1.5; margin-bottom: 4px; }
+  .call-live { text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 20px; }
+  .call-live .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #000; margin-right: 6px; }
+  .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 54px; margin-bottom: 22px; }
+  .wave span { display: block; width: 4px; background: #000; border-radius: 2px; }
+  .wave span:nth-child(3n) { background: #999; }
+  .slide { display: flex; align-items: center; background: #000; border-radius: 999px; padding: 6px; }
+  .slide .knob { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .slide .track { flex: 1; height: 5px; background: #555; border-radius: 3px; margin: 0 14px; }
+  .phone-cap { margin-top: 18px; font-size: 0.86rem; color: #444; text-align: center; max-width: 260px; }
+
+  /* Trust strip */
+  .trust { background: #000; color: #fff; padding: 26px 22px; }
+  .trust p { font-size: 1.12rem; font-weight: 600; text-align: center; line-height: 1.5; }
+
+  /* Sections */
+  section { padding: 52px 0; }
+  section + section { border-top: 1px solid #e3e3e3; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; }
+  .lede { font-size: 1.08rem; max-width: 46em; margin-bottom: 14px; }
+
+  /* Pathway strip */
+  .pathway { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 30px 0 36px; }
+  .pstep { text-align: center; flex: 1; }
+  .pstep svg { width: 46px; height: 46px; }
+  .pstep .plabel { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; margin-top: 10px; }
+  .parrow { flex: none; align-self: center; font-size: 1.5rem; font-weight: 700; padding-bottom: 26px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
+  .step { border: 2px solid #000; padding: 18px 20px; }
+  .step b { font-family: 'Syncopate', sans-serif; font-size: 0.85rem; display: block; margin-bottom: 8px; }
+  .step p { font-size: 0.97rem; }
+
+  /* Summary card */
+  .summary-card { border: 2px solid #000; border-radius: 16px; overflow: hidden; max-width: 620px; margin-top: 26px; box-shadow: 8px 10px 0 #000; }
+  .summary-head { background: #f0f0f0; border-bottom: 2px solid #000; padding: 14px 20px; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.03em; }
+  .summary-head .tag { float: right; font-size: 0.68rem; border: 2px solid #000; padding: 2px 8px; border-radius: 999px; background: #fff; }
+  .summary-body { padding: 18px 20px; }
+  .srow { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid #eee; font-size: 0.99rem; }
+  .srow:last-child { border-bottom: none; }
+  .srow b { font-weight: 700; }
+
+  /* Pilot strip */
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid #000; margin-bottom: 30px; }
+  .strip div { padding: 20px 16px; text-align: center; }
+  .strip div + div { border-left: 2px solid #000; }
+  .strip .big { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1rem; display: block; margin-bottom: 6px; }
+  .strip .small { font-size: 0.92rem; color: #333; }
+  .pilot-lines p { font-size: 1.05rem; margin-bottom: 8px; }
+
+  /* FAQ */
+  .faq { border-top: 2px solid #000; }
+  .faq-item { padding: 16px 0; border-bottom: 1px solid #e3e3e3; }
+  .faq-item b { display: block; font-size: 1.03rem; margin-bottom: 5px; }
+  .faq-item p { font-size: 0.99rem; max-width: 46em; }
+
+  /* Form */
+  .form-box { border: 2px solid #000; padding: 26px; box-shadow: 8px 10px 0 #000; max-width: 640px; }
+  label { display: block; font-weight: 700; font-size: 0.92rem; margin: 16px 0 6px; }
+  label:first-of-type { margin-top: 0; }
+  input, textarea { width: 100%; border: 2px solid #000; padding: 11px 12px; font-size: 1rem; font-family: inherit; background: #fff; color: #000; border-radius: 0; }
+  .submit { margin-top: 22px; width: 100%; background: #000; color: #fff; border: 2px solid #000; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 16px; cursor: pointer; }
+  .submit:hover { background: #fff; color: #000; }
+  .form-note { font-size: 0.9rem; color: #444; margin-top: 14px; }
+
+  /* Secondary roster */
+  .secondary { background: #f6f6f6; }
+  .secondary h2 { font-size: 1.15rem; }
+  .secondary p { max-width: 48em; margin-bottom: 12px; font-size: 0.99rem; }
+  .secondary a { font-weight: 700; }
+
+  footer { border-top: 2px solid #000; padding: 22px 0 30px; font-size: 0.88rem; color: #444; }
+  footer .sync { color: #000; font-size: 0.8rem; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 38px; }
+    h1 { font-size: 2.1rem; }
+    .steps { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: 1fr; }
+    .strip div + div { border-left: none; border-top: 2px solid #000; }
+    .pathway { flex-wrap: wrap; }
+    .parrow { display: none; }
+    .pstep { flex: 1 1 40%; margin-bottom: 14px; }
+    .srow { grid-template-columns: 92px 1fr; }
+  }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="https://www.iwillmedia.co/">iwill<span>media</span></a>
-    <nav>
-      <a href="#roster">The Roster</a>
-      <a href="#how">How It Works</a>
-      <a href="#enquire">Book a Chat</a>
-    </nav>
+
+<header>
+  <div class="wrap header-in">
+    <div class="wordmark">iwillmedia</div>
+    <a class="btn" href="#chat">Book a chat</a>
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
+
+  <!-- HERO -->
   <div class="hero">
-    <div class="kicker">iwillmedia · AI Employee Agency</div>
-    <h1>Hire an AI employee. Stop losing local work.</h1>
-    <p class="lede">You don't buy AI software and learn it. You hire a done-for-you AI employee from iwillmedia to handle one specific job — answering the calls you miss, catching enquiries after hours — built for local Darwin businesses that lose leads when they're busy, on the tools, or closed.</p>
-    <p class="promise">You don't need to understand AI. <em>We'll set it up for you.</em></p>
-    <div class="cta-row">
-      <a class="btn" href="#enquire">Book a short chat</a>
-      <a class="btn ghost" href="#roster">See the roster</a>
+    <div>
+      <span class="eyebrow">iwillmedia · Darwin Tradie Call Manager</span>
+      <h1>Every call answered.</h1>
+      <p class="hero-sub">On the tools or at 9pm.<br>Answered in your business name.</p>
+      <p class="hero-highlight">You don&rsquo;t need to understand AI. We set it all up and run it for you.</p>
+      <div class="hero-cta">
+        <a class="btn btn-big" href="#chat">Book a short chat &rarr;</a>
+        <a class="see-how" href="#how">See how a call works</a>
+      </div>
+    </div>
+    <div class="phone-zone">
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="call-label">Incoming call</div>
+        <div class="call-name">Smithy&rsquo;s Plumbing</div>
+        <div class="call-live"><span class="dot"></span>ANSWERED LIVE</div>
+        <div class="wave">
+          <span style="height:10px"></span><span style="height:20px"></span><span style="height:34px"></span><span style="height:16px"></span><span style="height:44px"></span><span style="height:26px"></span><span style="height:52px"></span><span style="height:30px"></span><span style="height:46px"></span><span style="height:18px"></span><span style="height:36px"></span><span style="height:24px"></span><span style="height:12px"></span><span style="height:28px"></span><span style="height:8px"></span>
+        </div>
+        <div class="slide">
+          <div class="knob">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="track"></div>
+        </div>
+      </div>
+      <p class="phone-cap">Your customer hears your business name — not a call centre, not voicemail. (Sample business shown.)</p>
     </div>
   </div>
 
-  <div class="safety">
-    <h2>It only says what's in your approved info. Anything outside that gets passed to a human.</h2>
-    <p>Your employee works from information and scripts you approve — your hours, your services, your handover rules. It never guesses, never makes things up, and never freelances with your customers. If a question is outside what you've approved, it takes the details and passes it to you.</p>
-  </div>
+</main>
 
-  <section id="roster">
-    <h2 class="sec">Start with one job</h2>
-    <p class="sec-sub">Every employee is a labelled role built for one job. Two roles are hiring now — both start with a pilot on your real calls, so you see it work in your business before it becomes a monthly.</p>
-    <div class="grid">
-      <div class="card spot">
-        <span class="badge">Hiring now · #1</span>
-        <h3>The Receptionist</h3>
-        <p>Answers your calls and messages when your office can't — during the day, at lunch, after hours. Gives your approved information, takes bookings, and passes on what matters. Built first for real estate offices.</p>
-      </div>
-      <div class="card spot">
-        <span class="badge">Hiring now · #2</span>
-        <h3>Tradie Call Manager</h3>
-        <p>For tradies on the tools. Catches the calls you'd otherwise miss, takes the job details properly, books it in or passes it straight to you — so the job doesn't go to the next name on Google.</p>
-      </div>
-    </div>
-    <h2 class="sec" style="margin-top:36px;">The bench</h2>
-    <p class="sec-sub">Eight more approved roles on the roster. Start with one job, get it right — then add the next employee when you're ready.</p>
-    <div class="grid small">
-      <div class="card"><h3>Booking Clerk</h3><p>Takes bookings and appointments, confirms them, and sends the reminders.</p></div>
-      <div class="card"><h3>Quote Chaser</h3><p>Follows up the quotes you've already sent, so they don't die quietly in an inbox.</p></div>
-      <div class="card"><h3>Invoice Chaser</h3><p>Politely chases overdue invoices, so you don't have to make that call.</p></div>
-      <div class="card"><h3>After-Hours Triage</h3><p>Answers after hours, sorts the urgent from the not, passes on only what can't wait.</p></div>
-      <div class="card"><h3>Lead Follow-Up</h3><p>Follows up new enquiries fast, while they're still warm.</p></div>
-      <div class="card"><h3>Inspection Booker</h3><p>Books property inspections and confirms who's coming.</p></div>
-      <div class="card"><h3>FAQ &amp; Support Hand</h3><p>Answers the same questions you get every day, straight from your own information.</p></div>
-      <div class="card"><h3>Order &amp; Reservation Taker</h3><p>Takes orders and reservations accurately, first time, and confirms them back.</p></div>
-    </div>
+<!-- TRUST STRIP -->
+<div class="trust">
+  <p>It only says what you&rsquo;ve told it to say.<br>Anything it can&rsquo;t handle gets passed straight to you, with the caller&rsquo;s details.</p>
+</div>
+
+<main class="wrap">
+
+  <!-- PROBLEM -->
+  <section>
+    <h2>The problem</h2>
+    <p class="lede">You&rsquo;re under a house, up a ladder, or finished for the day. Your phone rings. You miss it, and that job calls the next name on Google. Our Tradie Call Manager answers the call, takes the job details, and sends them straight to you.</p>
+    <p class="lede">Most Darwin tradies don&rsquo;t lose work because of bad quotes. They lose it because they can&rsquo;t pick up the phone with a drill in their hand. People with a burst pipe or dead aircon don&rsquo;t leave a voicemail. They ring the next number.</p>
   </section>
 
+  <!-- HOW A CALL WORKS -->
   <section id="how">
-    <h2 class="sec">How it works</h2>
-    <p class="sec-sub">Done-for-you from start to finish.</p>
-    <div class="steps">
-      <div class="step"><b>1 — A short chat</b><p>We talk about the one job that's costing you work. No jargon, no obligation.</p></div>
-      <div class="step"><b>2 — We set it up</b><p>Your employee is configured around your real hours, your information and your handover rules — what it books, what it passes on, and to whom.</p></div>
-      <div class="step"><b>3 — Pilot on real calls</b><p>It starts on your actual phones and messages, on a pilot. You see it handle real enquiries from your real customers.</p></div>
-      <div class="step"><b>4 — Monthly, monitored</b><p>If the pilot earns its keep, it moves to a simple monthly. We monitor and tune it ongoing.</p></div>
-    </div>
-    <div class="loop" style="margin-top:14px;">
-      <h3>One reliable loop, every employee</h3>
-      <p>Underneath, every role runs the same loop. And you never log into anything: <strong style="color:#e8eaed;">we send you the calls, bookings and summaries directly</strong> — proof it's working, in your inbox, not a dashboard you have to learn.</p>
-      <div class="loop-steps">
-        <span>Answer</span><span>Ask</span><span>Look it up</span><span>Book it — or pass it on</span><span>Follow up</span>
+    <h2>Answer it. Take the job. Book it or pass it on.</h2>
+    <div class="pathway" aria-hidden="true">
+      <div class="pstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M15.5 3.5a6 6 0 0 1 3 3"/><path d="M18.5 2a10 10 0 0 1 3.5 3.5"/></svg>
+        <div class="plabel">1. Rings</div>
+      </div>
+      <div class="parrow">&rarr;</div>
+      <div class="pstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"/></svg>
+        <div class="plabel">2. Answered</div>
+      </div>
+      <div class="parrow">&rarr;</div>
+      <div class="pstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 14 2 2 4-4"/></svg>
+        <div class="plabel">3. Sorted</div>
+      </div>
+      <div class="parrow">&rarr;</div>
+      <div class="pstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        <div class="plabel">4. Summary sent</div>
       </div>
     </div>
-    <h2 class="sec" style="margin-top:36px;">What this is not</h2>
-    <div class="nots">
-      <span>Not software you have to learn</span>
-      <span>Not a generic chatbot</span>
-      <span>Not a replacement for your staff — it's cover for the work you're losing</span>
+    <div class="steps">
+      <div class="step"><b>1 — The phone rings</b><p>If you can&rsquo;t grab it (or it&rsquo;s after hours), it picks up in your business name.</p></div>
+      <div class="step"><b>2 — Takes the real details</b><p>Asks for their name, suburb, what&rsquo;s wrong, and how urgent it is.</p></div>
+      <div class="step"><b>3 — Sorts urgent from routine</b><p>Emergencies get passed straight through to you. Routine jobs get booked or lined up for your callback.</p></div>
+      <div class="step"><b>4 — Lands in your inbox or phone</b><p>No dashboard to log into. Every call arrives as a short summary you can read in 5 seconds.</p></div>
     </div>
-    <div class="crosslink">Looking for done-for-you social media content instead? That's a separate service — see the <a href="https://www.iwillmedia.co/package">Social Media Package</a>.</div>
+
+    <div class="summary-card">
+      <div class="summary-head">Sample call summary <span class="tag">Example only</span></div>
+      <div class="summary-body">
+        <div class="srow"><b>Caller</b><span>Dave M. (Nightcliff)</span></div>
+        <div class="srow"><b>Phone</b><span>04XX XXX XXX</span></div>
+        <div class="srow"><b>Job</b><span>Leaking kitchen tap under sink, steady drip</span></div>
+        <div class="srow"><b>Urgency</b><span>Standard (not flooding)</span></div>
+        <div class="srow"><b>Action</b><span>Offered tomorrow morning callback. Caller confirmed 7:30&ndash;9am works.</span></div>
+        <div class="srow"><b>Notes</b><span>Asked for a ballpark price. No quote given — passed to you, as requested.</span></div>
+      </div>
+    </div>
   </section>
 
-  <section id="enquire">
-    <h2 class="sec">Book a short chat</h2>
-    <p class="sec-sub">Tell us the job you'd hand over first. We'll come back with what that employee would look like in your business — and what setup and monthly would be. No prices on a page, because the right role and price depend on your business. No obligation.</p>
-    <form action="https://formsubmit.co/admin@iwillmedia.co" method="POST">
-      <input type="hidden" name="_subject" value="AI Employee Agency — short chat request (iwillmedia.co/ai-employees)">
-      <label for="f-name">Your name</label>
+  <!-- PILOT -->
+  <section>
+    <h2>Start with a pilot</h2>
+    <div class="strip">
+      <div><span class="big">Pilot first</span><span class="small">On real calls first</span></div>
+      <div><span class="big">No dashboard</span><span class="small">Straight to SMS</span></div>
+      <div><span class="big">No lock-in</span><span class="small">Cancel anytime</span></div>
+    </div>
+    <div class="pilot-lines">
+      <p>Start with a short pilot on your real calls — after hours, or the ones you miss.</p>
+      <p>See it catch real local jobs before you commit to monthly.</p>
+      <p>No lock-in. Setup + monthly are quoted in our short chat, once we know your call load.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Quick questions</h2>
+    <div class="faq">
+      <div class="faq-item"><b>Will it make up prices or quotes?</b><p>No. It only uses what you&rsquo;ve approved, and passes quotes straight to you.</p></div>
+      <div class="faq-item"><b>How do I get the job details?</b><p>Straight by text or email. Zero app or dashboard to learn.</p></div>
+      <div class="faq-item"><b>What about suppliers, mates, or regulars?</b><p>You set the rules. VIP numbers can ring straight through.</p></div>
+      <div class="faq-item"><b>Is this a generic chatbot?</b><p>No. It&rsquo;s built around your business, your suburbs, and your handover rules.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA / FORM -->
+  <section id="chat">
+    <h2>Book a short chat</h2>
+    <p class="lede">Tell us the first job you&rsquo;d hand over. We&rsquo;ll talk through how it would work on your calls — no pressure, no prices sprung on you.</p>
+    <form class="form-box" action="https://formsubmit.co/admin@iwillmedia.co" method="POST">
+      <input type="hidden" name="_subject" value="Tradie Call Manager — short chat request (iwillmedia.co/ai-employees)">
+      <label for="f-name">Name</label>
       <input id="f-name" name="name" type="text" required>
       <label for="f-biz">Business</label>
       <input id="f-biz" name="business" type="text" required>
       <label for="f-contact">Email or phone</label>
       <input id="f-contact" name="contact" type="text" required>
-      <label for="f-role">Which job would you hand over first?</label>
-      <select id="f-role" name="role">
-        <option>The Receptionist</option>
-        <option>Tradie Call Manager</option>
-        <option>Booking Clerk</option>
-        <option>Quote Chaser</option>
-        <option>Invoice Chaser</option>
-        <option>After-Hours Triage</option>
-        <option>Lead Follow-Up</option>
-        <option>Inspection Booker</option>
-        <option>FAQ &amp; Support Hand</option>
-        <option>Order &amp; Reservation Taker</option>
-        <option>Not sure yet</option>
-      </select>
-      <label for="f-msg">Anything we should know?</label>
-      <textarea id="f-msg" name="message" rows="4"></textarea>
+      <label for="f-job">First job to hand over</label>
+      <input id="f-job" name="first_job" type="text" placeholder="e.g. Answering calls after hours">
+      <label for="f-notes">Notes</label>
+      <textarea id="f-notes" name="notes" rows="4"></textarea>
       <button class="submit" type="submit">Request my chat</button>
+      <p class="form-note">Your details go to iwillmedia only, so we can book the chat. Nothing is shared.</p>
     </form>
   </section>
 
-  <footer>
-    <div>iwillmedia · Darwin, Northern Territory · <a href="https://www.iwillmedia.co/">iwillmedia.co</a> · <a href="mailto:admin@iwillmedia.co">admin@iwillmedia.co</a></div>
-  </footer>
+</main>
+
+<!-- SECONDARY ROSTER -->
+<div class="secondary">
+  <section class="wrap" style="border-top:none;">
+    <h2>More than tradies</h2>
+    <p>Need cover for the office or other jobs too? We run 9 other AI roles, starting with <b>The Receptionist</b> (real estate &amp; office calls), plus Booking Clerk, Quote Chaser, Invoice Chaser, After-Hours Triage, Lead Follow-Up, Inspection Booker, FAQ &amp; Support Hand, and Order &amp; Reservation Taker.</p>
+    <p>Looking for done-for-you social media instead? That&rsquo;s separate: see the <a href="/package">Social Media Package</a>.</p>
+  </section>
 </div>
+
+<footer>
+  <div class="wrap"><span class="sync">iwillmedia</span> &nbsp;·&nbsp; AI employees, set up and run for local businesses. You don&rsquo;t need to understand AI — we set it up for you.</div>
+</footer>
+
 </body>
 </html>
