@@ -10,15 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Geist', sans-serif; background: #fff; color: #000; line-height: 1.6; }
+  body { font-family: 'Geist', sans-serif; background: #fff; color: #111; line-height: 1.6; }
+  :root { --orange: #ea580c; --orange-bright: #f97316; --lime: #84cc16; --lime-bright: #a3e635; }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
   header.site { border-bottom: 2px solid #000; }
   header.site .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; gap: 12px; flex-wrap: wrap; }
   .wordmark { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
   .wordmark .block { background: #000; color: #fff; padding: 1px 7px; }
-  .mock-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border: 2px solid #000; padding: 6px 12px; }
-  .btn { display: inline-block; background: #000; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 12px 22px; border: 2px solid #000; border-radius: 8px; }
-  .btn.light { background: #fff; color: #000; }
+  .mock-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border: 2px solid #111; background: var(--lime-bright); padding: 6px 12px; }
+  .btn { display: inline-block; background: var(--orange); color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 12px 22px; border: 2px solid var(--orange); border-radius: 8px; }
+  .btn.light { background: #fff; color: #111; border-color: #111; }
   h1 { font-size: 2.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; margin: 48px 0 14px; }
   .sub { font-size: 1.2rem; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px; max-width: 46rem; }
   .intro { font-size: 1.02rem; max-width: 44rem; margin-bottom: 14px; }
@@ -29,8 +30,8 @@
   .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 10px; }
   .agent { border: 2px solid #000; padding: 20px; }
   .agent .n { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; color: #555; }
-  .agent .mode { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; background: #000; color: #fff; padding: 3px 8px; margin: 8px 0 10px; }
-  .agent .mode.post { background: #fff; color: #000; border: 2px solid #000; }
+  .agent .mode { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; background: var(--orange); color: #fff; padding: 3px 8px; margin: 8px 0 10px; }
+  .agent .mode.post { background: var(--lime); color: #111; border: 2px solid var(--lime); }
   .agent h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.4; }
   .agent p { font-size: 0.9rem; }
   .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
@@ -40,11 +41,15 @@
   .stack li { font-size: 0.92rem; padding: 7px 0; border-top: 1px solid #ddd; }
   .stack li:first-child { border-top: none; }
   .stack li b { font-weight: 700; }
-  .tag-new { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; background: #000; color: #fff; padding: 2px 7px; margin-left: 8px; vertical-align: 2px; }
+  .tag-new { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; background: var(--lime-bright); color: #111; padding: 2px 7px; margin-left: 8px; vertical-align: 2px; }
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .plan { border: 2px solid #000; padding: 22px; }
   .plan.top { background: #000; color: #fff; }
   .plan .pname { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .plan .price { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--orange); margin: 6px 0 2px; }
+  .plan .price small { font-size: 0.85rem; font-weight: 600; color: #555; }
+  .plan.top .price { color: var(--lime-bright); }
+  .plan.top .price small { color: #bbb; }
   .plan .pcover { font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
   .plan ul { list-style: none; }
   .plan li { font-size: 0.9rem; padding: 6px 0; border-top: 1px solid #ccc; }
@@ -53,7 +58,7 @@
   .plan-note { font-size: 0.9rem; margin-top: 14px; max-width: 44rem; }
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 22px; font-size: 0.82rem; font-weight: 600; }
   .flow span { border: 2px solid #000; padding: 6px 12px; }
-  .flow i { font-style: normal; font-weight: 700; }
+  .flow i { font-style: normal; font-weight: 700; color: var(--orange); }
   .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
   .card { border: 2px solid #000; }
   .card-head { background: #000; color: #fff; padding: 13px 18px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -61,20 +66,20 @@
   .row { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
   .row:last-child { border-bottom: none; }
   .row b { min-width: 92px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 3px; }
-  .checked { margin-top: 12px; border: 2px solid #000; padding: 9px 12px; font-size: 0.82rem; font-weight: 600; }
+  .checked { margin-top: 12px; border: 2px solid var(--lime); background: #f7fee7; padding: 9px 12px; font-size: 0.82rem; font-weight: 600; }
   .map { position: relative; height: 170px; border-top: 2px solid #000; background: repeating-linear-gradient(0deg, #fff, #fff 21px, #eee 22px), repeating-linear-gradient(90deg, transparent, transparent 21px, #eee 22px); }
   .road { position: absolute; left: 0; right: 0; top: 58%; height: 12px; background: #ddd; }
   .pin { position: absolute; right: 16%; top: 16%; text-align: center; }
-  .pin .dot { width: 18px; height: 18px; background: #000; border-radius: 50%; margin: 0 auto; border: 3px solid #fff; box-shadow: 0 0 0 2px #000; }
+  .pin .dot { width: 18px; height: 18px; background: var(--orange-bright); border-radius: 50%; margin: 0 auto; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--orange); }
   .pin .lbl { display: inline-block; margin-top: 6px; background: #000; color: #fff; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; padding: 3px 8px; text-transform: uppercase; white-space: nowrap; }
   .base { position: absolute; left: 12%; bottom: 12%; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: #fff; border: 2px solid #000; padding: 3px 8px; }
-  .drive { position: absolute; right: 10px; bottom: 10px; background: #000; color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; padding: 5px 10px; text-transform: uppercase; }
+  .drive { position: absolute; right: 10px; bottom: 10px; background: var(--lime); color: #111; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; padding: 5px 10px; text-transform: uppercase; }
   .sms-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
   .bubble { border: 2px solid #000; border-radius: 14px; padding: 13px 15px; font-size: 0.9rem; margin-bottom: 14px; background: #f7f7f7; }
   .bubble .from { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; color: #444; }
   .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .rule { background: #000; color: #fff; padding: 22px; }
-  .rule h3 { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 9px; }
+  .rule h3 { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 9px; color: var(--lime-bright); }
   .rule p { font-size: 0.9rem; }
   .faq-item { border-top: 2px solid #000; padding: 16px 0; }
   .faq-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
@@ -210,6 +215,7 @@
     <div class="plans">
       <div class="plan">
         <div class="pname">Business Hours</div>
+        <div class="price">A$299<small> /month</small></div>
         <div class="pcover">Cover while you're on the tools</div>
         <ul>
           <li>The full swarm, your working hours</li>
@@ -219,6 +225,7 @@
       </div>
       <div class="plan">
         <div class="pname">Full Week</div>
+        <div class="price">A$549<small> /month</small></div>
         <div class="pcover">Your hours, plus Saturday and evenings</div>
         <ul>
           <li>Everything in Business Hours</li>
@@ -228,6 +235,7 @@
       </div>
       <div class="plan top">
         <div class="pname">24/7</div>
+        <div class="price">A$899<small> /month</small></div>
         <div class="pcover">Around the clock, emergencies included</div>
         <ul>
           <li>Everything in Full Week</li>
@@ -236,7 +244,7 @@
         </ul>
       </div>
     </div>
-    <p class="plan-note">Jobs over your monthly allowance are charged per extra job. Your price is quoted in a short chat once we know your call load — setup plus a monthly subscription, no lock-in. Start with a short pilot on your real calls and see it work before you commit.</p>
+    <p class="plan-note">Jobs over your monthly allowance are A$4 per extra job. Plus a one-off setup, quoted in a short chat once we know your setup — no lock-in contract. Start with a short pilot on your real calls and see it work before you commit.</p>
     <div class="cta-row"><a class="btn" href="https://www.iwillmedia.co/ai-employees">Book a short chat</a></div>
   </section>
 
