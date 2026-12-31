@@ -85,6 +85,14 @@
   .faq-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
   .faq-item p { font-size: 0.94rem; max-width: 44rem; }
   .note { font-size: 0.85rem; color: #444; margin-top: 10px; }
+  .pack-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem; padding-top: 10px; margin-top: 4px; border-top: 2px solid #111; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .step { border: 2px solid #111; padding: 20px; }
+  .step .sn { display: inline-block; background: var(--orange); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 3px 10px; margin-bottom: 10px; }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 0.9rem; }
+  .pilot-strip { margin-top: 16px; border: 2px solid var(--lime); background: #f7fee7; padding: 16px 20px; font-size: 0.95rem; }
+  .pilot-strip b { font-weight: 800; }
   footer { border-top: 2px solid #000; margin-top: 44px; padding: 20px 0 30px; font-size: 0.8rem; color: #444; }
 </style>
 </head>
@@ -178,6 +186,24 @@
   </section>
 
   <section>
+    <h2>Your records, kept for you</h2>
+    <p class="intro">A subscription should come with paperwork. Every call is recorded and logged as it happens, and on the first of each month you get a records pack — everything the swarm did, and exactly what you're paying for.</p>
+    <div class="card" style="max-width:640px;">
+      <div class="card-head"><span>Records pack — Smithy's Plumbing</span><span>December</span></div>
+      <div class="card-body">
+        <div class="row"><b>Jobs</b><span>47 handled — every job card attached (caller, suburb, job, callback outcome)</span></div>
+        <div class="row"><b>Calls</b><span>63 answered · 214 minutes · full call log with times</span></div>
+        <div class="row"><b>Emergencies</b><span>3 after-hours — all transferred live to the owner</span></div>
+        <div class="row"><b>Follow-ups</b><span>9 quote chases sent · 12 day-before reminders · 6 review requests</span></div>
+        <div class="row"><b>Plan</b><span>Full Week — A$549</span></div>
+        <div class="row"><b>Extra jobs</b><span>0 over the 100 included — A$0</span></div>
+        <div class="pack-total"><span>Total for December</span><span>A$549</span></div>
+      </div>
+    </div>
+    <p class="note">Sample pack. Recordings and transcripts of any call are available whenever you ask — if a customer ever disputes what was said, you have the call.</p>
+  </section>
+
+  <section>
     <h2>More than answering — the full service</h2>
     <div class="stack">
       <div class="group">
@@ -247,6 +273,28 @@
     </div>
     <p class="plan-note">Jobs over your monthly allowance are A$4 per extra job. Plus a one-off setup, quoted in a short chat once we know your setup — no lock-in contract. Start with a short pilot on your real calls and see it work before you commit.</p>
     <div class="cta-row"><a class="btn" href="https://www.iwillmedia.co/ai-employees">Book a short chat</a></div>
+  </section>
+
+  <section>
+    <h2>Getting set up</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="sn">STEP 1</span>
+        <h3>A 20-minute setup chat</h3>
+        <p>We collect your approved information: your services, the suburbs you cover, your hours, what counts as an emergency, and the numbers that should always ring straight through to you.</p>
+      </div>
+      <div class="step">
+        <span class="sn">STEP 2</span>
+        <h3>We build your swarm</h3>
+        <p>Your four agents are set up around that information, with your callback windows and your rules. You keep your existing number — you simply divert the calls you can't take to your swarm's number.</p>
+      </div>
+      <div class="step">
+        <span class="sn">STEP 3</span>
+        <h3>Go live, tuned with you</h3>
+        <p>Calls start landing as job cards straight away. We listen in across the first week and tune the swarm with you — wording, urgency rules, callback windows.</p>
+      </div>
+    </div>
+    <div class="pilot-strip"><b>Start with a pilot:</b> two weeks on your real missed and after-hours calls. You see every job card, every recording, every text. Then you decide — no lock-in.</div>
   </section>
 
   <section>
