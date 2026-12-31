@@ -19,6 +19,8 @@
 
 const TASK_IDS = new Set([
   "sf-restart-hours", "sf-front-door", "sf-package-reply",
+  "sf-fd-2a", "sf-fd-2b", "sf-fd-2c", "sf-fd-2d",
+  "sf-fd-2e", "sf-fd-2f", "sf-fd-2g",
   "ai-voice-platform", "ai-solis-demo", "ai-duo-scope",
   "fl-agreement", "fl-pathway", "fl-lead-magnet",
   "ps-yielded", "ps-solis", "ps-duo", "ps-topend-raine",
@@ -62,7 +64,7 @@ export default async function handler(req, res) {
       if (!r.ok) throw new Error("supabase_get_" + r.status);
       const rows = await r.json();
       res.setHeader("Cache-Control", "no-store");
-      res.status(200).json({ tasks: rows });
+      res.status(200).json({ tasks: rows, total: TASK_IDS.size });
       return;
     }
 

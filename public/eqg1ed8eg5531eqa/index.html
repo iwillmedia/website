@@ -107,13 +107,13 @@
           var latest = rows.slice().sort(function (a, b) {
             return String(b.updated_at || "").localeCompare(String(a.updated_at || ""));
           })[0];
-          document.getElementById("iwmCount").innerHTML = "<strong>" + done + " / 20</strong> done";
+          document.getElementById("iwmCount").innerHTML = "<strong>" + done + " / " + ((data && data.total) || 27) + "</strong> done";
           if (latest && latest.updated_by) {
             document.getElementById("iwmState").textContent = "· last change by " + latest.updated_by;
           }
         })
         .catch(function () {
-          document.getElementById("iwmCount").innerHTML = "<strong>20</strong> tasks";
+          document.getElementById("iwmCount").innerHTML = "<strong>27</strong> tasks";
         });
 
       fetch("/api/cfq-board-state", { headers: { "Accept": "application/json" } })
