@@ -7,27 +7,27 @@
 <meta name="description" content="iwillmedia's Tradie Call Manager answers your calls in your business name — on the tools, after hours, every time. Takes the job details and sends them straight to you. Pilot first, no dashboard, no lock-in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Syncopate', sans-serif; background: #ffffff; color: #000; line-height: 1.55; }
-  h1, h2, h3, .sync { font-family: 'Syncopate', sans-serif; }
+  body { font-family: 'Geist', sans-serif; background: #ffffff; color: #000; line-height: 1.55; }
+  h1, h2, h3, .sync { font-family: 'Geist', sans-serif; }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
   a { color: #000; }
 
   /* Header */
   header { border-bottom: 2px solid #000; }
   .header-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-  .wordmark { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+  .wordmark { font-family: 'Geist', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
   .wordmark .wm-b { background: #000; color: #fff; padding: 3px 9px; }
-  .btn { display: inline-block; background: #000; color: #fff; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 13px 22px; border: 2px solid #000; }
+  .btn { display: inline-block; background: #000; color: #fff; font-family: 'Geist', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0; text-decoration: none; padding: 13px 22px; border: 2px solid #000; border-radius: 8px; }
   .btn:hover { background: #fff; color: #000; }
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 56px 0 48px; }
-  .eyebrow { font-family: 'Syncopate', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid #000; display: inline-block; padding: 6px 12px; margin-bottom: 22px; }
-  h1 { font-size: 2.7rem; line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 18px; }
-  .hero-sub { font-size: 1.02rem; line-height: 1.9; margin-bottom: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.28em; }
+  .eyebrow { font-family: 'Geist', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid #000; display: inline-block; padding: 6px 12px; margin-bottom: 22px; }
+  h1 { font-size: 2.9rem; line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 18px; }
+  .hero-sub { font-size: 1.3rem; line-height: 1.45; margin-bottom: 16px; font-weight: 500; letter-spacing: -0.01em; }
   .hero-highlight { font-size: 0.92rem; line-height: 1.85; font-weight: 400; margin-bottom: 28px; max-width: 34em; }
   .hero-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   .btn-big { font-size: 0.95rem; padding: 16px 28px; }
@@ -38,7 +38,7 @@
   .phone { width: 250px; border: 4px solid #000; border-radius: 38px; padding: 14px 16px 20px; background: #fff; box-shadow: 10px 12px 0 #000; }
   .notch { width: 96px; height: 20px; background: #000; border-radius: 0 0 12px 12px; margin: -14px auto 16px; }
   .call-label { text-align: center; font-size: 0.68rem; letter-spacing: 0.22em; color: #555; text-transform: uppercase; margin-bottom: 6px; }
-  .call-name { text-align: center; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.86rem; line-height: 1.5; margin-bottom: 4px; }
+  .call-name { text-align: center; font-family: 'Geist', sans-serif; font-weight: 700; font-size: 0.86rem; line-height: 1.5; margin-bottom: 4px; }
   .call-live { text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 20px; }
   .call-live .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #000; margin-right: 6px; }
   .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 54px; margin-bottom: 22px; }
@@ -49,37 +49,32 @@
   .slide .track { flex: 1; height: 5px; background: #555; border-radius: 3px; margin: 0 14px; }
   .phone-cap { margin-top: 18px; font-size: 0.86rem; color: #444; text-align: center; max-width: 260px; }
 
-  /* Homepage match: ALL editorial copy renders in full capitals, like the
-     homepage (Syncopate's lowercase glyphs are small-height, so mixed case
-     reads as a thinner font). Body-level rule so nothing lower down is
-     missed. Artefacts (phone mock, summary card) and form fields opt out. */
-  body { text-transform: uppercase; }
-  input, textarea, select, .phone, .summary-card { text-transform: none; }
+  /* Font: Geist across the board, as on the CFQ Swarm pages (Will, 31 Dec). */
 
   /* Trust strip */
   .trust { background: #000; color: #fff; padding: 26px 22px; }
-  .trust p { font-size: 0.98rem; font-weight: 700; text-align: center; line-height: 1.9; text-transform: uppercase; letter-spacing: 0.12em; }
+  .trust p { font-size: 1.05rem; font-weight: 600; text-align: center; line-height: 1.6; }
 
   /* Sections */
   section { padding: 52px 0; }
   section + section { border-top: 1px solid #e3e3e3; }
-  h2 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.1em; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; font-weight: 700; letter-spacing: -0.02em; }
   .lede { font-size: 0.94rem; line-height: 1.85; max-width: 46em; margin-bottom: 14px; }
 
   /* Pathway strip */
   .pathway { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 30px 0 36px; }
   .pstep { text-align: center; flex: 1; }
   .pstep svg { width: 46px; height: 46px; }
-  .pstep .plabel { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; margin-top: 10px; }
+  .pstep .plabel { font-family: 'Geist', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; margin-top: 10px; }
   .parrow { flex: none; align-self: center; font-size: 1.5rem; font-weight: 700; padding-bottom: 26px; }
   .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
   .step { border: 2px solid #000; padding: 18px 20px; }
-  .step b { font-family: 'Syncopate', sans-serif; font-size: 0.85rem; display: block; margin-bottom: 8px; }
+  .step b { font-family: 'Geist', sans-serif; font-size: 0.85rem; display: block; margin-bottom: 8px; }
   .step p { font-size: 0.88rem; line-height: 1.8; }
 
   /* Summary card */
   .summary-card { border: 2px solid #000; border-radius: 16px; overflow: hidden; max-width: 620px; margin-top: 26px; box-shadow: 8px 10px 0 #000; }
-  .summary-head { background: #f0f0f0; border-bottom: 2px solid #000; padding: 14px 20px; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.03em; }
+  .summary-head { background: #f0f0f0; border-bottom: 2px solid #000; padding: 14px 20px; font-family: 'Geist', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.03em; }
   .summary-head .tag { float: right; font-size: 0.68rem; border: 2px solid #000; padding: 2px 8px; border-radius: 999px; background: #fff; }
   .summary-body { padding: 18px 20px; }
   .srow { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid #eee; font-size: 0.99rem; }
@@ -90,7 +85,7 @@
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid #000; margin-bottom: 30px; }
   .strip div { padding: 20px 16px; text-align: center; }
   .strip div + div { border-left: 2px solid #000; }
-  .strip .big { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1rem; display: block; margin-bottom: 6px; }
+  .strip .big { font-family: 'Geist', sans-serif; font-weight: 700; font-size: 1rem; display: block; margin-bottom: 6px; }
   .strip .small { font-size: 0.92rem; color: #333; }
   .pilot-lines p { font-size: 0.94rem; line-height: 1.85; margin-bottom: 8px; }
 
@@ -105,7 +100,7 @@
   label { display: block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 16px 0 6px; }
   label:first-of-type { margin-top: 0; }
   input, textarea { width: 100%; border: 2px solid #000; padding: 11px 12px; font-size: 0.95rem; font-family: inherit; background: #fff; color: #000; border-radius: 0; }
-  .submit { margin-top: 22px; width: 100%; background: #000; color: #fff; border: 2px solid #000; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 16px; cursor: pointer; }
+  .submit { margin-top: 22px; width: 100%; background: #000; color: #fff; border: 2px solid #000; font-family: 'Geist', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 16px; cursor: pointer; }
   .submit:hover { background: #fff; color: #000; }
   .form-note { font-size: 0.9rem; color: #444; margin-top: 14px; }
 

@@ -8,28 +8,24 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Syncopate', sans-serif; background: #fff; color: #000; line-height: 1.6; }
+  body { font-family: 'Geist', sans-serif; background: #fff; color: #000; line-height: 1.6; }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
   header { border-bottom: 2px solid #000; }
   .header-in { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
-  .wordmark { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+  .wordmark { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
   .wordmark .wm-b { background: #000; color: #fff; padding: 3px 9px; }
   .mock-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; border: 2px solid #000; padding: 6px 12px; }
-  h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; margin: 48px 0 14px; }
-  .sub { font-size: 0.95rem; line-height: 1.9; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; margin-bottom: 12px; }
+  h1 { font-size: 2.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; margin: 48px 0 14px; }
+  .sub { font-size: 1.2rem; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px; }
   .intro { font-size: 0.92rem; line-height: 1.85; max-width: 44em; margin-bottom: 8px; }
-  h2 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; line-height: 1.4; }
+  h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.3; }
   section { padding: 46px 0; }
   section + section { border-top: 1px solid #e3e3e3; }
 
-  /* Homepage match: ALL editorial copy in full capitals, like the homepage.
-     Body-level rule so nothing lower down is missed. Artefacts (job card,
-     SMS bubbles, map) stay natural case. */
-  body { text-transform: uppercase; }
-  .card, .bubble, .map { text-transform: none; }
+  /* Font: Geist across the board, as on the CFQ Swarm pages (Will, 31 Dec). */
 
   /* Agent flow */
   .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
@@ -37,7 +33,7 @@
   .agent .num { font-size: 1.6rem; font-weight: 700; }
   .agent .mode { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; background: #000; color: #fff; padding: 3px 8px; margin: 8px 0 10px; }
   .agent .mode.instant { background: #fff; color: #000; border: 2px solid #000; }
-  .agent h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; line-height: 1.5; }
+  .agent h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.4; }
   .agent p { font-size: 0.8rem; line-height: 1.8; }
   .agent .arrow { position: absolute; right: -14px; top: 44%; font-size: 1.2rem; font-weight: 700; z-index: 2; background: #fff; padding: 0 2px; }
 
@@ -68,7 +64,7 @@
   /* Rules strip */
   .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .rule { background: #000; color: #fff; padding: 20px; }
-  .rule h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 9px; }
+  .rule h3 { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 9px; }
   .rule p { font-size: 0.8rem; line-height: 1.8; }
   .note { font-size: 0.8rem; line-height: 1.8; color: #333; margin-top: 18px; max-width: 46em; }
   footer { border-top: 2px solid #000; padding: 20px 0 28px; font-size: 0.78rem; color: #444; line-height: 1.8; }
