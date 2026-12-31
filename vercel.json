@@ -1,1 +1,24 @@
-{"rewrites":[{"destination":"/tradies/index.html","source":"/tradies"},{"destination":"/package/index.html","source":"/package"},{"destination":"/package/thanks.html","source":"/package/thanks"},{"destination":"/projects/index.html","source":"/projects"}]}
+{
+  "rewrites": [
+    {
+      "destination": "/tradies/index.html",
+      "source": "/tradies"
+    },
+    {
+      "destination": "/package/index.html",
+      "source": "/package"
+    },
+    {
+      "destination": "/package/thanks.html",
+      "source": "/package/thanks"
+    },
+    {
+      "destination": "/projects/index.html",
+      "source": "/projects"
+    },
+    {
+      "destination": "/dr2017qwxl0pc2g1/index.html",
+      "source": "/dr2017qwxl0pc2g1"
+    }
+  ]
+}
