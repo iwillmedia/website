@@ -12,7 +12,7 @@
 //   ROADMAP_SUPABASE_URL
 //   ROADMAP_SUPABASE_SERVICE_ROLE_KEY
 //
-// GET  -> { tasks: [tradie rows only], total: 20 }
+// GET  -> { tasks: [tradie rows only], total: 23 }
 // POST { task_id, done, updated_by } -> upsert one task
 // POST { reset: true, updated_by }   -> clear ONLY the tradie rows
 
@@ -20,9 +20,9 @@ const TASK_IDS = new Set([
   "ts-s1-scaffold", "ts-s1-language", "ts-s1-strip", "ts-s1-keep",
   "ts-s2-overview", "ts-s2-jobs", "ts-s2-reports", "ts-s2-readonly",
   "ts-s3-accounts", "ts-s3-calltaker", "ts-s3-webhook", "ts-s3-agents",
-  "ts-s3-dispatch", "ts-s3-failsafe",
+  "ts-s3-dispatch", "ts-s3-failsafe", "ts-s3-deploy", "ts-s3-voice",
   "ts-s4-sample", "ts-s4-tests", "ts-s4-dashproof", "ts-s4-review",
-  "ts-q-prices", "ts-q-subs",
+  "ts-q-prices", "ts-q-subs", "ts-q-clients",
 ]);
 
 const ACTORS = new Set(["Will", "Audrey", "Gemini"]);

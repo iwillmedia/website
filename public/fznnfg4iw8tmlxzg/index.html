@@ -706,6 +706,18 @@
                         "title": "Task 14 — Fail-safe: never drop the lead",
                         "owner": "Audrey",
                         "desc": "If anything in the engine fails, the raw transcript and caller number still go straight to the tradie — the CFQ Task 28 pattern."
+                  },
+                  {
+                        "id": "ts-s3-deploy",
+                        "title": "Deploy the app — on the web (GitHub + Vercel)",
+                        "owner": "Audrey",
+                        "desc": "Puts the dashboard and the webhook on the internet so Vapi can reach them and the dashboard can be opened in a browser. Includes loading Smithy's Plumbing and its sample jobs (the seed), with the WA number written into Smithy's record so calls match to it."
+                  },
+                  {
+                        "id": "ts-s3-voice",
+                        "title": "Australian voice for the Call Taker",
+                        "owner": "Audrey",
+                        "desc": "Sam currently uses a US default voice — Vapi's own list has no Australian voice. Cartesia and ElevenLabs are already connected in the Vapi account, so swap in an Australian voice before a real tradie hears it."
                   }
             ]
       },
@@ -756,6 +768,12 @@
                         "title": "Subscriptions — later, only on Will's say-so",
                         "owner": "Will",
                         "desc": "The build starts with no Stripe and no billing engine, by Will's direction (31 Dec). Subscriptions bolt on after the pilot proves the product."
+                  },
+                  {
+                        "id": "ts-q-clients",
+                        "title": "Per-client setup — own number? own Vapi account?",
+                        "owner": "Will",
+                        "desc": "Settle before the first real client: each client gets their own phone number (the design says yes — their missed calls divert to it). Their own Vapi account, or their own assistant inside iwillmedia's account? Ours is simpler and cheaper to run; theirs is cleaner separation."
                   }
             ]
       }
