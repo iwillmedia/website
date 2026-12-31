@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TRADIE SWARM — Stages &amp; Tasks</title>
+  <style>
+    :root {
+      --bg-outer: #111315;
+      --bg-card: #1a1d21;
+      --bg-row-hover: rgba(255, 255, 255, 0.035);
+      --bg-row-active: rgba(255, 255, 255, 0.055);
+      --bg-baseline: rgba(255, 255, 255, 0.025);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-pill: rgba(255, 255, 255, 0.16);
+      --border-pill-hover: rgba(255, 255, 255, 0.30);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #788290;
+      --pill-active-bg: #22409a;
+      --pill-active-hover: #284bb3;
+      --check-border: #6e7681;
+      --check-fill: #f3f4f6;
+      --check-icon: #111315;
+      --danger: #f87171;
+      --danger-hover: #fca5a5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 20px 14px 48px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .board {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .board-header {
+      padding: 24px 24px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-copy {
+      min-width: 0;
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .board-subtitle {
+      margin: 5px 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .progress-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Subtle linear progress bar */
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22409a, #4f7cff);
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Filter pills */
+    .pills-wrap {
+      padding: 18px 24px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-pill);
+      background: transparent;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 11px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-pill-hover);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pill:active {
+      transform: scale(0.98);
+    }
+
+    .pill:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: 2px;
+    }
+
+    .pill.is-active {
+      background-color: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: #ffffff;
+    }
+
+    .pill.is-active:hover {
+      background-color: var(--pill-active-hover);
+      border-color: var(--pill-active-hover);
+    }
+
+    /* Sections & tasks */
+    .stages-container {
+      padding: 10px 24px 12px;
+    }
+
+    .stage-group {
+      padding: 16px 0 10px;
+    }
+
+    .stage-group + .stage-group {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 6px;
+      padding-top: 20px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .stage-label {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.005em;
+    }
+
+    .stage-count {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 8px;
+      margin: 0 -8px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms ease, opacity 180ms ease;
+    }
+
+    .task-row:hover {
+      background-color: var(--bg-row-hover);
+    }
+
+    .task-row:active {
+      background-color: var(--bg-row-active);
+    }
+
+    .task-row:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: -2px;
+    }
+
+    /* Circular checkbox */
+    .checkbox-circle {
+      flex-shrink: 0;
+      width: 23px;
+      height: 23px;
+      margin-top: 1px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--check-border);
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .task-row:hover .checkbox-circle {
+      border-color: #9ca3af;
+    }
+
+    .checkbox-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--check-icon);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 160ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .task-row.is-done .checkbox-circle {
+      background-color: var(--check-fill);
+      border-color: var(--check-fill);
+      transform: scale(1);
+    }
+
+    .task-row.is-done:active .checkbox-circle {
+      transform: scale(0.92);
+    }
+
+    .task-row.is-done .checkbox-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .task-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.38;
+      transition: color 180ms ease;
+    }
+
+    .owner-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+    }
+
+    .owner-tag.owner-will {
+      border-color: rgba(96, 165, 250, 0.28);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+    }
+
+    .owner-tag.owner-audrey {
+      border-color: rgba(196, 181, 253, 0.26);
+      background: rgba(139, 92, 246, 0.12);
+      color: #c4b5fd;
+    }
+
+    .owner-tag.owner-combo {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(148, 163, 184, 0.09);
+      color: #cbd5e1;
+    }
+
+    .task-desc {
+      margin: 4px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      transition: color 180ms ease;
+    }
+
+    .task-row.is-done .task-title {
+      color: #e5e7eb;
+    }
+
+    .task-row.is-done .task-desc {
+      color: #848d9a;
+    }
+
+    .task-row.is-done .owner-tag {
+      opacity: 0.72;
+    }
+
+    /* Already Live Baseline strip */
+    .baseline-strip {
+      margin: 6px 24px 18px;
+      padding: 14px 16px;
+      background-color: var(--bg-baseline);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .baseline-heading {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .baseline-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 16px;
+    }
+
+    .baseline-item {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .baseline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #34d399;
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    .board-footer {
+      padding: 14px 24px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .reset-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.16);
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    .text-btn:hover {
+      color: var(--text-secondary);
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .text-btn:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .text-btn.confirm-danger {
+      color: var(--danger);
+      font-weight: 500;
+      text-decoration-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .text-btn.confirm-danger:hover {
+      color: var(--danger-hover);
+    }
+
+    .confirm-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .baseline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px 36px;
+      }
+
+      .board {
+        border-radius: 14px;
+      }
+
+      .board-header {
+        padding: 20px 18px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .pills-wrap {
+        padding: 14px 18px 4px;
+      }
+
+      .stages-container {
+        padding: 8px 18px 10px;
+      }
+
+      .baseline-strip {
+        margin: 6px 18px 16px;
+      }
+
+      .board-footer {
+        padding: 14px 18px 18px;
+      }
+
+      .task-title {
+        font-size: 0.93rem;
+      }
+
+      .task-desc {
+        font-size: 0.81rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board" aria-label="Tradie Swarm stages and tasks">
+    <div style="padding:16px 24px 0;">
+      <a href="/eqg1ed8eg5531eqa" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9999px;border:1px solid rgba(255,255,255,0.16);color:#e5e7eb;text-decoration:none;font-size:0.83rem;font-weight:500;">&#8592; Project Home</a>
+    </div>
+    <header class="board-header">
+      <div class="header-copy">
+        <h1 class="board-title">TRADIE SWARM — Stages &amp; Tasks</h1>
+        <p class="board-subtitle">Set up the CFQ way, without subscriptions to begin with · 31 Dec 2026 · Stages 1–4, Tasks 1–18 + Will’s decision queue</p>
+      </div>
+      <div class="progress-badge" id="overallCounter" aria-live="polite">
+        <strong>0 / 20</strong> done
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <nav class="pills-wrap" id="filterPills" aria-label="Filter roadmap by section"></nav>
+
+    <section class="stages-container" id="stagesContainer" aria-live="polite"></section>
+
+    <aside class="baseline-strip" aria-label="Project home">
+      <h2 class="baseline-heading">Project Home</h2>
+      <ul class="baseline-grid">
+        <li class="baseline-item"><a href="/eqg1ed8eg5531eqa" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">All projects — back to the home page &#8599;</a></li>
+      </ul>
+    </aside>
+
+    <aside class="baseline-strip" aria-label="Tradie Swarm links">
+      <h2 class="baseline-heading">Tradie Swarm</h2>
+      <ul class="baseline-grid">
+        <li class="baseline-item"><a href="https://www.iwillmedia.co/tradie-swarm" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">Selling page (/tradie-swarm) &#8599;</a></li>
+        <li class="baseline-item"><a href="https://drive.google.com/drive/folders/1cwgsjurpvHRyNS1ONBmVpGGDm9HSRE1D" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">Drive folder — specs and reports &#8599;</a></li>
+        <li class="baseline-item">Platform locked 31 Dec 2026: Vapi + Twilio AU number. No subscriptions in this build.</li>
+      </ul>
+    </aside>
+
+    <footer class="board-footer">
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="statusNote">Progress saves automatically in this browser</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;">Acting as
+          <select id="actorSelect" style="background:#1a1d21;color:#f3f4f6;border:1px solid rgba(255,255,255,0.16);border-radius:9999px;padding:3px 8px;font-size:0.78rem;font-family:inherit;">
+            <option value="Will">Will</option>
+            <option value="Audrey">Audrey</option>
+            <option value="Gemini">Gemini</option>
+          </select>
+        </label>
+      </span>
+      <div class="reset-area">
+        <button type="button" class="text-btn" id="resetTrigger">Reset progress</button>
+        <span class="confirm-prompt is-hidden" id="resetConfirmWrap">
+          <span>Clear all checkmarks?</span>
+          <button type="button" class="text-btn confirm-danger" id="resetConfirmBtn">Confirm</button>
+          <button type="button" class="text-btn" id="resetCancelBtn">Cancel</button>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "tradie_swarm_board_v1";
+
+      const SECTIONS = [
+      {
+            "id": "stage-1",
+            "pillLabel": "Stage 1",
+            "heading": "Stage 1 — Foundation · repurposed from CFQ Swarm",
+            "tasks": [
+                  {
+                        "id": "ts-s1-scaffold",
+                        "title": "Task 1 — Scaffold the app from the CFQ codebase",
+                        "owner": "Audrey",
+                        "desc": "Next.js + Supabase starter taken from CFQ Swarm: login, tenant scoping, layout patterns. Local build first, nothing live."
+                  },
+                  {
+                        "id": "ts-s1-language",
+                        "title": "Task 2 — Swap the language: client, job, swarm",
+                        "owner": "Audrey",
+                        "desc": "Tenant becomes a tradie client business, ticket becomes a job, the agent team becomes the 4-agent Tradie Swarm."
+                  },
+                  {
+                        "id": "ts-s1-strip",
+                        "title": "Task 3 — Strip the CFQ-only parts, no subscriptions",
+                        "owner": "Audrey",
+                        "desc": "Out: the five CFQ agents, NDIS baseline pack, approvals flow, onboarding wizard, and all Stripe/billing code. No subscriptions to begin with."
+                  },
+                  {
+                        "id": "ts-s1-keep",
+                        "title": "Task 4 — Keep the CFQ machinery underneath",
+                        "owner": "Audrey",
+                        "desc": "Auth, tenant isolation, audit logging, validated (Zod) agent outputs, and the Task 28 fail-safe pattern carry over."
+                  }
+            ]
+      },
+      {
+            "id": "stage-2",
+            "pillLabel": "Stage 2",
+            "heading": "Stage 2 — Client Dashboard · repurposed from CFQ",
+            "tasks": [
+                  {
+                        "id": "ts-s2-overview",
+                        "title": "Task 5 — Overview page",
+                        "owner": "Audrey",
+                        "desc": "CFQ /overview pattern: calls and jobs where they actually sit, latest jobs at a glance, usage count for the month."
+                  },
+                  {
+                        "id": "ts-s2-jobs",
+                        "title": "Task 6 — Job list and job view",
+                        "owner": "Audrey",
+                        "desc": "CFQ journey pattern minus approvals: job card, full transcript, recording link, callback window, and what the Dispatcher sent."
+                  },
+                  {
+                        "id": "ts-s2-reports",
+                        "title": "Task 7 — Reports and records pack view",
+                        "owner": "Audrey",
+                        "desc": "CFQ /reports pattern: analytics by week and month, plus the monthly records pack — the same pack that lands by email."
+                  },
+                  {
+                        "id": "ts-s2-readonly",
+                        "title": "Task 8 — Read-only client view for the pilot",
+                        "owner": "Audrey",
+                        "desc": "The client sees everything and changes nothing in the pilot — iwillmedia runs the setup behind it."
+                  }
+            ]
+      },
+      {
+            "id": "stage-3",
+            "pillLabel": "Stage 3",
+            "heading": "Stage 3 — The Engine · new build on CFQ machinery",
+            "tasks": [
+                  {
+                        "id": "ts-s3-accounts",
+                        "title": "Task 9 — Twilio and Vapi signups",
+                        "owner": "Will",
+                        "desc": "Twilio AU number needs Will's ABN, Australian address and ASIC extract (regulatory bundle); Vapi starts on US$5 free credit. Nothing bought before this step."
+                  },
+                  {
+                        "id": "ts-s3-calltaker",
+                        "title": "Task 10 — Build the Call Taker in Vapi",
+                        "owner": "Audrey",
+                        "desc": "Prompt, Australian voice, capture order and hard rules from the pilot spec: never quotes, emergencies straight through, number read back digit-for-digit."
+                  },
+                  {
+                        "id": "ts-s3-webhook",
+                        "title": "Task 11 — End-of-call webhook into the swarm",
+                        "owner": "Audrey",
+                        "desc": "The second the caller hangs up, Vapi sends transcript, recording and extracted fields to the swarm service."
+                  },
+                  {
+                        "id": "ts-s3-agents",
+                        "title": "Task 12 — Job Builder, Checker, Dispatcher",
+                        "owner": "Audrey",
+                        "desc": "Three Gemini agents in CFQ style: build the job card with map pin and drive time, check it against the call, then dispatch it."
+                  },
+                  {
+                        "id": "ts-s3-dispatch",
+                        "title": "Task 13 — Dispatch texts and the callback-window watch",
+                        "owner": "Audrey",
+                        "desc": "Job card and 5-second summary to the tradie, confirmation text to the caller, nudges if the callback window slips."
+                  },
+                  {
+                        "id": "ts-s3-failsafe",
+                        "title": "Task 14 — Fail-safe: never drop the lead",
+                        "owner": "Audrey",
+                        "desc": "If anything in the engine fails, the raw transcript and caller number still go straight to the tradie — the CFQ Task 28 pattern."
+                  }
+            ]
+      },
+      {
+            "id": "stage-4",
+            "pillLabel": "Stage 4",
+            "heading": "Stage 4 — Pilot · Smithy's Plumbing",
+            "tasks": [
+                  {
+                        "id": "ts-s4-sample",
+                        "title": "Task 15 — Load the sample business",
+                        "owner": "Audrey",
+                        "desc": "Smithy's Plumbing (fictional, as in the mockups): Darwin suburbs, base in Nightcliff, approved-info sheet, callback windows."
+                  },
+                  {
+                        "id": "ts-s4-tests",
+                        "title": "Task 16 — Five scripted test calls",
+                        "owner": "Will",
+                        "desc": "Standard job, emergency, price-asker, rambling caller, mid-call hang-up — each with its pass mark from the pilot spec. Will calls, Audrey watches the other end."
+                  },
+                  {
+                        "id": "ts-s4-dashproof",
+                        "title": "Task 17 — Dashboard proof",
+                        "owner": "Audrey",
+                        "desc": "The five test jobs appear in the dashboard with cards, transcripts and recordings; reports total them. The reuse is proven before a real client sees it."
+                  },
+                  {
+                        "id": "ts-s4-review",
+                        "title": "Task 18 — Pilot review and the first-tradies call",
+                        "owner": "Will",
+                        "desc": "Will reviews the pilot end to end and decides the first real tradie (DUO Plumbing & Gas was the strongest prospect in the 28 Dec assessment — Will's call, not assumed)."
+                  }
+            ]
+      },
+      {
+            "id": "will-queue",
+            "pillLabel": "Will's Queue",
+            "heading": "Will's Queue — Decisions",
+            "tasks": [
+                  {
+                        "id": "ts-q-prices",
+                        "title": "Final prices: plans, setup fee, invoice-chaser add-on",
+                        "owner": "Will",
+                        "desc": "Proposed on the selling page: A$299 / A$549 / A$899 per month, A$4 per extra job. Setup fee and the invoice-chaser add-on price still to set. Costings page decisions D2 and D3."
+                  },
+                  {
+                        "id": "ts-q-subs",
+                        "title": "Subscriptions — later, only on Will's say-so",
+                        "owner": "Will",
+                        "desc": "The build starts with no Stripe and no billing engine, by Will's direction (31 Dec). Subscriptions bolt on after the pilot proves the product."
+                  }
+            ]
+      }
+];
+
+      const TOTAL_TASKS = SECTIONS.reduce((acc, s) => acc + s.tasks.length, 0);
+
+      let activeFilter = "all";
+      let doneSet = loadDoneState();
+
+      /* Live sync (Audrey, 31 Dec 2026): state is shared through
+         /api/roadmap-state (Vercel function -> iwillmedia-roadmap Supabase table
+         roadmap_tasks (ts- prefixed rows), service key server-side only). localStorage stays
+         as the offline cache: if the API is unreachable the board still
+         works in this browser, exactly as before. */
+      const SYNC_URL = "/api/tradie-board-state";
+      const ACTOR_KEY = "iwillmedia_roadmap_actor";
+      let syncOnline = false;
+      let actor = "Will";
+      try {
+        actor = window.localStorage.getItem(ACTOR_KEY) || "Will";
+      } catch (err) { /* keep default */ }
+
+      function applyRemoteState(nextDone) {
+        doneSet = nextDone;
+        saveDoneState();
+        updateProgressUI();
+        renderSections();
+      }
+
+      function loadRemoteState() {
+        fetch(SYNC_URL, { headers: { "Accept": "application/json" } })
+          .then((r) => { if (!r.ok) throw new Error("sync " + r.status); return r.json(); })
+          .then((data) => {
+            if (!data || !Array.isArray(data.tasks)) throw new Error("bad sync payload");
+            syncOnline = true;
+            const next = new Set();
+            data.tasks.forEach((row) => { if (row && row.done) next.add(row.task_id); });
+            applyRemoteState(next);
+            statusNoteEl.textContent = "Live sync on — shared across Will · Audrey · Gemini, all devices";
+          })
+          .catch(() => {
+            if (syncOnline) {
+              syncOnline = false;
+              statusNoteEl.textContent = "Sync offline — progress saves in this browser";
+            }
+          });
+      }
+
+      function pushToggle(taskId, done) {
+        fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ task_id: taskId, done: done, updated_by: actor })
+        }).then((r) => {
+          if (!r.ok) throw new Error("sync " + r.status);
+          if (!syncOnline) { syncOnline = true; loadRemoteState(); }
+        }).catch(() => {
+          statusNoteEl.textContent = "Sync offline — progress saves in this browser";
+        });
+      }
+
+      function pushReset() {
+        fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reset: true, updated_by: actor })
+        }).catch(() => { /* local reset already applied */ });
+      }
+
+      const overallCounterEl = document.getElementById("overallCounter");
+      const progressFillEl = document.getElementById("progressFill");
+      const filterPillsEl = document.getElementById("filterPills");
+      const stagesContainerEl = document.getElementById("stagesContainer");
+      const resetTriggerEl = document.getElementById("resetTrigger");
+      const resetConfirmWrapEl = document.getElementById("resetConfirmWrap");
+      const resetConfirmBtnEl = document.getElementById("resetConfirmBtn");
+      const resetCancelBtnEl = document.getElementById("resetCancelBtn");
+      const statusNoteEl = document.getElementById("statusNote");
+
+      function ownerClass(owner) {
+        if (owner === "Will") return "owner-tag owner-will";
+        if (owner === "Audrey") return "owner-tag owner-audrey";
+        return "owner-tag owner-combo";
+      }
+
+      function loadDoneState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? new Set(parsed) : new Set();
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function saveDoneState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet)));
+        } catch (err) {
+          statusNoteEl.textContent = "Progress kept for this session";
+        }
+      }
+
+      function toggleTask(taskId) {
+        if (doneSet.has(taskId)) {
+          doneSet.delete(taskId);
+        } else {
+          doneSet.add(taskId);
+        }
+        saveDoneState();
+        pushToggle(taskId, doneSet.has(taskId));
+        updateProgressUI();
+        const row = stagesContainerEl.querySelector(`[data-task-id="${taskId}"]`);
+        if (row) {
+          const isDone = doneSet.has(taskId);
+          row.classList.toggle("is-done", isDone);
+          row.setAttribute("aria-checked", String(isDone));
+        }
+        SECTIONS.forEach((sec) => {
+          const countEl = stagesContainerEl.querySelector(`[data-stage-count="${sec.id}"]`);
+          if (countEl) {
+            const secDone = sec.tasks.filter((t) => doneSet.has(t.id)).length;
+            countEl.textContent = `${secDone} / ${sec.tasks.length}`;
+          }
+        });
+      }
+
+      function updateProgressUI() {
+        const doneCount = doneSet.size;
+        const pct = TOTAL_TASKS > 0 ? Math.round((doneCount / TOTAL_TASKS) * 100) : 0;
+        overallCounterEl.innerHTML = `<strong>${doneCount} / ${TOTAL_TASKS}</strong> done`;
+        progressFillEl.style.width = `${pct}%`;
+      }
+
+      function renderPills() {
+        const pills = [
+          { id: "all", label: "All" },
+          ...SECTIONS.map((s) => ({ id: s.id, label: s.pillLabel }))
+        ];
+
+        filterPillsEl.innerHTML = "";
+        pills.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (activeFilter === p.id ? " is-active" : "");
+          btn.textContent = p.label;
+          btn.setAttribute("aria-pressed", String(activeFilter === p.id));
+          btn.addEventListener("click", () => {
+            activeFilter = p.id;
+            renderPills();
+            renderSections();
+          });
+          filterPillsEl.appendChild(btn);
+        });
+      }
+
+      function renderSections() {
+        const visibleSections = activeFilter === "all"
+          ? SECTIONS
+          : SECTIONS.filter((s) => s.id === activeFilter);
+
+        stagesContainerEl.innerHTML = "";
+
+        visibleSections.forEach((sec) => {
+          const group = document.createElement("div");
+          group.className = "stage-group";
+
+          const stageHeader = document.createElement("div");
+          stageHeader.className = "stage-header";
+
+          const label = document.createElement("h2");
+          label.className = "stage-label";
+          label.textContent = sec.heading;
+
+          const secDone = sec.tasks.filter((t) => doneSet.has(t.id)).length;
+          const count = document.createElement("span");
+          count.className = "stage-count";
+          count.setAttribute("data-stage-count", sec.id);
+          count.textContent = `${secDone} / ${sec.tasks.length}`;
+
+          stageHeader.appendChild(label);
+          stageHeader.appendChild(count);
+          group.appendChild(stageHeader);
+
+          const list = document.createElement("ul");
+          list.className = "task-list";
+
+          sec.tasks.forEach((task) => {
+            const li = document.createElement("li");
+            const isDone = doneSet.has(task.id);
+
+            const row = document.createElement("div");
+            row.className = "task-row" + (isDone ? " is-done" : "");
+            row.setAttribute("role", "checkbox");
+            row.setAttribute("aria-checked", String(isDone));
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("data-task-id", task.id);
+
+            const circle = document.createElement("span");
+            circle.className = "checkbox-circle";
+            circle.setAttribute("aria-hidden", "true");
+            circle.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.2 8.4 6.6 11.8 12.8 4.4"></polyline></svg>`;
+
+            const body = document.createElement("div");
+            body.className = "task-body";
+
+            const titleRow = document.createElement("div");
+            titleRow.className = "task-title-row";
+
+            const title = document.createElement("p");
+            title.className = "task-title";
+            title.textContent = task.title;
+
+            const ownerBadge = document.createElement("span");
+            ownerBadge.className = ownerClass(task.owner);
+            ownerBadge.textContent = task.owner;
+
+            titleRow.appendChild(title);
+            if (task.owner) titleRow.appendChild(ownerBadge);
+
+            const desc = document.createElement("p");
+            desc.className = "task-desc";
+            desc.textContent = task.desc;
+
+            body.appendChild(titleRow);
+            body.appendChild(desc);
+
+            row.appendChild(circle);
+            row.appendChild(body);
+
+            row.addEventListener("click", () => toggleTask(task.id));
+            row.addEventListener("keydown", (e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggleTask(task.id);
+              }
+            });
+
+            li.appendChild(row);
+            list.appendChild(li);
+          });
+
+          group.appendChild(list);
+          stagesContainerEl.appendChild(group);
+        });
+      }
+
+      function hideResetConfirm() {
+        resetConfirmWrapEl.classList.add("is-hidden");
+        resetTriggerEl.classList.remove("is-hidden");
+      }
+
+      resetTriggerEl.addEventListener("click", () => {
+        resetTriggerEl.classList.add("is-hidden");
+        resetConfirmWrapEl.classList.remove("is-hidden");
+      });
+
+      resetCancelBtnEl.addEventListener("click", () => {
+        hideResetConfirm();
+      });
+
+      resetConfirmBtnEl.addEventListener("click", () => {
+        doneSet.clear();
+        saveDoneState();
+        pushReset();
+        updateProgressUI();
+        renderSections();
+        hideResetConfirm();
+      });
+
+      const actorSelectEl = document.getElementById("actorSelect");
+      if (actorSelectEl) {
+        actorSelectEl.value = actor;
+        actorSelectEl.addEventListener("change", () => {
+          actor = actorSelectEl.value;
+          try { window.localStorage.setItem(ACTOR_KEY, actor); } catch (err) {}
+        });
+      }
+
+      updateProgressUI();
+      renderPills();
+      renderSections();
+      loadRemoteState();
+      window.setInterval(() => { if (!document.hidden) loadRemoteState(); }, 12000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) loadRemoteState(); });
+    })();
+  </script>
+</body>
+</html>

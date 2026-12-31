@@ -88,6 +88,15 @@
         <p class="door-desc">Every stage and task of the CFQ Swarm build — Phases 1–4, Stages 1–13, Tasks 1–31 — plus Will's manual go-live queue.</p>
         <p class="door-state"><span class="open-link">Open board &#8599;</span> <span id="cfqState"></span></p>
       </a>
+
+      <a class="door" href="/fznnfg4iw8tmlxzg">
+        <div class="door-top">
+          <h2 class="door-name">Tradie Swarm — Stages &amp; Tasks</h2>
+          <span class="door-count" id="tsCount"><strong>…</strong></span>
+        </div>
+        <p class="door-desc">The tradie subscription swarm, set up the CFQ way without subscriptions to begin with — foundation, dashboard, engine, pilot — 18 tasks across 4 stages, plus Will's decision queue.</p>
+        <p class="door-state"><span class="open-link">Open board &#8599;</span> <span id="tsState"></span></p>
+      </a>
     </section>
 
     <footer class="board-footer">
@@ -132,6 +141,24 @@
         })
         .catch(function () {
           document.getElementById("cfqCount").innerHTML = "<strong>36</strong> tasks";
+        });
+
+      fetch("/api/tradie-board-state", { headers: { "Accept": "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("sync"); return r.json(); })
+        .then(function (data) {
+          var rows = (data && data.tasks) || [];
+          var total = (data && data.total) || 20;
+          var done = rows.filter(function (row) { return row && row.done; }).length;
+          var latest = rows.slice().sort(function (a, b) {
+            return String(b.updated_at || "").localeCompare(String(a.updated_at || ""));
+          })[0];
+          document.getElementById("tsCount").innerHTML = "<strong>" + done + " / " + total + "</strong> done";
+          if (latest && latest.updated_by) {
+            document.getElementById("tsState").textContent = "· last change by " + latest.updated_by;
+          }
+        })
+        .catch(function () {
+          document.getElementById("tsCount").innerHTML = "<strong>20</strong> tasks";
         });
     })();
   </script>
