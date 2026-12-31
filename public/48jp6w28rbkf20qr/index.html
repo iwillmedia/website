@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CFQ SWARM — Stages &amp; Tasks</title>
+  <style>
+    :root {
+      --bg-outer: #111315;
+      --bg-card: #1a1d21;
+      --bg-row-hover: rgba(255, 255, 255, 0.035);
+      --bg-row-active: rgba(255, 255, 255, 0.055);
+      --bg-baseline: rgba(255, 255, 255, 0.025);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-pill: rgba(255, 255, 255, 0.16);
+      --border-pill-hover: rgba(255, 255, 255, 0.30);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #788290;
+      --pill-active-bg: #22409a;
+      --pill-active-hover: #284bb3;
+      --check-border: #6e7681;
+      --check-fill: #f3f4f6;
+      --check-icon: #111315;
+      --danger: #f87171;
+      --danger-hover: #fca5a5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 20px 14px 48px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .board {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .board-header {
+      padding: 24px 24px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-copy {
+      min-width: 0;
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .board-subtitle {
+      margin: 5px 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .progress-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Subtle linear progress bar */
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22409a, #4f7cff);
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Filter pills */
+    .pills-wrap {
+      padding: 18px 24px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-pill);
+      background: transparent;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 11px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-pill-hover);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pill:active {
+      transform: scale(0.98);
+    }
+
+    .pill:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: 2px;
+    }
+
+    .pill.is-active {
+      background-color: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: #ffffff;
+    }
+
+    .pill.is-active:hover {
+      background-color: var(--pill-active-hover);
+      border-color: var(--pill-active-hover);
+    }
+
+    /* Sections & tasks */
+    .stages-container {
+      padding: 10px 24px 12px;
+    }
+
+    .stage-group {
+      padding: 16px 0 10px;
+    }
+
+    .stage-group + .stage-group {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 6px;
+      padding-top: 20px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .stage-label {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.005em;
+    }
+
+    .stage-count {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 8px;
+      margin: 0 -8px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms ease, opacity 180ms ease;
+    }
+
+    .task-row:hover {
+      background-color: var(--bg-row-hover);
+    }
+
+    .task-row:active {
+      background-color: var(--bg-row-active);
+    }
+
+    .task-row:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: -2px;
+    }
+
+    /* Circular checkbox */
+    .checkbox-circle {
+      flex-shrink: 0;
+      width: 23px;
+      height: 23px;
+      margin-top: 1px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--check-border);
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .task-row:hover .checkbox-circle {
+      border-color: #9ca3af;
+    }
+
+    .checkbox-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--check-icon);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 160ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .task-row.is-done .checkbox-circle {
+      background-color: var(--check-fill);
+      border-color: var(--check-fill);
+      transform: scale(1);
+    }
+
+    .task-row.is-done:active .checkbox-circle {
+      transform: scale(0.92);
+    }
+
+    .task-row.is-done .checkbox-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .task-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.38;
+      transition: color 180ms ease;
+    }
+
+    .owner-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+    }
+
+    .owner-tag.owner-will {
+      border-color: rgba(96, 165, 250, 0.28);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+    }
+
+    .owner-tag.owner-audrey {
+      border-color: rgba(196, 181, 253, 0.26);
+      background: rgba(139, 92, 246, 0.12);
+      color: #c4b5fd;
+    }
+
+    .owner-tag.owner-combo {
+      border-color: rgba(148, 163, 184, 0.24);
+      background: rgba(148, 163, 184, 0.09);
+      color: #cbd5e1;
+    }
+
+    .task-desc {
+      margin: 4px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      transition: color 180ms ease;
+    }
+
+    .task-row.is-done .task-title {
+      color: #e5e7eb;
+    }
+
+    .task-row.is-done .task-desc {
+      color: #848d9a;
+    }
+
+    .task-row.is-done .owner-tag {
+      opacity: 0.72;
+    }
+
+    /* Already Live Baseline strip */
+    .baseline-strip {
+      margin: 6px 24px 18px;
+      padding: 14px 16px;
+      background-color: var(--bg-baseline);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .baseline-heading {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .baseline-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 16px;
+    }
+
+    .baseline-item {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .baseline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #34d399;
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    .board-footer {
+      padding: 14px 24px 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .reset-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.16);
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    .text-btn:hover {
+      color: var(--text-secondary);
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .text-btn:focus-visible {
+      outline: 2px solid #4f7cff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .text-btn.confirm-danger {
+      color: var(--danger);
+      font-weight: 500;
+      text-decoration-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .text-btn.confirm-danger:hover {
+      color: var(--danger-hover);
+    }
+
+    .confirm-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .baseline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px 36px;
+      }
+
+      .board {
+        border-radius: 14px;
+      }
+
+      .board-header {
+        padding: 20px 18px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .pills-wrap {
+        padding: 14px 18px 4px;
+      }
+
+      .stages-container {
+        padding: 8px 18px 10px;
+      }
+
+      .baseline-strip {
+        margin: 6px 18px 16px;
+      }
+
+      .board-footer {
+        padding: 14px 18px 18px;
+      }
+
+      .task-title {
+        font-size: 0.93rem;
+      }
+
+      .task-desc {
+        font-size: 0.81rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board" aria-label="CFQ Swarm stages and tasks">
+    <div style="padding:16px 24px 0;">
+      <a href="/eqg1ed8eg5531eqa" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9999px;border:1px solid rgba(255,255,255,0.16);color:#e5e7eb;text-decoration:none;font-size:0.83rem;font-weight:500;">&#8592; Project Home</a>
+    </div>
+    <header class="board-header">
+      <div class="header-copy">
+        <h1 class="board-title">CFQ SWARM — Stages &amp; Tasks</h1>
+        <p class="board-subtitle">Verified build register (Gema) · 31 Dec 2026 · Phases 1–4, Stages 1–13, Tasks 1–31 + Will’s go-live queue</p>
+      </div>
+      <div class="progress-badge" id="overallCounter" aria-live="polite">
+        <strong>0 / 20</strong> done
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <nav class="pills-wrap" id="filterPills" aria-label="Filter roadmap by section"></nav>
+
+    <section class="stages-container" id="stagesContainer" aria-live="polite"></section>
+
+    <aside class="baseline-strip" aria-label="Project home">
+      <h2 class="baseline-heading">Project Home</h2>
+      <ul class="baseline-grid">
+        <li class="baseline-item"><a href="/eqg1ed8eg5531eqa" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">All projects — back to the home page &#8599;</a></li>
+      </ul>
+    </aside>
+
+    <aside class="baseline-strip" aria-label="CFQ Swarm live links">
+      <h2 class="baseline-heading">Live App</h2>
+      <ul class="baseline-grid">
+        <li class="baseline-item"><a href="https://cfq-swarm-saas.vercel.app" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">CFQ Swarm app &#8599;</a></li>
+        <li class="baseline-item"><a href="https://cfq-swarm-saas.vercel.app/sales" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">Sales page (/sales) &#8599;</a></li>
+        <li class="baseline-item"><a href="https://cfq-swarm-saas.vercel.app/demo" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;text-underline-offset:3px;">Book a demo (/demo) &#8599;</a></li>
+        <li class="baseline-item">Register source: Gema’s verified build register, 31 Dec 2026</li>
+      </ul>
+    </aside>
+
+    <footer class="board-footer">
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="statusNote">Progress saves automatically in this browser</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;">Acting as
+          <select id="actorSelect" style="background:#1a1d21;color:#f3f4f6;border:1px solid rgba(255,255,255,0.16);border-radius:9999px;padding:3px 8px;font-size:0.78rem;font-family:inherit;">
+            <option value="Will">Will</option>
+            <option value="Audrey">Audrey</option>
+            <option value="Gemini">Gemini</option>
+          </select>
+        </label>
+      </span>
+      <div class="reset-area">
+        <button type="button" class="text-btn" id="resetTrigger">Reset progress</button>
+        <span class="confirm-prompt is-hidden" id="resetConfirmWrap">
+          <span>Clear all checkmarks?</span>
+          <button type="button" class="text-btn confirm-danger" id="resetConfirmBtn">Confirm</button>
+          <button type="button" class="text-btn" id="resetCancelBtn">Cancel</button>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "cfq_swarm_board_v1";
+
+      const SECTIONS = [
+      {
+            "id": "stage-1",
+            "pillLabel": "Stage 1",
+            "heading": "Stage 1 — Core 5-Agent Swarm · Phase 1: Core Build",
+            "tasks": [
+                  {
+                        "id": "t01",
+                        "title": "Task 1 — Lock permanent stack, models & GEMINI.md",
+                        "owner": "",
+                        "desc": "Agents 1–4 gemini-3.5-flash-lite; Agent 5 gemini-4-hydrogen."
+                  },
+                  {
+                        "id": "t02",
+                        "title": "Task 2 — Push Stage 1 starter files to GitHub & connect Vercel",
+                        "owner": "",
+                        "desc": "GEMINI_API_KEY set; first Run Swarm smoke test passed."
+                  },
+                  {
+                        "id": "t03",
+                        "title": "Task 3 — Run synthetic NDIS red-team test suite",
+                        "owner": "",
+                        "desc": "Batch 1 + 4/4 regressions passed (c983cba)."
+                  }
+            ]
+      },
+      {
+            "id": "stage-2",
+            "pillLabel": "Stage 2",
+            "heading": "Stage 2 — Supabase Database & Multi-Tenant Backend · Phase 1",
+            "tasks": [
+                  {
+                        "id": "t04",
+                        "title": "Task 4 — Deploy Supabase database migrations",
+                        "owner": "",
+                        "desc": "Sydney region, migrations 001–003, 5 tables + RLS verified; 3 Vercel env vars."
+                  },
+                  {
+                        "id": "t05",
+                        "title": "Task 5 — Wire Auth, tenant isolation (RLS) & SLA triggers",
+                        "owner": "",
+                        "desc": "Migration 004, JWT hook, 4 triggers & SLA test."
+                  },
+                  {
+                        "id": "t06",
+                        "title": "Task 6 — Persist /api/swarm runs into Supabase",
+                        "owner": "",
+                        "desc": "Ticket 4390de9c…, +2h/+24h SLA stamps, 5 immutable audit rows."
+                  }
+            ]
+      },
+      {
+            "id": "stage-3",
+            "pillLabel": "Stage 3",
+            "heading": "Stage 3 — 1-Click Approval UI & Onboarding · Phase 1",
+            "tasks": [
+                  {
+                        "id": "t07",
+                        "title": "Task 7 — Build 1-Click Manager Approval screen",
+                        "owner": "",
+                        "desc": "4/4 checks + migration 005 escalated (8e03956)."
+                  },
+                  {
+                        "id": "t08",
+                        "title": "Task 8 — Build 4-step client onboarding wizard",
+                        "owner": "",
+                        "desc": "4/4 checks (2c426fd); migration 006, policies, brand tone & logs."
+                  },
+                  {
+                        "id": "t09",
+                        "title": "Task 9 — Probation vs. Graduated Autonomy controls",
+                        "owner": "",
+                        "desc": "30b0a3f / 3594c12 + migration 007; auto-send locked off in probation."
+                  }
+            ]
+      },
+      {
+            "id": "stage-4",
+            "pillLabel": "Stage 4",
+            "heading": "Stage 4 — Omnichannel, Billing & Pilot Launch · Phase 1",
+            "tasks": [
+                  {
+                        "id": "t10",
+                        "title": "Task 10 — Connect Postmark inbound/outbound email",
+                        "owner": "",
+                        "desc": "4/4 dry-run checks (6a469a8) + migration 008; demo@inbound.cfqswarm.app."
+                  },
+                  {
+                        "id": "t11",
+                        "title": "Task 11 — Connect Twilio SMS / voice webhooks",
+                        "owner": "",
+                        "desc": "4/4 dry-run checks (23f82eb) + migration 009; +61400000001."
+                  },
+                  {
+                        "id": "t12",
+                        "title": "Task 12 — Integrate Stripe Billing & metered overages",
+                        "owner": "",
+                        "desc": "4/4 dry-run checks (b4c897d) + migration 010."
+                  },
+                  {
+                        "id": "t13",
+                        "title": "Task 13 — End-to-end pilot with second test provider",
+                        "owner": "",
+                        "desc": "Isolation, audit CSV export, SLA overdue & hibernation verified."
+                  }
+            ]
+      },
+      {
+            "id": "stage-5",
+            "pillLabel": "Stage 5",
+            "heading": "Stage 5 — Rules, Enforcement & Billing Wiring · Phase 2: Productisation",
+            "tasks": [
+                  {
+                        "id": "t14",
+                        "title": "Task 14 — 72-Hour Drafting Rule, Vague-Time Auditor Gate & Actor Polish",
+                        "owner": "",
+                        "desc": "38c33e9; findVagueTimePhrases() backstop (15/15) + user:<id> actor."
+                  },
+                  {
+                        "id": "t15",
+                        "title": "Task 15 — Unify contract_mode & Billing Configuration",
+                        "owner": "",
+                        "desc": "139b5e2; lib/billing/plans.ts single source of truth (27/27)."
+                  },
+                  {
+                        "id": "t16",
+                        "title": "Task 16 — Enforce Hibernation & Shift/Term Schedule Gates",
+                        "owner": "",
+                        "desc": "c499e21 + 27726a6; availability.ts (19/19), off-duty holds unmetered."
+                  }
+            ]
+      },
+      {
+            "id": "stage-6",
+            "pillLabel": "Stage 6",
+            "heading": "Stage 6 — Agent Team Identity & Sales Landing Page · Phase 2",
+            "tasks": [
+                  {
+                        "id": "t17",
+                        "title": "Task 17 — Five-Agent Team Identity, Flow Visual & Per-Ticket Attribution",
+                        "owner": "",
+                        "desc": "8d5ad5d + 2aa3d26 + 35d97e8; Ivy, Reese, Harper, Drew, Quinn (14/14)."
+                  },
+                  {
+                        "id": "t18",
+                        "title": "Task 18 — Public Sales Landing Page (/) & Workbench Migration",
+                        "owner": "",
+                        "desc": "91ef44e; Stage 1 runner moved to protected /workbench."
+                  }
+            ]
+      },
+      {
+            "id": "stage-7",
+            "pillLabel": "Stage 7",
+            "heading": "Stage 7 — New Intake Channel · Phase 2",
+            "tasks": [
+                  {
+                        "id": "t19",
+                        "title": "Task 19 — Online Web Form Intake Channel",
+                        "owner": "",
+                        "desc": "085a4e5 + 318eba6 + 473fcb7; migration 011, public /intake/[slug], true 404."
+                  }
+            ]
+      },
+      {
+            "id": "stage-8",
+            "pillLabel": "Stage 8",
+            "heading": "Stage 8 — Nav Cleanup, Overview Hub & Ticket Stepper · Phase 3: Operational Rebuild & Funnel",
+            "tasks": [
+                  {
+                        "id": "t20",
+                        "title": "Task 20 — Nav cleanup, ops/admin split & post-login landing",
+                        "owner": "",
+                        "desc": "f13a3179; Overview/Approvals + Admin gear, /settings split, login → /overview."
+                  },
+                  {
+                        "id": "t21",
+                        "title": "Task 21 — Overview hub, personal desk header & live pipeline bar",
+                        "owner": "",
+                        "desc": "b4a6c82 + 248c3839; 46/46 checks, Live/Dormant channel pills."
+                  },
+                  {
+                        "id": "t22",
+                        "title": "Task 22 — Ticket stepper & full journey inspect page",
+                        "owner": "",
+                        "desc": "cf7f9325 + d412a976; defaults to Your Turn, true 404 on cross-tenant journey."
+                  }
+            ]
+      },
+      {
+            "id": "stage-9",
+            "pillLabel": "Stage 9",
+            "heading": "Stage 9 — Agent Quality & Compliance Reports · Phase 3",
+            "tasks": [
+                  {
+                        "id": "t23",
+                        "title": "Task 23 — Agent report cards, “Wrong sort” control & SLA recompute",
+                        "owner": "",
+                        "desc": "17ad36f9 + 5f7dc4c0; /agents/[slug] + sort correction with SLA recompute."
+                  },
+                  {
+                        "id": "t24",
+                        "title": "Task 24 — Analytics, compliance reports & Complaints Register",
+                        "owner": "",
+                        "desc": "93314b9a + 8add095f + cf093dac; 22 checks, /reports + CSV export."
+                  }
+            ]
+      },
+      {
+            "id": "stage-10",
+            "pillLabel": "Stage 10",
+            "heading": "Stage 10 — Demo-First Landing Page & Workflow · Phase 3",
+            "tasks": [
+                  {
+                        "id": "t25",
+                        "title": "Task 25 — Demo-first landing page rebuild & payment funnel",
+                        "owner": "",
+                        "desc": "8971009b + migration 012; /demo, A$1,449 / A$699 / A$349 plans, 4 real screenshots."
+                  },
+                  {
+                        "id": "t26",
+                        "title": "Task 26 — Shared handoff workflow",
+                        "owner": "",
+                        "desc": "Phase 3 Discussion Brief maintained as the single shared working document (30 Dec)."
+                  }
+            ]
+      },
+      {
+            "id": "stage-11",
+            "pillLabel": "Stage 11",
+            "heading": "Stage 11 — Compliance Baseline & Fail-Safe Guardrails · Phase 4: Sales Push & Policy Baseline",
+            "tasks": [
+                  {
+                        "id": "t27",
+                        "title": "Task 27 — NDIS Commission Baseline Policy Pack (v1.0)",
+                        "owner": "",
+                        "desc": "b96c3a51 + migration 013; 20 verified rules, locked API, read-only in /settings."
+                  },
+                  {
+                        "id": "t28",
+                        "title": "Task 28 — AI Credit Fail-Safe & Loud Error Handling",
+                        "owner": "",
+                        "desc": "d47f6367; ai-failure.ts, zero extra LLM calls, failed runs unmetered."
+                  }
+            ]
+      },
+      {
+            "id": "stage-12",
+            "pillLabel": "Stage 12",
+            "heading": "Stage 12 — Sales Assets (Video & Long-Form Page) · Phase 4",
+            "tasks": [
+                  {
+                        "id": "t29",
+                        "title": "Task 29 — 3-Minute Prospect Demo Video",
+                        "owner": "Parked",
+                        "desc": "Not started — parked for Will’s discussion; slot reserved on /sales."
+                  },
+                  {
+                        "id": "t30",
+                        "title": "Task 30 — Suby-Structure Long-Form Sales Page at /sales",
+                        "owner": "",
+                        "desc": "a182d567 (guarantee added f4b4fad5); 8 pains, 20 live rules, 8 demo CTAs."
+                  }
+            ]
+      },
+      {
+            "id": "stage-13",
+            "pillLabel": "Stage 13",
+            "heading": "Stage 13 — Market Validation & Ad Tests · Phase 4",
+            "tasks": [
+                  {
+                        "id": "t31",
+                        "title": "Task 31 — Pain-Point Ad Tests & Feedback Loop",
+                        "owner": "Active",
+                        "desc": "Wiring live (6e412446, migration 014); Stage A kit & 50-provider sheet finalised, 0 sent; Stage B held."
+                  }
+            ]
+      },
+      {
+            "id": "wills-queue",
+            "pillLabel": "Will’s Queue",
+            "heading": "Will’s Queue — Manual Go-Live & Parked Items",
+            "tasks": [
+                  {
+                        "id": "q-postmark",
+                        "title": "Live Postmark go-live",
+                        "owner": "Will",
+                        "desc": "Live account, verify sender domain, replace the unknown-origin token, set POSTMARK_FROM_EMAIL & CFQ_POSTMARK_LIVE, and create the demo@iwillmedia.co mailbox alias."
+                  },
+                  {
+                        "id": "q-twilio",
+                        "title": "Twilio AU go-live",
+                        "owner": "Will",
+                        "desc": "Verify or remove the pre-existing TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN in Vercel before attaching a live Australian number and enabling CFQ_TWILIO_LIVE."
+                  },
+                  {
+                        "id": "q-stripe",
+                        "title": "Live Stripe price IDs",
+                        "owner": "Will",
+                        "desc": "Confirm credentials under will@willrogers.co; add STRIPE_SECRET_KEY, live STRIPE_PRICE_* IDs and the live webhook signing secret. First paying client also triggers Vercel Pro + Supabase Pro (~A$70/mo)."
+                  },
+                  {
+                        "id": "q-meta",
+                        "title": "Meta ad account verification",
+                        "owner": "Will",
+                        "desc": "Account 1360395441880345 unverified after two ID-file rejections — phone verification, then one clean unedited passport photo. Stage B Gate #1 (spend go-ahead is Gate #2)."
+                  },
+                  {
+                        "id": "q-guarantee",
+                        "title": "90-day guarantee final review",
+                        "owner": "Will",
+                        "desc": "Published live on /sales (f4b4fad5) with 6-point T&Cs; needs Will’s final sign-off before the first paying client and before any guarantee-led Stage B ads. Stage B Gate #3."
+                  }
+            ]
+      }
+];
+
+      const TOTAL_TASKS = SECTIONS.reduce((acc, s) => acc + s.tasks.length, 0);
+
+      let activeFilter = "all";
+      let doneSet = loadDoneState();
+
+      /* Live sync (Audrey, 31 Dec 2026): state is shared through
+         /api/roadmap-state (Vercel function -> dedicated Supabase table
+         roadmap_tasks, service key server-side only). localStorage stays
+         as the offline cache: if the API is unreachable the board still
+         works in this browser, exactly as before. */
+      const SYNC_URL = "/api/cfq-board-state";
+      const ACTOR_KEY = "iwillmedia_roadmap_actor";
+      let syncOnline = false;
+      let actor = "Will";
+      try {
+        actor = window.localStorage.getItem(ACTOR_KEY) || "Will";
+      } catch (err) { /* keep default */ }
+
+      function applyRemoteState(nextDone) {
+        doneSet = nextDone;
+        saveDoneState();
+        updateProgressUI();
+        renderSections();
+      }
+
+      function loadRemoteState() {
+        fetch(SYNC_URL, { headers: { "Accept": "application/json" } })
+          .then((r) => { if (!r.ok) throw new Error("sync " + r.status); return r.json(); })
+          .then((data) => {
+            if (!data || !Array.isArray(data.tasks)) throw new Error("bad sync payload");
+            syncOnline = true;
+            const next = new Set();
+            data.tasks.forEach((row) => { if (row && row.done) next.add(row.task_id); });
+            applyRemoteState(next);
+            statusNoteEl.textContent = "Live sync on — shared across Will · Audrey · Gemini, all devices";
+          })
+          .catch(() => {
+            if (syncOnline) {
+              syncOnline = false;
+              statusNoteEl.textContent = "Sync offline — progress saves in this browser";
+            }
+          });
+      }
+
+      function pushToggle(taskId, done) {
+        fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ task_id: taskId, done: done, updated_by: actor })
+        }).then((r) => {
+          if (!r.ok) throw new Error("sync " + r.status);
+          if (!syncOnline) { syncOnline = true; loadRemoteState(); }
+        }).catch(() => {
+          statusNoteEl.textContent = "Sync offline — progress saves in this browser";
+        });
+      }
+
+      function pushReset() {
+        fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reset: true, updated_by: actor })
+        }).catch(() => { /* local reset already applied */ });
+      }
+
+      const overallCounterEl = document.getElementById("overallCounter");
+      const progressFillEl = document.getElementById("progressFill");
+      const filterPillsEl = document.getElementById("filterPills");
+      const stagesContainerEl = document.getElementById("stagesContainer");
+      const resetTriggerEl = document.getElementById("resetTrigger");
+      const resetConfirmWrapEl = document.getElementById("resetConfirmWrap");
+      const resetConfirmBtnEl = document.getElementById("resetConfirmBtn");
+      const resetCancelBtnEl = document.getElementById("resetCancelBtn");
+      const statusNoteEl = document.getElementById("statusNote");
+
+      function ownerClass(owner) {
+        if (owner === "Will") return "owner-tag owner-will";
+        if (owner === "Audrey") return "owner-tag owner-audrey";
+        return "owner-tag owner-combo";
+      }
+
+      function loadDoneState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? new Set(parsed) : new Set();
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function saveDoneState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet)));
+        } catch (err) {
+          statusNoteEl.textContent = "Progress kept for this session";
+        }
+      }
+
+      function toggleTask(taskId) {
+        if (doneSet.has(taskId)) {
+          doneSet.delete(taskId);
+        } else {
+          doneSet.add(taskId);
+        }
+        saveDoneState();
+        pushToggle(taskId, doneSet.has(taskId));
+        updateProgressUI();
+        const row = stagesContainerEl.querySelector(`[data-task-id="${taskId}"]`);
+        if (row) {
+          const isDone = doneSet.has(taskId);
+          row.classList.toggle("is-done", isDone);
+          row.setAttribute("aria-checked", String(isDone));
+        }
+        SECTIONS.forEach((sec) => {
+          const countEl = stagesContainerEl.querySelector(`[data-stage-count="${sec.id}"]`);
+          if (countEl) {
+            const secDone = sec.tasks.filter((t) => doneSet.has(t.id)).length;
+            countEl.textContent = `${secDone} / ${sec.tasks.length}`;
+          }
+        });
+      }
+
+      function updateProgressUI() {
+        const doneCount = doneSet.size;
+        const pct = TOTAL_TASKS > 0 ? Math.round((doneCount / TOTAL_TASKS) * 100) : 0;
+        overallCounterEl.innerHTML = `<strong>${doneCount} / ${TOTAL_TASKS}</strong> done`;
+        progressFillEl.style.width = `${pct}%`;
+      }
+
+      function renderPills() {
+        const pills = [
+          { id: "all", label: "All" },
+          ...SECTIONS.map((s) => ({ id: s.id, label: s.pillLabel }))
+        ];
+
+        filterPillsEl.innerHTML = "";
+        pills.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (activeFilter === p.id ? " is-active" : "");
+          btn.textContent = p.label;
+          btn.setAttribute("aria-pressed", String(activeFilter === p.id));
+          btn.addEventListener("click", () => {
+            activeFilter = p.id;
+            renderPills();
+            renderSections();
+          });
+          filterPillsEl.appendChild(btn);
+        });
+      }
+
+      function renderSections() {
+        const visibleSections = activeFilter === "all"
+          ? SECTIONS
+          : SECTIONS.filter((s) => s.id === activeFilter);
+
+        stagesContainerEl.innerHTML = "";
+
+        visibleSections.forEach((sec) => {
+          const group = document.createElement("div");
+          group.className = "stage-group";
+
+          const stageHeader = document.createElement("div");
+          stageHeader.className = "stage-header";
+
+          const label = document.createElement("h2");
+          label.className = "stage-label";
+          label.textContent = sec.heading;
+
+          const secDone = sec.tasks.filter((t) => doneSet.has(t.id)).length;
+          const count = document.createElement("span");
+          count.className = "stage-count";
+          count.setAttribute("data-stage-count", sec.id);
+          count.textContent = `${secDone} / ${sec.tasks.length}`;
+
+          stageHeader.appendChild(label);
+          stageHeader.appendChild(count);
+          group.appendChild(stageHeader);
+
+          const list = document.createElement("ul");
+          list.className = "task-list";
+
+          sec.tasks.forEach((task) => {
+            const li = document.createElement("li");
+            const isDone = doneSet.has(task.id);
+
+            const row = document.createElement("div");
+            row.className = "task-row" + (isDone ? " is-done" : "");
+            row.setAttribute("role", "checkbox");
+            row.setAttribute("aria-checked", String(isDone));
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("data-task-id", task.id);
+
+            const circle = document.createElement("span");
+            circle.className = "checkbox-circle";
+            circle.setAttribute("aria-hidden", "true");
+            circle.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.2 8.4 6.6 11.8 12.8 4.4"></polyline></svg>`;
+
+            const body = document.createElement("div");
+            body.className = "task-body";
+
+            const titleRow = document.createElement("div");
+            titleRow.className = "task-title-row";
+
+            const title = document.createElement("p");
+            title.className = "task-title";
+            title.textContent = task.title;
+
+            const ownerBadge = document.createElement("span");
+            ownerBadge.className = ownerClass(task.owner);
+            ownerBadge.textContent = task.owner;
+
+            titleRow.appendChild(title);
+            if (task.owner) titleRow.appendChild(ownerBadge);
+
+            const desc = document.createElement("p");
+            desc.className = "task-desc";
+            desc.textContent = task.desc;
+
+            body.appendChild(titleRow);
+            body.appendChild(desc);
+
+            row.appendChild(circle);
+            row.appendChild(body);
+
+            row.addEventListener("click", () => toggleTask(task.id));
+            row.addEventListener("keydown", (e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggleTask(task.id);
+              }
+            });
+
+            li.appendChild(row);
+            list.appendChild(li);
+          });
+
+          group.appendChild(list);
+          stagesContainerEl.appendChild(group);
+        });
+      }
+
+      function hideResetConfirm() {
+        resetConfirmWrapEl.classList.add("is-hidden");
+        resetTriggerEl.classList.remove("is-hidden");
+      }
+
+      resetTriggerEl.addEventListener("click", () => {
+        resetTriggerEl.classList.add("is-hidden");
+        resetConfirmWrapEl.classList.remove("is-hidden");
+      });
+
+      resetCancelBtnEl.addEventListener("click", () => {
+        hideResetConfirm();
+      });
+
+      resetConfirmBtnEl.addEventListener("click", () => {
+        doneSet.clear();
+        saveDoneState();
+        pushReset();
+        updateProgressUI();
+        renderSections();
+        hideResetConfirm();
+      });
+
+      const actorSelectEl = document.getElementById("actorSelect");
+      if (actorSelectEl) {
+        actorSelectEl.value = actor;
+        actorSelectEl.addEventListener("change", () => {
+          actor = actorSelectEl.value;
+          try { window.localStorage.setItem(ACTOR_KEY, actor); } catch (err) {}
+        });
+      }
+
+      updateProgressUI();
+      renderPills();
+      renderSections();
+      loadRemoteState();
+      window.setInterval(() => { if (!document.hidden) loadRemoteState(); }, 12000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) loadRemoteState(); });
+    })();
+  </script>
+</body>
+</html>
