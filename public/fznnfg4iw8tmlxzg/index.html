@@ -755,6 +755,18 @@
                         "title": "Client onboarding — when a tradie buys",
                         "owner": "Audrey",
                         "desc": "The sign-up path, tradie-simple: 20-minute setup chat, then the approved-info sheet (services, suburbs covered, hours, what counts as an emergency, numbers that ring straight through). We build their swarm — their own assistant, their own Twilio number, the divert set with them on their line — then go live with first-week tuning. Includes what the client receives: dashboard login, the records pack, and the checklist iwillmedia runs every time."
+                  },
+                  {
+                        "id": "ts-s4-signup",
+                        "title": "Self-serve sign-up — new user creates their account from the login page",
+                        "owner": "Audrey",
+                        "desc": "A new user must be able to create their own account from the login page — sign-up form, confirmation email that actually arrives, set their password, land in their dashboard — with nobody at iwillmedia touching the Supabase dashboard. Added by Will 1 Jan 2027 after the owner password setup took hours because this was never built. Includes: sign-up form linked from /login, profile and client record created automatically on sign-up, and the whole flow tested end to end with a fresh address before it counts as done."
+                  },
+                  {
+                        "id": "ts-s4-email",
+                        "title": "Release gate — real email provider for account emails",
+                        "owner": "Audrey",
+                        "desc": "Supabase's built-in email sender caps at roughly 2 emails an hour — the hidden cause of the 1 Jan password saga. Before any public release, wire a real provider (Postmark, the same one queued for CFQ) in as the custom SMTP sender so sign-up confirmations and password resets always send. Not optional for launch."
                   }
             ]
       },
